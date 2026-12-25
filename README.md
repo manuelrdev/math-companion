@@ -48,3 +48,7 @@ cd src-tauri && cargo test && cargo clippy --all-targets -- -D warnings
 [Interface guide](docs/GUI.md) shows every screen and the code behind it, [architecture](docs/ARCHITECTURE.md) explains how the app is built, [unit specs](docs/specs) list what each lesson teaches, and [project state](docs/PROJECT_STATE.md) records what has been checked.
 
 To publish installers, push a tag such as `v0.1.0`. The workflow attaches them to a draft release.
+
+## License
+
+[MIT](LICENSE). The textbooks and lectures that the lessons cite belong to their owners and are not part of this project.
