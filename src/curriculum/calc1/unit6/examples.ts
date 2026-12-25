@@ -1,0 +1,48 @@
+import { el, fig, t, type ExampleDef } from '../../authoring';
+
+export const examples: Record<string, ExampleDef[]> = {
+  'area-between': [
+    { level: 'basic', q: t`Find the area between $y = 4 - x^2$ and $y = x + 2$.`,
+      fig: fig([-3, 3, -1.5, 5], [[0, el.fn('f', 'output', '4-x^2', '4 − x²'), el.fn('g', 'input', 'x+2', 'x + 2')], [0, el.pt('a', 'neutral', [-2, 0]), el.pt('b', 'neutral', [1, 3])], [1, el.area('A', 'area', (x) => 4 - x * x, (x) => x + 2, [-2, 1])]]),
+      steps: [['Meeting points', t`4 - x^2 = x + 2 \Rightarrow x^2 + x - 2 = 0 \Rightarrow x = -2, \; 1`, 'These are the limits.'], ['Integrate', t`@A:A{\int_{-2}^{1}(2 - x - x^2)\,dx = \frac{9}{2}}`, 'Top minus bottom. The parabola is on top.']] },
+    { level: 'intermediate', q: t`Find the area between $\sin x$ and $\cos x$ for $0 \le x \le \frac{\pi}{2}$.`,
+      fig: fig([-0.3, 2, -0.3, 1.4], [[0, el.fn('s', 'input', 'sin(x)', 'sin x'), el.fn('c', 'output', 'cos(x)', 'cos x')], [1, el.area('A', 'area', Math.cos, Math.sin, [0, Math.PI / 4])], [2, el.area('B', 'slope', Math.sin, Math.cos, [Math.PI / 4, Math.PI / 2])]], { pi: true }),
+      steps: [['Crossing', t`\sin x = \cos x \Rightarrow x = \tfrac{\pi}{4}`, 'Top and bottom trade places here.'], ['First part', t`@A:A{\int_0^{\pi/4}(\cos x - \sin x)\,dx = \sqrt{2} - 1}`, 'Antiderivative $\\sin x + \\cos x$.'], ['Both parts', t`@m:B{\sqrt{2} - 1} \text{ again} \Rightarrow 2\sqrt{2} - 2 \approx 0.83`, 'By symmetry about $\\frac{\\pi}{4}$.']] },
+    { level: 'exam', q: t`Find the area between $y^2 = x$ and $y = x - 2$.`,
+      fig: fig([-1, 6, -2.4, 3.4], [[0, el.par('p', 'input', (s) => [s * s, s], [-2.4, 2.4], { label: 'x = y²' }), el.fn('l', 'output', 'x-2', 'y = x − 2')], [0, el.pt('a', 'neutral', [1, -1]), el.pt('b', 'neutral', [4, 2])], [1, el.poly('A', 'area', [...Array.from({ length: 31 }, (_, i) => { const y = -1 + i / 10; return [y * y, y] as [number, number]; })])]]),
+      steps: [['Meeting points', t`y^2 = y + 2 \Rightarrow y = -1, \; 2`, 'Solve for $x$ in both equations: horizontal strips.'], ['Right minus left', t`@A:A{\int_{-1}^{2}\left(@y:l{(y + 2)} - @x:p{y^2}\right)dy}`, 'The line is on the right everywhere.'], ['Evaluate', t`\left[\tfrac{y^2}{2} + 2y - \tfrac{y^3}{3}\right]_{-1}^{2} = \tfrac{10}{3} + \tfrac{7}{6} = \tfrac{9}{2}`, 'Vertical strips would need two integrals, split at $x = 1$.']] },
+  ],
+  'average-value': [
+    { level: 'basic', q: t`Find the average value of $f(x) = x^2$ on $[0, 3]$ and where it is reached.`,
+      fig: fig([-0.5, 3.8, -1.2, 10], [[0, el.fn('f', 'output', 'x^2', 'x²'), el.area('A', 'area', (x) => x * x, '0', [0, 3])], [1, el.seg('m', 'slope', [0, 3], [3, 3], { label: '3', dashed: true })], [2, el.pt('c', 'input', [Math.sqrt(3), 3], '√3')]]),
+      steps: [['Integral', t`@A:A{\int_0^3 x^2\,dx = 9}`, 'Area under the curve.'], ['Divide', t`@m:m{\bar{f} = \tfrac{9}{3} = 3}`, 'By the length of the interval.'], ['Where', t`x^2 = 3 \Rightarrow @x:c{x = \sqrt{3}}`, 'Only the positive solution lies in the interval.']] },
+    { level: 'intermediate', q: t`Find the average height of a half circle with radius 2.`,
+      fig: fig([-3, 3, -0.6, 2.8], [[0, el.par('c', 'output', (s) => [2 * Math.cos(s), 2 * Math.sin(s)], [0, Math.PI]), el.area('A', 'area', (x) => Math.sqrt(Math.max(0, 4 - x * x)), '0', [-2, 2])], [1, el.seg('m', 'slope', [-2, Math.PI / 2], [2, Math.PI / 2], { label: 'π/2', dashed: true })]], { equal: true }),
+      steps: [['Area', t`@A:A{\tfrac{1}{2}\pi \cdot 4 = 2\pi}`, 'Geometry replaces the integral.'], ['Divide', t`@m:m{\bar{f} = \tfrac{2\pi}{4} = \tfrac{\pi}{2} \approx 1.57}`, 'By the width 4. This is about 79 % of the largest height.']] },
+    { level: 'exam', q: t`Find all $b > 0$ for which the average value of $f(x) = 2 + 6x - 3x^2$ on $[0, b]$ is 3.`,
+      fig: fig([-0.6, 3.6, -3.5, 6], [[0, el.fn('f', 'output', '2+6x-3x^2', 'f')], [1, el.fn('g', 'area', '2+3x-x^2', { label: 'average on [0, b]', dashed: true })], [2, el.seg('m', 'slope', [0, 3], [3.6, 3], { label: '3', dashed: true }), el.pt('p', 'input', [(3 - Math.sqrt(5)) / 2, 3]), el.pt('q', 'input', [(3 + Math.sqrt(5)) / 2, 3])]]),
+      steps: [['Integral', t`\int_0^b f\,dx = 2b + 3b^2 - b^3`, 'With the letter $b$ as the upper limit.'], ['Average', t`@A:g{2 + 3b - b^2} = @m:m{3}`, 'Divide by $b$.'], ['Solve', t`b^2 - 3b + 1 = 0 \Rightarrow @x{b = \tfrac{3 \pm \sqrt{5}}{2}}`, 'Both are positive: about 0.38 and 2.62.']] },
+  ],
+  'cross-sections': [
+    { level: 'basic', q: t`The base of a solid is the triangle under $y = 2 - x$ in the first quadrant. Slices at right angles to the $x$-axis are squares. Find the volume.`,
+      fig: fig([-0.6, 3, -0.6, 2.6], [[0, el.poly('b', 'area', [[0, 0], [2, 0], [0, 2]])], [0, el.seg('s', 'slope', [0.8, 0], [0.8, 1.2], 's = 2 − x')]], { equal: true }),
+      steps: [['Slice', t`@m:s{s = 2 - x} \Rightarrow A(x) = (2 - x)^2`, 'The side stands on the base region.'], ['Integrate', t`V = \int_0^2 (2 - x)^2\,dx = \tfrac{8}{3}`, 'A pyramid: one third of $4 \\cdot 2$.']] },
+    { level: 'intermediate', q: t`The base is the region between $y = x^2$ and $y = 1$. Slices at right angles to the $y$-axis are squares. Find the volume.`,
+      fig: fig([-1.8, 1.8, -0.4, 1.7], [[0, el.area('b', 'area', '1', 'x^2', [-1, 1]), el.fn('p', 'output', 'x^2', 'y = x²')], [0, el.seg('s', 'slope', [-0.7, 0.49], [0.7, 0.49], 's')]], { equal: true }),
+      steps: [['Slice at height y', t`@m:s{s = 2\sqrt{y}} \Rightarrow A(y) = 4y`, 'The slice is horizontal, from $-\\sqrt{y}$ to $\\sqrt{y}$.'], ['Integrate over y', t`V = \int_0^1 4y\,dy = 2`, 'The variable is the one at right angles to the slices.']] },
+    { level: 'exam', q: t`A wedge is cut from a cylinder of radius 3 by two planes. One is horizontal, the other meets it at 45° along a diameter. Find the volume of the wedge.`,
+      fig: fig([-4.5, 4.5, -1.2, 4.4], [[0, el.par('b', 'output', (s) => [3 * Math.cos(s), 3 * Math.sin(s)], [0, Math.PI], { label: 'base from above' }), el.seg('d', 'neutral', [-3, 0], [3, 0], 'diameter')], [0, el.seg('s', 'slope', [1, 0], [1, Math.sqrt(8)], '√(9 − x²)')]], { equal: true }),
+      steps: [['Slice', t`@m:s{\sqrt{9 - x^2}} \text{ is one leg}`, 'Slices at right angles to the diameter are right triangles.'], ['Area', t`45^\circ \Rightarrow \text{both legs equal} \Rightarrow A(x) = \tfrac{1}{2}(9 - x^2)`, 'The height equals the distance from the diameter.'], ['Integrate', t`V = \int_{-3}^{3}\tfrac{1}{2}(9 - x^2)\,dx = 27 - 9 = 18`, 'No $\\pi$ in the answer, although a circle is involved.']] },
+  ],
+  'disks-washers': [
+    { level: 'basic', q: t`The region under $y = \sqrt{x}$ for $0 \le x \le 4$ turns around the $x$-axis. Find the volume.`,
+      fig: fig([-0.8, 5, -2.6, 2.6], [[0, el.area('A', 'area', (x) => Math.sqrt(x), '0', [0, 4]), el.par('f', 'output', (s) => [s * s, s], [0, 2], { label: '√x' })], [1, el.par('g', 'output', (s) => [s * s, -s], [0, 2], { dashed: true }), el.par('e', 'slope', (s) => [2.5 + 0.35 * Math.cos(s), Math.sqrt(2.5) * Math.sin(s)], [0, 2 * Math.PI], { label: 'disk' })]], { equal: true }),
+      steps: [['Slice', t`R = @y:f{\sqrt{x}} \Rightarrow A(x) = \pi x`, 'The height of the curve is the radius.'], ['Integrate', t`V = \pi\int_0^4 x\,dx = @m:e{8\pi}`, 'Square first, then integrate.']] },
+    { level: 'intermediate', q: t`The region between $y = \sqrt{x}$ and $y = x$ turns around the $x$-axis. Find the volume.`,
+      fig: fig([-0.4, 1.7, -0.3, 1.4], [[0, el.par('f', 'output', (s) => [s * s, s], [0, 1.2], { label: '√x' }), el.fn('g', 'input', 'x', 'x')], [0, el.area('A', 'area', (x) => Math.sqrt(x), 'x', [0, 1])], [1, el.seg('R', 'slope', [0.4, 0.4], [0.4, Math.sqrt(0.4)])]]),
+      steps: [['Meeting points', t`\sqrt{x} = x \Rightarrow x = 0, \; 1`, 'The root is on the outside.'], ['Washer', t`A(x) = \pi\left((@y:f{\sqrt{x}})^2 - @x:g{x}^2\right) = \pi(x - x^2)`, 'Outer square minus inner square.'], ['Integrate', t`V = \pi\left(\tfrac{1}{2} - \tfrac{1}{3}\right) = \tfrac{\pi}{6}`, 'Not $\\pi\\int(\\sqrt{x} - x)^2\\,dx$.']] },
+    { level: 'exam', q: t`The region between $y = x^2$ and $y = 4$ turns around the line $y = 5$. Find the volume.`,
+      fig: fig([-3.4, 3.4, -0.8, 6], [[0, el.fn('f', 'output', 'x^2', 'x²'), el.area('A', 'area', '4', 'x^2', [-2, 2]), el.fn('k', 'neutral', '5', { label: 'axis y = 5', dashed: true })], [0, el.seg('R', 'slope', [1, 5], [1, 1], 'R'), el.seg('r', 'input', [-1, 5], [-1, 4], 'r')]]),
+      steps: [['Radii from the axis', t`@m:R{R = 5 - x^2}, \quad @x:r{r = 5 - 4 = 1}`, 'The lower curve is farther from the axis, so it is the outer one.'], ['Set up', t`V = \pi\int_{-2}^{2}\left((5 - x^2)^2 - 1\right)dx = 2\pi\int_0^2 (24 - 10x^2 + x^4)\,dx`, 'Even function: twice the right half.'], ['Integrate', t`2\pi\left(48 - \tfrac{80}{3} + \tfrac{32}{5}\right) = \tfrac{832\pi}{15}`, 'About 174.']] },
+  ],
+};

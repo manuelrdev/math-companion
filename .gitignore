@@ -1,0 +1,13 @@
+node_modules/
+dist/
+src-tauri/target/
+.venv/
+__pycache__/
+tmp/
+.DS_Store
+# Holds absolute local paths; regenerate with scripts/book_tools.py index
+docs/BOOK_PATHS.json
+public/pdfjs/
+src-tauri/gen/
+test-results/
+playwright-report/

@@ -1,0 +1,24 @@
+import type { UnitReferences } from '../../authoring';
+
+export const references: UnitReferences = {
+  books: [
+    ['OPENSTAX_AT2E', '1.1', ['real-numbers'], 'primary', 'Practice placing numbers in the smallest set that contains them.'],
+    ['LANG_BM', '1 Numbers', ['real-numbers'], 'honors_challenge', 'Lang proves the everyday rules. Read it slowly and check each claim with numbers.'],
+    ['OPENSTAX_AT2E', '1.2', ['exponents'], 'primary', 'Write out the factors for the first few problems, then trust the laws.'],
+    ['OPENSTAX_AT2E', '1.3', ['radicals'], 'primary', 'The how-to boxes for simplifying and rationalizing are worth copying by hand.'],
+    ['FME_2', 'CAPÍTULO I', ['exponents', 'radicals'], 'drill_ladder', 'In Portuguese. Dense sets on powers and roots with integer and rational exponents.'],
+    ['OPENSTAX_AT2E', '1.4', ['polynomials'], 'primary', 'Draw the area rectangle beside the first five products.'],
+    ['OPENSTAX_AT2E', '1.5', ['factoring'], 'primary', 'Work one example of each pattern, then mix them.'],
+    ['STEWART_SM', '1.3', ['polynomials', 'factoring'], 'worked_examples', 'Solutions to the odd exercises, useful for checking each line.'],
+    ['OPENSTAX_AT2E', '1.6', ['rational-expressions'], 'primary', 'Factor everything before you multiply or cancel.'],
+    ['STEWART_SM', '1.4', ['rational-expressions'], 'worked_examples', 'See how each solution keeps the denominators factored.'],
+  ],
+  videos: [
+    ['PL_TTP', 'Real Numbers and the Number Line', ['real-numbers'], 'A calm start that makes the vocabulary stick.'],
+    ['PL_TTP', 'Exponent Rules', ['exponents'], 'He expands every rule into factors before naming it.'],
+    ['PL_INT', 'Simplifying Radicals', ['radicals'], 'Many examples of pulling squares out of roots.'],
+    ['PL_TTP', 'Multiplying Polynomials', ['polynomials'], 'Distribution done slowly enough to see every term.'],
+    ['PL_INT', 'Factoring Polynomials', ['factoring'], 'One decision process for choosing a factoring method.'],
+    ['PL_INT', 'Rational Expressions', ['rational-expressions'], 'Shows why factoring first saves work.'],
+  ],
+};

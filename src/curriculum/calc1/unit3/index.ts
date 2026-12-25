@@ -1,0 +1,9 @@
+import { unit } from '../../authoring';
+import { examples } from './examples';
+import { exercises } from './exercises';
+import { lessons } from './lessons';
+import { references } from './references';
+import { test } from './test';
+import { visuals } from './visuals';
+
+export default unit('calc1.u3', { lessons, visuals, examples, exercises, test, references });

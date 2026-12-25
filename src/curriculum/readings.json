@@ -1,0 +1,1590 @@
+{
+ "algebra.u1": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "1.1 Real Numbers: Algebra Essentials",
+   "pdfPageStart": 17,
+   "pdfPageEnd": 33,
+   "printedStart": "7"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "1.2 Exponents and Scientific Notation",
+   "pdfPageStart": 34,
+   "pdfPageEnd": 48,
+   "printedStart": "24"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "1.3 Radicals and Rational Exponents",
+   "pdfPageStart": 49,
+   "pdfPageEnd": 59,
+   "printedStart": "39"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "1.4 Polynomials",
+   "pdfPageStart": 60,
+   "pdfPageEnd": 68,
+   "printedStart": "50"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "1.5 Factoring Polynomials",
+   "pdfPageStart": 69,
+   "pdfPageEnd": 77,
+   "printedStart": "59"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "1.6 Rational Expressions",
+   "pdfPageStart": 78,
+   "pdfPageEnd": 85,
+   "printedStart": "68"
+  },
+  {
+   "bookId": "FME_1",
+   "section": "CAPÍTULO III — Conjuntos numéricos",
+   "pdfPageStart": 48,
+   "pdfPageEnd": 64,
+   "printedStart": "40"
+  },
+  {
+   "bookId": "FME_2",
+   "section": "CAPÍTULO I — Potências e raízes",
+   "pdfPageStart": 9,
+   "pdfPageEnd": 34,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "1 Numbers",
+   "pdfPageStart": 17,
+   "pdfPageEnd": 63,
+   "printedStart": "5"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "3 Real Numbers",
+   "pdfPageStart": 71,
+   "pdfPageEnd": 91,
+   "printedStart": "61"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "1.1 Real Numbers",
+   "pdfPageStart": 4,
+   "pdfPageEnd": 8,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "1.2 Exponents and Radicals",
+   "pdfPageStart": 9,
+   "pdfPageEnd": 15,
+   "printedStart": "6"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "1.3 Algebraic Expressions",
+   "pdfPageStart": 16,
+   "pdfPageEnd": 21,
+   "printedStart": "13"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "1.4 Rational Expressions",
+   "pdfPageStart": 22,
+   "pdfPageEnd": 29,
+   "printedStart": "19"
+  }
+ ],
+ "algebra.u2": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "2.1 The Rectangular Coordinate Systems and Graphs",
+   "pdfPageStart": 93,
+   "pdfPageEnd": 107,
+   "printedStart": "83"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "2.2 Linear Equations in One Variable",
+   "pdfPageStart": 108,
+   "pdfPageEnd": 124,
+   "printedStart": "98"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "2.3 Models and Applications",
+   "pdfPageStart": 125,
+   "pdfPageEnd": 134,
+   "printedStart": "115"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "2.4 Complex Numbers",
+   "pdfPageStart": 135,
+   "pdfPageEnd": 143,
+   "printedStart": "125"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "2.5 Quadratic Equations",
+   "pdfPageStart": 144,
+   "pdfPageEnd": 158,
+   "printedStart": "134"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "2.6 Other Types of Equations",
+   "pdfPageStart": 159,
+   "pdfPageEnd": 170,
+   "printedStart": "149"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "2.7 Linear Inequalities and Absolute Value Inequalities",
+   "pdfPageStart": 171,
+   "pdfPageEnd": 181,
+   "printedStart": "161"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "4.1 Linear Functions",
+   "pdfPageStart": 333,
+   "pdfPageEnd": 369,
+   "printedStart": "323"
+  },
+  {
+   "bookId": "FME_7",
+   "section": "CAPÍTULO I — Coordenadas cartesianas no plano",
+   "pdfPageStart": 9,
+   "pdfPageEnd": 35,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "FME_7",
+   "section": "CAPÍTULO II — Equação da reta",
+   "pdfPageStart": 36,
+   "pdfPageEnd": 67,
+   "printedStart": "28"
+  },
+  {
+   "bookId": "FME_7",
+   "section": "CAPÍTULO III — Teoria angular",
+   "pdfPageStart": 68,
+   "pdfPageEnd": 97,
+   "printedStart": "60"
+  },
+  {
+   "bookId": "FME_7",
+   "section": "CAPÍTULO V — Circunferências",
+   "pdfPageStart": 126,
+   "pdfPageEnd": 153,
+   "printedStart": "118"
+  },
+  {
+   "bookId": "FME_1",
+   "section": "CAPÍTULO VIII — Função modular",
+   "pdfPageStart": 192,
+   "pdfPageEnd": 212,
+   "printedStart": "184"
+  },
+  {
+   "bookId": "FME_6",
+   "section": "II. Forma algébrica",
+   "pdfPageStart": 14,
+   "pdfPageEnd": 24,
+   "printedStart": "6"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "2 Linear Equations",
+   "pdfPageStart": 64,
+   "pdfPageEnd": 70,
+   "printedStart": "53"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "4 Quadratic Equations",
+   "pdfPageStart": 92,
+   "pdfPageEnd": 98,
+   "printedStart": "83"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "1.5 Equations",
+   "pdfPageStart": 30,
+   "pdfPageEnd": 38,
+   "printedStart": "27"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "1.6 Complex Numbers",
+   "pdfPageStart": 39,
+   "pdfPageEnd": 41,
+   "printedStart": "36"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "1.8 Inequalities",
+   "pdfPageStart": 53,
+   "pdfPageEnd": 74,
+   "printedStart": "50"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "1.9 The Coordinate Plane; Graphs of Equations; Circles",
+   "pdfPageStart": 75,
+   "pdfPageEnd": 93,
+   "printedStart": "72"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "1.10 Lines",
+   "pdfPageStart": 94,
+   "pdfPageEnd": 103,
+   "printedStart": "91"
+  },
+  {
+   "bookId": "MC_MATEM",
+   "section": "Capítulo 3 Função modular",
+   "pdfPageStart": 51,
+   "pdfPageEnd": 64,
+   "printedStart": "54"
+  },
+  {
+   "bookId": "MC_MATEM",
+   "section": "Capítulo 15 Geometria analítica",
+   "pdfPageStart": 359,
+   "pdfPageEnd": 402,
+   "printedStart": "362"
+  }
+ ],
+ "algebra.u3": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "3.1 Functions and Function Notation",
+   "pdfPageStart": 191,
+   "pdfPageEnd": 214,
+   "printedStart": "181"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "3.2 Domain and Range",
+   "pdfPageStart": 215,
+   "pdfPageEnd": 232,
+   "printedStart": "205"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "3.3 Rates of Change and Behavior of Graphs",
+   "pdfPageStart": 233,
+   "pdfPageEnd": 248,
+   "printedStart": "223"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "3.4 Composition of Functions",
+   "pdfPageStart": 249,
+   "pdfPageEnd": 264,
+   "printedStart": "239"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "3.5 Transformation of Functions",
+   "pdfPageStart": 265,
+   "pdfPageEnd": 296,
+   "printedStart": "255"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "3.6 Absolute Value Functions",
+   "pdfPageStart": 297,
+   "pdfPageEnd": 304,
+   "printedStart": "287"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "3.7 Inverse Functions",
+   "pdfPageStart": 305,
+   "pdfPageEnd": 319,
+   "printedStart": "295"
+  },
+  {
+   "bookId": "FME_1",
+   "section": "CAPÍTULO V — Introdução às funções",
+   "pdfPageStart": 87,
+   "pdfPageEnd": 104,
+   "printedStart": "79"
+  },
+  {
+   "bookId": "FME_1",
+   "section": "CAPÍTULO X — Função composta — Função inversa",
+   "pdfPageStart": 220,
+   "pdfPageEnd": 256,
+   "printedStart": "212"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "13 Functions",
+   "pdfPageStart": 313,
+   "pdfPageEnd": 343,
+   "printedStart": "313"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "2.1 Functions",
+   "pdfPageStart": 145,
+   "pdfPageEnd": 153,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "2.2 Graphs of Functions",
+   "pdfPageStart": 154,
+   "pdfPageEnd": 165,
+   "printedStart": "10"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "2.4 Average Rate of Change of a Function",
+   "pdfPageStart": 177,
+   "pdfPageEnd": 181,
+   "printedStart": "33"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "2.6 Transformations of Functions",
+   "pdfPageStart": 188,
+   "pdfPageEnd": 202,
+   "printedStart": "44"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "2.7 Combining Functions",
+   "pdfPageStart": 203,
+   "pdfPageEnd": 212,
+   "printedStart": "59"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "2.8 One-to-One Functions and Their Inverses",
+   "pdfPageStart": 213,
+   "pdfPageEnd": 224,
+   "printedStart": "69"
+  }
+ ],
+ "algebra.u4": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "5.1 Quadratic Functions",
+   "pdfPageStart": 410,
+   "pdfPageEnd": 428,
+   "printedStart": "400"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "5.2 Power Functions and Polynomial Functions",
+   "pdfPageStart": 429,
+   "pdfPageEnd": 447,
+   "printedStart": "419"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "5.3 Graphs of Polynomial Functions",
+   "pdfPageStart": 448,
+   "pdfPageEnd": 469,
+   "printedStart": "438"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "5.4 Dividing Polynomials",
+   "pdfPageStart": 470,
+   "pdfPageEnd": 480,
+   "printedStart": "460"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "5.5 Zeros of Polynomial Functions",
+   "pdfPageStart": 481,
+   "pdfPageEnd": 493,
+   "printedStart": "471"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "5.6 Rational Functions",
+   "pdfPageStart": 494,
+   "pdfPageEnd": 517,
+   "printedStart": "484"
+  },
+  {
+   "bookId": "FME_1",
+   "section": "CAPÍTULO VII — Funções quadráticas",
+   "pdfPageStart": 145,
+   "pdfPageEnd": 191,
+   "printedStart": "137"
+  },
+  {
+   "bookId": "FME_6",
+   "section": "CAPÍTULO II — Polinômios",
+   "pdfPageStart": 61,
+   "pdfPageEnd": 107,
+   "printedStart": "53"
+  },
+  {
+   "bookId": "FME_6",
+   "section": "CAPÍTULO III — Equações polinomiais",
+   "pdfPageStart": 108,
+   "pdfPageEnd": 155,
+   "printedStart": "100"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "3.1 Quadratic Functions andModels",
+   "pdfPageStart": 251,
+   "pdfPageEnd": 260,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "3.2 Polynomial Functions and Their Graphs",
+   "pdfPageStart": 261,
+   "pdfPageEnd": 277,
+   "printedStart": "11"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "3.3 Dividing Polynomials",
+   "pdfPageStart": 278,
+   "pdfPageEnd": 286,
+   "printedStart": "28"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "3.4 Real Zeros of Polynomials",
+   "pdfPageStart": 287,
+   "pdfPageEnd": 319,
+   "printedStart": "37"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "3.5 Complex Zeros and the Fundamental Theorem of Algebra",
+   "pdfPageStart": 320,
+   "pdfPageEnd": 329,
+   "printedStart": "70"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "3.6 Rational Functions",
+   "pdfPageStart": 330,
+   "pdfPageEnd": 350,
+   "printedStart": "80"
+  },
+  {
+   "bookId": "MC_MATEM",
+   "section": "Capítulo 2 Função do 2o grau",
+   "pdfPageStart": 26,
+   "pdfPageEnd": 50,
+   "printedStart": "29"
+  },
+  {
+   "bookId": "MC_MATEM",
+   "section": "Capítulo 14 Polinômios e equações polinomiais",
+   "pdfPageStart": 330,
+   "pdfPageEnd": 358,
+   "printedStart": "333"
+  }
+ ],
+ "algebra.u5": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "6.1 Exponential Functions",
+   "pdfPageStart": 552,
+   "pdfPageEnd": 570,
+   "printedStart": "542"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "6.2 Graphs of Exponential Functions",
+   "pdfPageStart": 571,
+   "pdfPageEnd": 584,
+   "printedStart": "561"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "6.3 Logarithmic Functions",
+   "pdfPageStart": 585,
+   "pdfPageEnd": 593,
+   "printedStart": "575"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "6.4 Graphs of Logarithmic Functions",
+   "pdfPageStart": 594,
+   "pdfPageEnd": 615,
+   "printedStart": "584"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "6.5 Logarithmic Properties",
+   "pdfPageStart": 616,
+   "pdfPageEnd": 627,
+   "printedStart": "606"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "6.6 Exponential and Logarithmic Equations",
+   "pdfPageStart": 628,
+   "pdfPageEnd": 640,
+   "printedStart": "618"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "6.7 Exponential and Logarithmic Models",
+   "pdfPageStart": 641,
+   "pdfPageEnd": 659,
+   "printedStart": "631"
+  },
+  {
+   "bookId": "FME_2",
+   "section": "CAPÍTULO II — Função exponencial",
+   "pdfPageStart": 35,
+   "pdfPageEnd": 64,
+   "printedStart": "27"
+  },
+  {
+   "bookId": "FME_2",
+   "section": "CAPÍTULO III — Logaritmos",
+   "pdfPageStart": 65,
+   "pdfPageEnd": 87,
+   "printedStart": "57"
+  },
+  {
+   "bookId": "FME_2",
+   "section": "CAPÍTULO IV — Função logarítmica",
+   "pdfPageStart": 88,
+   "pdfPageEnd": 95,
+   "printedStart": "80"
+  },
+  {
+   "bookId": "FME_2",
+   "section": "CAPÍTULO V — Equações exponenciais e logarítmicas",
+   "pdfPageStart": 96,
+   "pdfPageEnd": 119,
+   "printedStart": "88"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "4.1 Exponential Functions",
+   "pdfPageStart": 392,
+   "pdfPageEnd": 399,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "4.2 The Natural Exponential Function",
+   "pdfPageStart": 400,
+   "pdfPageEnd": 406,
+   "printedStart": "9"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "4.3 Logarithmic Functions",
+   "pdfPageStart": 407,
+   "pdfPageEnd": 414,
+   "printedStart": "16"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "4.4 Laws of Logarithms",
+   "pdfPageStart": 415,
+   "pdfPageEnd": 418,
+   "printedStart": "24"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "4.5 Exponential and Logarithmic Equations",
+   "pdfPageStart": 419,
+   "pdfPageEnd": 426,
+   "printedStart": "28"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "4.6 Modeling with Exponential Functions",
+   "pdfPageStart": 427,
+   "pdfPageEnd": 432,
+   "printedStart": "36"
+  },
+  {
+   "bookId": "MC_MATEM",
+   "section": "Capítulo 4 Função exponencial",
+   "pdfPageStart": 65,
+   "pdfPageEnd": 83,
+   "printedStart": "68"
+  },
+  {
+   "bookId": "MC_MATEM",
+   "section": "Capítulo 5 Função logarítmica",
+   "pdfPageStart": 84,
+   "pdfPageEnd": 107,
+   "printedStart": "87"
+  }
+ ],
+ "algebra.u6": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "11.1 Systems of Linear Equations: Two Variables",
+   "pdfPageStart": 1038,
+   "pdfPageEnd": 1056,
+   "printedStart": "1028"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "11.2 Systems of Linear Equations: Three Variables",
+   "pdfPageStart": 1057,
+   "pdfPageEnd": 1068,
+   "printedStart": "1047"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "11.3 Systems of Nonlinear Equations and Inequalities: Two Variables",
+   "pdfPageStart": 1069,
+   "pdfPageEnd": 1080,
+   "printedStart": "1059"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "11.4 Partial Fractions",
+   "pdfPageStart": 1081,
+   "pdfPageEnd": 1090,
+   "printedStart": "1071"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "11.5 Matrices and Matrix Operations",
+   "pdfPageStart": 1091,
+   "pdfPageEnd": 1103,
+   "printedStart": "1081"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "11.6 Solving Systems with Gaussian Elimination",
+   "pdfPageStart": 1104,
+   "pdfPageEnd": 1117,
+   "printedStart": "1094"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "11.7 Solving Systems with Inverses",
+   "pdfPageStart": 1118,
+   "pdfPageEnd": 1132,
+   "printedStart": "1108"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "11.8 Solving Systems with Cramer's Rule",
+   "pdfPageStart": 1133,
+   "pdfPageEnd": 1145,
+   "printedStart": "1123"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "12.1 The Ellipse",
+   "pdfPageStart": 1158,
+   "pdfPageEnd": 1173,
+   "printedStart": "1148"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "12.2 The Hyperbola",
+   "pdfPageStart": 1174,
+   "pdfPageEnd": 1190,
+   "printedStart": "1164"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "12.3 The Parabola",
+   "pdfPageStart": 1191,
+   "pdfPageEnd": 1206,
+   "printedStart": "1181"
+  },
+  {
+   "bookId": "FME_4",
+   "section": "CAPÍTULO IV — Matrizes",
+   "pdfPageStart": 53,
+   "pdfPageEnd": 89,
+   "printedStart": "45"
+  },
+  {
+   "bookId": "FME_4",
+   "section": "CAPÍTULO V — Determinantes",
+   "pdfPageStart": 90,
+   "pdfPageEnd": 134,
+   "printedStart": "82"
+  },
+  {
+   "bookId": "FME_4",
+   "section": "CAPÍTULO VI — Sistemas lineares",
+   "pdfPageStart": 143,
+   "pdfPageEnd": 200,
+   "printedStart": "135"
+  },
+  {
+   "bookId": "FME_7",
+   "section": "CAPÍTULO VII — Cônicas",
+   "pdfPageStart": 176,
+   "pdfPageEnd": 205,
+   "printedStart": "168"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "17 Determinants",
+   "pdfPageStart": 399,
+   "pdfPageEnd": 424,
+   "printedStart": "401"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "9.1 Systems of Linear Equations in Two Variables",
+   "pdfPageStart": 652,
+   "pdfPageEnd": 658,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "9.3 Matrices and Systems of Linear Equations",
+   "pdfPageStart": 667,
+   "pdfPageEnd": 677,
+   "printedStart": "16"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "9.6 Determinants and Cramer’s Rule",
+   "pdfPageStart": 695,
+   "pdfPageEnd": 708,
+   "printedStart": "44"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "9.7 Partial Fractions",
+   "pdfPageStart": 709,
+   "pdfPageEnd": 718,
+   "printedStart": "58"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "9.8 Systems of Nonlinear Equations",
+   "pdfPageStart": 719,
+   "pdfPageEnd": 726,
+   "printedStart": "68"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "10.1 Parabolas",
+   "pdfPageStart": 768,
+   "pdfPageEnd": 771,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "10.2 Ellipses",
+   "pdfPageStart": 772,
+   "pdfPageEnd": 780,
+   "printedStart": "5"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "10.3 Hyperbolas",
+   "pdfPageStart": 781,
+   "pdfPageEnd": 788,
+   "printedStart": "14"
+  }
+ ],
+ "trig.u1": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "7.1 Angles",
+   "pdfPageStart": 692,
+   "pdfPageEnd": 713,
+   "printedStart": "682"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "7.2 Right Triangle Trigonometry",
+   "pdfPageStart": 714,
+   "pdfPageEnd": 726,
+   "printedStart": "704"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO II — Razões trigonométricas no triângulo retângulo",
+   "pdfPageStart": 20,
+   "pdfPageEnd": 32,
+   "printedStart": "10"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO III — Arcos e ângulos",
+   "pdfPageStart": 34,
+   "pdfPageEnd": 48,
+   "printedStart": "24"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "§1. RADIAN MEASURE",
+   "pdfPageStart": 250,
+   "pdfPageEnd": 252,
+   "printedStart": "249"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "6.1 Angle Measure",
+   "pdfPageStart": 507,
+   "pdfPageEnd": 511,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "6.2 Trigonometry of Right Triangles",
+   "pdfPageStart": 512,
+   "pdfPageEnd": 516,
+   "printedStart": "6"
+  }
+ ],
+ "trig.u2": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "7.3 Unit Circle",
+   "pdfPageStart": 727,
+   "pdfPageEnd": 745,
+   "printedStart": "717"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "7.4 The Other Trigonometric Functions",
+   "pdfPageStart": 746,
+   "pdfPageEnd": 760,
+   "printedStart": "736"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO IV — Razões trigonométricas na circunferência",
+   "pdfPageStart": 49,
+   "pdfPageEnd": 70,
+   "printedStart": "39"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO V — Relações fundamentais",
+   "pdfPageStart": 71,
+   "pdfPageEnd": 81,
+   "printedStart": "61"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO VI — Arcos notáveis",
+   "pdfPageStart": 82,
+   "pdfPageEnd": 88,
+   "printedStart": "72"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO VII — Redução ao 1º quadrante",
+   "pdfPageStart": 89,
+   "pdfPageEnd": 94,
+   "printedStart": "79"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "§2. SINE AND COSINE",
+   "pdfPageStart": 253,
+   "pdfPageEnd": 264,
+   "printedStart": "252"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "5.1 The Unit Circle",
+   "pdfPageStart": 449,
+   "pdfPageEnd": 453,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "5.2 Trigonometric Functions of Real Numbers",
+   "pdfPageStart": 454,
+   "pdfPageEnd": 458,
+   "printedStart": "6"
+  }
+ ],
+ "trig.u3": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "8.1 Graphs of the Sine and Cosine Functions",
+   "pdfPageStart": 769,
+   "pdfPageEnd": 788,
+   "printedStart": "759"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "8.2 Graphs of the Other Trigonometric Functions",
+   "pdfPageStart": 789,
+   "pdfPageEnd": 809,
+   "printedStart": "779"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "8.3 Inverse Trigonometric Functions",
+   "pdfPageStart": 810,
+   "pdfPageEnd": 822,
+   "printedStart": "800"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO VIII — Funções circulares",
+   "pdfPageStart": 96,
+   "pdfPageEnd": 128,
+   "printedStart": "86"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO XIII — Funções circulares inversas",
+   "pdfPageStart": 207,
+   "pdfPageEnd": 222,
+   "printedStart": "197"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "§3. THE GRAPHS",
+   "pdfPageStart": 265,
+   "pdfPageEnd": 266,
+   "printedStart": "264"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "5.3 Trigonometric Graphs",
+   "pdfPageStart": 459,
+   "pdfPageEnd": 473,
+   "printedStart": "11"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "5.4 More Trigonometric Graphs",
+   "pdfPageStart": 474,
+   "pdfPageEnd": 484,
+   "printedStart": "26"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "5.5 Inverse Trigonometric Functions and Their Graphs",
+   "pdfPageStart": 485,
+   "pdfPageEnd": 487,
+   "printedStart": "37"
+  }
+ ],
+ "trig.u4": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "9.1 Verifying Trigonometric Identities and Using Trigonometric Identities to Simplify Trigonometric Expressions",
+   "pdfPageStart": 831,
+   "pdfPageEnd": 841,
+   "printedStart": "821"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "9.2 Sum and Difference Identities",
+   "pdfPageStart": 842,
+   "pdfPageEnd": 856,
+   "printedStart": "832"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "9.3 Double-Angle, Half-Angle, and Reduction Formulas",
+   "pdfPageStart": 857,
+   "pdfPageEnd": 869,
+   "printedStart": "847"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "9.4 Sum-to-Product and Product-to-Sum Formulas",
+   "pdfPageStart": 870,
+   "pdfPageEnd": 877,
+   "printedStart": "860"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "9.5 Solving Trigonometric Equations",
+   "pdfPageStart": 878,
+   "pdfPageEnd": 893,
+   "printedStart": "868"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO IX — Transformações",
+   "pdfPageStart": 129,
+   "pdfPageEnd": 156,
+   "printedStart": "119"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO X — Identidades",
+   "pdfPageStart": 157,
+   "pdfPageEnd": 168,
+   "printedStart": "147"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "CAPÍTULO XI — Equações",
+   "pdfPageStart": 169,
+   "pdfPageEnd": 191,
+   "printedStart": "159"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "§5. ADDITION FORMULAS",
+   "pdfPageStart": 273,
+   "pdfPageEnd": 277,
+   "printedStart": "272"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "7.1 Trigonometric Identities",
+   "pdfPageStart": 546,
+   "pdfPageEnd": 553,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "7.2 Addition and Subtraction Formulas",
+   "pdfPageStart": 554,
+   "pdfPageEnd": 560,
+   "printedStart": "9"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "7.3 Double-Angle, Half-Angle, and Product-SumFormulas",
+   "pdfPageStart": 561,
+   "pdfPageEnd": 571,
+   "printedStart": "16"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "7.4 Basic Trigonometric Equations",
+   "pdfPageStart": 572,
+   "pdfPageEnd": 575,
+   "printedStart": "27"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "7.5 More Trigonometric Equations",
+   "pdfPageStart": 576,
+   "pdfPageEnd": 582,
+   "printedStart": "31"
+  }
+ ],
+ "trig.u5": [
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "10.1 Non-right Triangles: Law of Sines",
+   "pdfPageStart": 903,
+   "pdfPageEnd": 920,
+   "printedStart": "893"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "10.2 Non-right Triangles: Law of Cosines",
+   "pdfPageStart": 921,
+   "pdfPageEnd": 934,
+   "printedStart": "911"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "10.3 Polar Coordinates",
+   "pdfPageStart": 935,
+   "pdfPageEnd": 948,
+   "printedStart": "925"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "10.4 Polar Coordinates: Graphs",
+   "pdfPageStart": 949,
+   "pdfPageEnd": 967,
+   "printedStart": "939"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "10.5 Polar Form of Complex Numbers",
+   "pdfPageStart": 968,
+   "pdfPageEnd": 978,
+   "printedStart": "958"
+  },
+  {
+   "bookId": "OPENSTAX_AT2E",
+   "section": "10.8 Vectors",
+   "pdfPageStart": 1004,
+   "pdfPageEnd": 1025,
+   "printedStart": "994"
+  },
+  {
+   "bookId": "FME_3",
+   "section": "APÊNDICE B: Trigonometria em triângulos quaisquer",
+   "pdfPageStart": 236,
+   "pdfPageEnd": 249,
+   "printedStart": "226"
+  },
+  {
+   "bookId": "FME_6",
+   "section": "III. Forma trigonométrica",
+   "pdfPageStart": 25,
+   "pdfPageEnd": 39,
+   "printedStart": "17"
+  },
+  {
+   "bookId": "FME_6",
+   "section": "IV. Potenciação",
+   "pdfPageStart": 40,
+   "pdfPageEnd": 45,
+   "printedStart": "32"
+  },
+  {
+   "bookId": "LANG_BM",
+   "section": "§2. POLAR FORM",
+   "pdfPageStart": 379,
+   "pdfPageEnd": 381,
+   "printedStart": "380"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "6.5 The Law of Sines",
+   "pdfPageStart": 526,
+   "pdfPageEnd": 530,
+   "printedStart": "20"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "6.6 The Law of Cosines",
+   "pdfPageStart": 531,
+   "pdfPageEnd": 535,
+   "printedStart": "25"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "8.1 Polar Coordinates",
+   "pdfPageStart": 594,
+   "pdfPageEnd": 597,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "8.2 Graphs of Polar Equations",
+   "pdfPageStart": 598,
+   "pdfPageEnd": 604,
+   "printedStart": "5"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "8.3 Polar Formof Complex Numbers; De Moivre’s Theorem",
+   "pdfPageStart": 605,
+   "pdfPageEnd": 616,
+   "printedStart": "12"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "8.5 Vectors",
+   "pdfPageStart": 628,
+   "pdfPageEnd": 633,
+   "printedStart": "35"
+  },
+  {
+   "bookId": "STEWART_SM",
+   "section": "8.6 The Dot Product",
+   "pdfPageStart": 634,
+   "pdfPageEnd": 637,
+   "printedStart": "41"
+  }
+ ],
+ "calc1.u1": [
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "2.1 Rates of Change and Tangent Lines to Curves",
+   "pdfPageStart": 80,
+   "pdfPageEnd": 86,
+   "printedStart": "56"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "2.2 Limit of a Function and Limit Laws",
+   "pdfPageStart": 87,
+   "pdfPageEnd": 97,
+   "printedStart": "63"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "2.3 The Precise Definition of a Limit",
+   "pdfPageStart": 98,
+   "pdfPageEnd": 106,
+   "printedStart": "74"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "2.4 One-Sided Limits",
+   "pdfPageStart": 107,
+   "pdfPageEnd": 113,
+   "printedStart": "83"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "2.5 Continuity",
+   "pdfPageStart": 114,
+   "pdfPageEnd": 125,
+   "printedStart": "90"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "2.6 Limits Involving Infinity; Asymptotes of Graphs",
+   "pdfPageStart": 126,
+   "pdfPageEnd": 138,
+   "printedStart": "102"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "CAPÍTULO II — Limite",
+   "pdfPageStart": 28,
+   "pdfPageEnd": 61,
+   "printedStart": "20"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "CAPÍTULO III — O infinito",
+   "pdfPageStart": 62,
+   "pdfPageEnd": 94,
+   "printedStart": "54"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "CAPÍTULO IV — Complemento sobre limites",
+   "pdfPageStart": 95,
+   "pdfPageEnd": 122,
+   "printedStart": "87"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "CAPÍTULO V — Continuidade",
+   "pdfPageStart": 123,
+   "pdfPageEnd": 134,
+   "printedStart": "115"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "5 Limits",
+   "pdfPageStart": 110,
+   "pdfPageEnd": 134,
+   "printedStart": "90"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "6 Continuous Functions",
+   "pdfPageStart": 135,
+   "pdfPageEnd": 141,
+   "printedStart": "115"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "7 Three Hard Theorems",
+   "pdfPageStart": 142,
+   "pdfPageEnd": 152,
+   "printedStart": "122"
+  }
+ ],
+ "calc1.u2": [
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.1 Tangent Lines and the Derivative at a Point",
+   "pdfPageStart": 146,
+   "pdfPageEnd": 149,
+   "printedStart": "122"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.2 The Derivative as a Function",
+   "pdfPageStart": 150,
+   "pdfPageEnd": 158,
+   "printedStart": "126"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.3 Differentiation Rules",
+   "pdfPageStart": 159,
+   "pdfPageEnd": 168,
+   "printedStart": "135"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.4 The Derivative as a Rate of Change",
+   "pdfPageStart": 169,
+   "pdfPageEnd": 177,
+   "printedStart": "145"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.5 Derivatives of Trigonometric Functions",
+   "pdfPageStart": 178,
+   "pdfPageEnd": 183,
+   "printedStart": "154"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "CAPÍTULO VI — Derivadas",
+   "pdfPageStart": 135,
+   "pdfPageEnd": 151,
+   "printedStart": "127"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "CAPÍTULO VII — Regras de derivação",
+   "pdfPageStart": 152,
+   "pdfPageEnd": 170,
+   "printedStart": "144"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "9 Derivatives",
+   "pdfPageStart": 169,
+   "pdfPageEnd": 187,
+   "printedStart": "149"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "10 Differentiation",
+   "pdfPageStart": 188,
+   "pdfPageEnd": 207,
+   "printedStart": "168"
+  }
+ ],
+ "calc1.u3": [
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.6 The Chain Rule",
+   "pdfPageStart": 184,
+   "pdfPageEnd": 191,
+   "printedStart": "160"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.7 Implicit Differentiation",
+   "pdfPageStart": 192,
+   "pdfPageEnd": 196,
+   "printedStart": "168"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.8 Derivatives of Inverse Functions and Logarithms",
+   "pdfPageStart": 197,
+   "pdfPageEnd": 207,
+   "printedStart": "173"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.9 Inverse Trigonometric Functions",
+   "pdfPageStart": 208,
+   "pdfPageEnd": 213,
+   "printedStart": "184"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.10 Related Rates",
+   "pdfPageStart": 214,
+   "pdfPageEnd": 221,
+   "printedStart": "190"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.11 Linearization and Differentials",
+   "pdfPageStart": 222,
+   "pdfPageEnd": 233,
+   "printedStart": "198"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "IV. Derivada de uma função composta (regra da cadeia)",
+   "pdfPageStart": 160,
+   "pdfPageEnd": 162,
+   "printedStart": "152"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "V. Derivada da função inversa",
+   "pdfPageStart": 163,
+   "pdfPageEnd": 168,
+   "printedStart": "155"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "12 Inverse Functions",
+   "pdfPageStart": 250,
+   "pdfPageEnd": 272,
+   "printedStart": "230"
+  }
+ ],
+ "calc1.u4": [
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "4.1 Extreme Values of Functions on Closed Intervals",
+   "pdfPageStart": 243,
+   "pdfPageEnd": 250,
+   "printedStart": "219"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "4.2 The Mean Value Theorem",
+   "pdfPageStart": 251,
+   "pdfPageEnd": 257,
+   "printedStart": "227"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "4.3 Monotonic Functions and the First Derivative Test",
+   "pdfPageStart": 258,
+   "pdfPageEnd": 262,
+   "printedStart": "234"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "4.4 Concavity and Curve Sketching",
+   "pdfPageStart": 263,
+   "pdfPageEnd": 275,
+   "printedStart": "239"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "4.5 Indeterminate Forms and L’HÔpital’s Rule",
+   "pdfPageStart": 276,
+   "pdfPageEnd": 284,
+   "printedStart": "252"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "4.6 Applied Optimization",
+   "pdfPageStart": 285,
+   "pdfPageEnd": 296,
+   "printedStart": "261"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "CAPÍTULO VIII — Estudo da variação das funções",
+   "pdfPageStart": 171,
+   "pdfPageEnd": 215,
+   "printedStart": "163"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "11 Significance of the Derivative",
+   "pdfPageStart": 208,
+   "pdfPageEnd": 249,
+   "printedStart": "188"
+  }
+ ],
+ "calc1.u5": [
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "4.8 Antiderivatives",
+   "pdfPageStart": 302,
+   "pdfPageEnd": 311,
+   "printedStart": "278"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "5.1 Area and Estimating with Finite Sums",
+   "pdfPageStart": 320,
+   "pdfPageEnd": 329,
+   "printedStart": "296"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "5.2 Sigma Notation and Limits of Finite Sums",
+   "pdfPageStart": 330,
+   "pdfPageEnd": 336,
+   "printedStart": "306"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "5.3 The Definite Integral",
+   "pdfPageStart": 337,
+   "pdfPageEnd": 349,
+   "printedStart": "313"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "5.4 The Fundamental Theorem of Calculus",
+   "pdfPageStart": 350,
+   "pdfPageEnd": 361,
+   "printedStart": "326"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "5.5 Indefinite Integrals and the Substitution Method",
+   "pdfPageStart": 362,
+   "pdfPageEnd": 368,
+   "printedStart": "338"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "5.6 Definite Integral Substitutions and the Area Between Curves",
+   "pdfPageStart": 369,
+   "pdfPageEnd": 379,
+   "printedStart": "345"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "CAPÍTULO IX — Noções de Cálculo Integral",
+   "pdfPageStart": 216,
+   "pdfPageEnd": 243,
+   "printedStart": "208"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "13 Integrals",
+   "pdfPageStart": 273,
+   "pdfPageEnd": 304,
+   "printedStart": "253"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "14 The Fundamental Theorem of Calculus",
+   "pdfPageStart": 305,
+   "pdfPageEnd": 322,
+   "printedStart": "285"
+  }
+ ],
+ "calc1.u6": [
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "5.3 The Definite Integral",
+   "pdfPageStart": 337,
+   "pdfPageEnd": 349,
+   "printedStart": "313"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "5.6 Definite Integral Substitutions and the Area Between Curves",
+   "pdfPageStart": 369,
+   "pdfPageEnd": 379,
+   "printedStart": "345"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "6.1 Volumes Using Cross-Sections",
+   "pdfPageStart": 388,
+   "pdfPageEnd": 398,
+   "printedStart": "364"
+  },
+  {
+   "bookId": "FME_8",
+   "section": "V. Uma aplicação geométrica: cálculo de volumes",
+   "pdfPageStart": 241,
+   "pdfPageEnd": 243,
+   "printedStart": "233"
+  }
+ ]
+}

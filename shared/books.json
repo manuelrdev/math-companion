@@ -1,0 +1,16 @@
+[
+  { "id": "OPENSTAX_AT2E", "match": "Algebra-and-Trigonometry-2e", "title": "Algebra and Trigonometry, 2nd Edition (OpenStax)", "short": "OpenStax Algebra & Trigonometry", "language": "en", "pdfPages": 1516 },
+  { "id": "THOMAS_ET15", "match": "Early Transcendentals, 15th Edition", "title": "Thomas' Calculus: Early Transcendentals, 15th Edition", "short": "Thomas' Calculus ET", "language": "en", "pdfPages": 1351 },
+  { "id": "THOMAS_STD15", "match": "Calculus, 15_e", "title": "Thomas' Calculus, 15th Edition", "short": "Thomas' Calculus", "language": "en", "pdfPages": 1347 },
+  { "id": "LANG_BM", "match": "Basic Mathematics", "title": "Basic Mathematics (Serge Lang)", "short": "Lang, Basic Mathematics", "language": "en", "pdfPages": 471 },
+  { "id": "STEWART_SM", "match": "Stewart Precalculus 8th Edition", "title": "Student Solutions Manual for Stewart Precalculus, 8th Edition", "short": "Stewart Solutions Manual", "language": "en", "pdfPages": 925 },
+  { "id": "SPIVAK_CALC4", "match": "Calculus (4th Edition) (Michael Spivak)", "title": "Calculus, 4th Edition (Michael Spivak)", "short": "Spivak, Calculus", "language": "en", "pdfPages": 704 },
+  { "id": "FME_1", "match": "matematica-elementar-1", "title": "Fundamentos de Matemática Elementar 1: Conjuntos, Funções", "short": "FME 1: Conjuntos, Funções", "language": "pt", "pdfPages": 420 },
+  { "id": "FME_2", "match": "matematica-elementar-2", "title": "Fundamentos de Matemática Elementar 2: Logaritmos", "short": "FME 2: Logaritmos", "language": "pt", "pdfPages": 228 },
+  { "id": "FME_3", "match": "matematica-elementar-3", "title": "Fundamentos de Matemática Elementar 3: Trigonometria", "short": "FME 3: Trigonometria", "language": "pt", "pdfPages": 324 },
+  { "id": "FME_4", "match": "matematica-elementar-4", "title": "Fundamentos de Matemática Elementar 4: Sequências, Matrizes, Determinantes, Sistemas", "short": "FME 4: Matrizes, Sistemas", "language": "pt", "pdfPages": 292 },
+  { "id": "FME_6", "match": "matematica-elementar-6", "title": "Fundamentos de Matemática Elementar 6: Complexos, Polinômios, Equações", "short": "FME 6: Complexos, Polinômios", "language": "pt", "pdfPages": 260 },
+  { "id": "FME_7", "match": "matematica-elementar-7", "title": "Fundamentos de Matemática Elementar 7: Geometria Analítica", "short": "FME 7: Geometria Analítica", "language": "pt", "pdfPages": 324 },
+  { "id": "FME_8", "match": "matematica-elementar-8", "title": "Fundamentos de Matemática Elementar 8: Limites, Derivadas, Noções de Integral", "short": "FME 8: Limites, Derivadas", "language": "pt", "pdfPages": 292 },
+  { "id": "MC_MATEM", "match": "MC_MATEM_EM", "title": "Manual Compacto de Matemática: Ensino Médio", "short": "Manual Compacto", "language": "pt", "pdfPages": 428 }
+]
