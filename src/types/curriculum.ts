@@ -2,6 +2,8 @@ import type { CueId } from '../theme/cues';
 import type { BookReference, VideoReference } from './references';
 
 export type SubjectId = 'algebra' | 'trig' | 'calc1';
+/** Where a student starts: a subject, or the short way to calculus through two of them. */
+export type StartId = SubjectId | 'precalc';
 /** e.g. "calc1.u1", "calc1.u1.squeeze", "calc1.u1.squeeze.t2.03" */
 export type UnitId = `${SubjectId}.u${number}`;
 export type LessonId = `${UnitId}.${string}`;
@@ -183,6 +185,18 @@ export interface LessonExercises {
 
 export interface Formula { name: string; tex: CueTex }
 
+/** A self-contained explanation, read before the worked examples. */
+export interface GuidedReading {
+  /** A mental model in plain words. */
+  intuition: RichText;
+  /** The rule, with what it needs kept apart from what it gives. */
+  formalStatement?: { title: string; hypotheses: RichText[]; conclusion: CueTex };
+  /** How to solve problems of this kind: check the conditions, split the work, test the result. */
+  solvingStrategy: { title: string; steps: RichText[]; spivakInsight?: RichText };
+  /** Where the topic comes back in Calculus 1. */
+  calc1Bridge?: RichText;
+}
+
 export interface Lesson {
   id: LessonId;
   title: string;
@@ -191,6 +205,7 @@ export interface Lesson {
   /** "See the Connection": ties the animation to the symbols. */
   connection: { text: RichText; tex: CueTex };
   concept: { steps: ConceptStep[]; pitfalls: Pitfall[] };
+  guidedReading?: GuidedReading;
   examples: WorkedExample[];
   exercises: LessonExercises;
   formulas: Formula[];

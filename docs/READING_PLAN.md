@@ -230,12 +230,26 @@ PDF page ranges come from `BOOK_INDEX.json`. Extract at most 25 pages per call.
 
 | Book | Section | PDF pages | Printed from |
 |---|---|---|---|
+| THOMAS_ET15 | 1.1 Functions and Their Graphs | 25–37 | 1 |
+| THOMAS_ET15 | 1.2 Combining Functions; Shifting and Scaling Graphs | 38–44 | 14 |
+| THOMAS_ET15 | 1.3 Trigonometric Functions | 45–52 | 21 |
+| THOMAS_ET15 | 1.5 Exponential Functions | 57–61 | 33 |
+| THOMAS_ET15 | 1.6 Inverse Functions and Logarithms | 62–74 | 38 |
+| THOMAS_STD15 | 1.1 Functions and Their Graphs | 25–37 | 1 |
+| THOMAS_STD15 | 1.2 Combining Functions; Shifting and Scaling Graphs | 38–44 | 14 |
+| THOMAS_STD15 | 1.3 Trigonometric Functions | 45–52 | 21 |
 | THOMAS_ET15 | 2.1 Rates of Change and Tangent Lines to Curves | 80–86 | 56 |
 | THOMAS_ET15 | 2.2 Limit of a Function and Limit Laws | 87–97 | 63 |
 | THOMAS_ET15 | 2.3 The Precise Definition of a Limit | 98–106 | 74 |
 | THOMAS_ET15 | 2.4 One-Sided Limits | 107–113 | 83 |
 | THOMAS_ET15 | 2.5 Continuity | 114–125 | 90 |
 | THOMAS_ET15 | 2.6 Limits Involving Infinity; Asymptotes of Graphs | 126–138 | 102 |
+| THOMAS_STD15 | 2.1 Rates of Change and Tangent Lines to Curves | 62–68 | 38 |
+| THOMAS_STD15 | 2.2 Limit of a Function and Limit Laws | 69–79 | 45 |
+| THOMAS_STD15 | 2.3 The Precise Definition of a Limit | 80–88 | 56 |
+| THOMAS_STD15 | 2.4 One-Sided Limits | 89–95 | 65 |
+| THOMAS_STD15 | 2.5 Continuity | 96–106 | 72 |
+| THOMAS_STD15 | 2.6 Limits Involving Infinity; Asymptotes of Graphs | 107–119 | 83 |
 | FME_8 | CAPÍTULO II — Limite | 28–61 | 20 |
 | FME_8 | CAPÍTULO III — O infinito | 62–94 | 54 |
 | FME_8 | CAPÍTULO IV — Complemento sobre limites | 95–122 | 87 |
@@ -243,6 +257,7 @@ PDF page ranges come from `BOOK_INDEX.json`. Extract at most 25 pages per call.
 | SPIVAK_CALC4 | 5 Limits | 110–134 | 90 |
 | SPIVAK_CALC4 | 6 Continuous Functions | 135–141 | 115 |
 | SPIVAK_CALC4 | 7 Three Hard Theorems | 142–152 | 122 |
+| SPIVAK_MANIFOLDS_SM | Solution manual | 1–63 | None |
 
 ## Calc 2: Derivative Concept & Rules
 
@@ -253,6 +268,12 @@ PDF page ranges come from `BOOK_INDEX.json`. Extract at most 25 pages per call.
 | THOMAS_ET15 | 3.3 Differentiation Rules | 159–168 | 135 |
 | THOMAS_ET15 | 3.4 The Derivative as a Rate of Change | 169–177 | 145 |
 | THOMAS_ET15 | 3.5 Derivatives of Trigonometric Functions | 178–183 | 154 |
+| THOMAS_STD15 | 3.1 Tangent Lines and the Derivative at a Point | 126–129 | 102 |
+| THOMAS_STD15 | 3.2 The Derivative as a Function | 130–138 | 106 |
+| THOMAS_STD15 | 3.3 Differentiation Rules | 139–147 | 115 |
+| THOMAS_STD15 | 3.4 The Derivative as a Rate of Change | 148–156 | 124 |
+| THOMAS_STD15 | 3.5 Derivatives of Trigonometric Functions | 157–162 | 133 |
+| THOMAS_STD15 | 7.3 Exponential Functions | 410–422 | 386 |
 | FME_8 | CAPÍTULO VI — Derivadas | 135–151 | 127 |
 | FME_8 | CAPÍTULO VII — Regras de derivação | 152–170 | 144 |
 | SPIVAK_CALC4 | 9 Derivatives | 169–187 | 149 |
@@ -268,6 +289,13 @@ PDF page ranges come from `BOOK_INDEX.json`. Extract at most 25 pages per call.
 | THOMAS_ET15 | 3.9 Inverse Trigonometric Functions | 208–213 | 184 |
 | THOMAS_ET15 | 3.10 Related Rates | 214–221 | 190 |
 | THOMAS_ET15 | 3.11 Linearization and Differentials | 222–233 | 198 |
+| THOMAS_STD15 | 3.6 The Chain Rule | 163–170 | 139 |
+| THOMAS_STD15 | 3.7 Implicit Differentiation | 171–175 | 147 |
+| THOMAS_STD15 | 3.8 Related Rates | 176–183 | 152 |
+| THOMAS_STD15 | 3.9 Linearization and Differentials | 184–195 | 160 |
+| THOMAS_STD15 | 7.1 Inverse Functions and Their Derivatives | 390–400 | 366 |
+| THOMAS_STD15 | 7.2 Natural Logarithms | 401–409 | 377 |
+| THOMAS_STD15 | 7.6 Inverse Trigonometric Functions | 444–458 | 420 |
 | FME_8 | IV. Derivada de uma função composta (regra da cadeia) | 160–162 | 152 |
 | FME_8 | V. Derivada da função inversa | 163–168 | 155 |
 | SPIVAK_CALC4 | 12 Inverse Functions | 250–272 | 230 |
@@ -282,6 +310,14 @@ PDF page ranges come from `BOOK_INDEX.json`. Extract at most 25 pages per call.
 | THOMAS_ET15 | 4.4 Concavity and Curve Sketching | 263–275 | 239 |
 | THOMAS_ET15 | 4.5 Indeterminate Forms and L’HÔpital’s Rule | 276–284 | 252 |
 | THOMAS_ET15 | 4.6 Applied Optimization | 285–296 | 261 |
+| THOMAS_ET15 | 4.7 Newton’s Method | 297–301 | 273 |
+| THOMAS_STD15 | 4.1 Extreme Values of Functions on Closed Intervals | 204–211 | 180 |
+| THOMAS_STD15 | 4.2 The Mean Value Theorem | 212–218 | 188 |
+| THOMAS_STD15 | 4.3 Monotonic Functions and the First Derivative Test | 219–223 | 195 |
+| THOMAS_STD15 | 4.4 Concavity and Curve Sketching | 224–236 | 200 |
+| THOMAS_STD15 | 4.5 Applied Optimization | 237–248 | 213 |
+| THOMAS_STD15 | 4.6 Newton’s Method | 249–253 | 225 |
+| THOMAS_STD15 | 7.5 Indeterminate Forms and L’HÔpital’s Rule | 435–443 | 411 |
 | FME_8 | CAPÍTULO VIII — Estudo da variação das funções | 171–215 | 163 |
 | SPIVAK_CALC4 | 11 Significance of the Derivative | 208–249 | 188 |
 
@@ -290,12 +326,19 @@ PDF page ranges come from `BOOK_INDEX.json`. Extract at most 25 pages per call.
 | Book | Section | PDF pages | Printed from |
 |---|---|---|---|
 | THOMAS_ET15 | 4.8 Antiderivatives | 302–311 | 278 |
+| THOMAS_STD15 | 4.7 Antiderivatives | 254–262 | 230 |
 | THOMAS_ET15 | 5.1 Area and Estimating with Finite Sums | 320–329 | 296 |
 | THOMAS_ET15 | 5.2 Sigma Notation and Limits of Finite Sums | 330–336 | 306 |
 | THOMAS_ET15 | 5.3 The Definite Integral | 337–349 | 313 |
 | THOMAS_ET15 | 5.4 The Fundamental Theorem of Calculus | 350–361 | 326 |
 | THOMAS_ET15 | 5.5 Indefinite Integrals and the Substitution Method | 362–368 | 338 |
 | THOMAS_ET15 | 5.6 Definite Integral Substitutions and the Area Between Curves | 369–379 | 345 |
+| THOMAS_STD15 | 5.1 Area and Estimating with Finite Sums | 270–279 | 246 |
+| THOMAS_STD15 | 5.2 Sigma Notation and Limits of Finite Sums | 280–286 | 256 |
+| THOMAS_STD15 | 5.3 The Definite Integral | 287–299 | 263 |
+| THOMAS_STD15 | 5.4 The Fundamental Theorem of Calculus | 300–310 | 276 |
+| THOMAS_STD15 | 5.5 Indefinite Integrals and the Substitution Method | 311–317 | 287 |
+| THOMAS_STD15 | 5.6 Definite Integral Substitutions and the Area Between Curves | 318–327 | 294 |
 | FME_8 | CAPÍTULO IX — Noções de Cálculo Integral | 216–243 | 208 |
 | SPIVAK_CALC4 | 13 Integrals | 273–304 | 253 |
 | SPIVAK_CALC4 | 14 The Fundamental Theorem of Calculus | 305–322 | 285 |
@@ -307,4 +350,42 @@ PDF page ranges come from `BOOK_INDEX.json`. Extract at most 25 pages per call.
 | THOMAS_ET15 | 5.3 The Definite Integral | 337–349 | 313 |
 | THOMAS_ET15 | 5.6 Definite Integral Substitutions and the Area Between Curves | 369–379 | 345 |
 | THOMAS_ET15 | 6.1 Volumes Using Cross-Sections | 388–398 | 364 |
+| THOMAS_ET15 | 6.2 Volumes Using Cylindrical Shells | 399–406 | 375 |
+| THOMAS_ET15 | 6.3 Arc Length | 407–412 | 383 |
+| THOMAS_ET15 | 6.4 Areas of Surfaces of Revolution | 413–417 | 389 |
+| THOMAS_ET15 | 6.5 Work and Fluid Forces | 418–427 | 394 |
+| THOMAS_ET15 | 6.6 Moments and Centers of Mass | 428–438 | 404 |
+| THOMAS_STD15 | 5.3 The Definite Integral | 287–299 | 263 |
+| THOMAS_STD15 | 5.6 Definite Integral Substitutions and the Area Between Curves | 318–327 | 294 |
+| THOMAS_STD15 | 6.1 Volumes Using Cross-Sections | 335–345 | 311 |
+| THOMAS_STD15 | 6.2 Volumes Using Cylindrical Shells | 346–352 | 322 |
+| THOMAS_STD15 | 6.3 Arc Length | 353–358 | 329 |
+| THOMAS_STD15 | 6.4 Areas of Surfaces of Revolution | 359–363 | 335 |
+| THOMAS_STD15 | 6.5 Work and Fluid Forces | 364–373 | 340 |
+| THOMAS_STD15 | 6.6 Moments and Centers of Mass | 374–384 | 350 |
 | FME_8 | V. Uma aplicação geométrica: cálculo de volumes | 241–243 | 233 |
+| SPIVAK_CALC4 | 13 Integrals | 273–304 | 253 |
+
+## Calc 7: Transcendental Functions & Differential Equations
+
+| Book | Section | PDF pages | Printed from |
+|---|---|---|---|
+| THOMAS_ET15 | 1.5 Exponential Functions | 57–61 | 33 |
+| THOMAS_ET15 | 1.6 Inverse Functions and Logarithms | 62–74 | 38 |
+| THOMAS_ET15 | 3.8 Derivatives of Inverse Functions and Logarithms | 197–207 | 173 |
+| THOMAS_ET15 | 3.9 Inverse Trigonometric Functions | 208–213 | 184 |
+| THOMAS_ET15 | 4.5 Indeterminate Forms and L’HÔpital’s Rule | 276–284 | 252 |
+| THOMAS_ET15 | 7.1 The Logarithm Defined as an Integral | 444–454 | 420 |
+| THOMAS_ET15 | 7.2 Exponential Change and Separable Differential Equations | 455–464 | 431 |
+| THOMAS_ET15 | 7.3 Hyperbolic Functions | 465–472 | 441 |
+| THOMAS_ET15 | 7.4 Relative Rates of Growth | 473–477 | 449 |
+| THOMAS_STD15 | 7.1 Inverse Functions and Their Derivatives | 390–400 | 366 |
+| THOMAS_STD15 | 7.2 Natural Logarithms | 401–409 | 377 |
+| THOMAS_STD15 | 7.3 Exponential Functions | 410–422 | 386 |
+| THOMAS_STD15 | 7.4 Exponential Change and Separable Differential Equations | 423–434 | 399 |
+| THOMAS_STD15 | 7.5 Indeterminate Forms and L’HÔpital’s Rule | 435–443 | 411 |
+| THOMAS_STD15 | 7.6 Inverse Trigonometric Functions | 444–458 | 420 |
+| THOMAS_STD15 | 7.7 Hyperbolic Functions | 459–468 | 435 |
+| THOMAS_STD15 | 7.8 Relative Rates of Growth | 469–474 | 445 |
+| SPIVAK_CALC4 | 12 Inverse Functions | 250–272 | 230 |
+| SPIVAK_CALC4 | 18 The Logarithm and Exponential Functions | 359–382 | 339 |

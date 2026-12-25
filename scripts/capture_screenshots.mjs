@@ -39,24 +39,25 @@ const FULL = { drawer: true, sidebar: true };
 const SHOTS = [
   ['01-welcome', '', { welcomeSeen: false }],
   ['02-dashboard', '#/', { sidebar: true }],
-  ['03-visual-lab', `#/lesson/${LESSON}`, {}, (page) => page.locator('.scrubber input').fill('4')],
-  ['04-step-guide', '#/guide', {}],
-  ['05-practice-scratchpad', '#/lesson/algebra.u1.factoring/4', {}, async (page) => {
+  ['03-precalc-path', '#/precalc', { sidebar: true }],
+  ['04-visual-lab', `#/lesson/${LESSON}`, {}, (page) => page.locator('.scrubber input').fill('4')],
+  ['05-step-guide', '#/guide', {}],
+  ['06-practice-scratchpad', '#/lesson/algebra.u1.factoring/4', {}, async (page) => {
     await click('Scratchpad')(page);
     await page.getByLabel('Scratchpad for this problem').fill('What do all the terms share?\nTake it out first, then look at what is left.');
     await click('Keypad')(page);
     await page.locator('.scratchpad').evaluate((el) => el.scrollIntoView({ block: 'end' }));
   }],
-  ['06-studio-light', '#/studio', { theme: 'light' }],
-  ['07-github-updater', '#/', { sidebar: true }, async (page) => { await click('Updates')(page); await page.getByText('is available').waitFor(); }],
-  ['08-unit', '#/unit/calc1.u4', FULL],
-  ['09-understand-it', `#/lesson/${LESSON}/2`, {}, click('Next step')],
-  ['10-worked-examples', `#/lesson/${LESSON}/3`, {}, click('Reveal all')],
-  ['11-unit-test', '#/test/calc1.u4', {}, click('Start test')],
-  ['12-test-report', '#/test/calc1.u4', {}, async (page) => { for (const b of ['Start test', 'Submit test', 'Submit now']) await click(b)(page); }],
-  ['13-review', '#/review', { sidebar: true }],
-  ['14-progress', '#/stats', {}],
-  ['15-settings', '#/settings', { sidebar: true }],
+  ['07-studio-light', '#/studio', { theme: 'light' }],
+  ['08-github-updater', '#/', { sidebar: true }, async (page) => { await click('Updates')(page); await page.getByText('is available').waitFor(); }],
+  ['09-unit', '#/unit/calc1.u4', FULL],
+  ['10-understand-it', `#/lesson/${LESSON}/2`, {}, click('Next step')],
+  ['11-worked-examples', `#/lesson/${LESSON}/3`, {}, click('Reveal all')],
+  ['12-unit-test', '#/test/calc1.u4', {}, click('Start test')],
+  ['13-test-report', '#/test/calc1.u4', {}, async (page) => { for (const b of ['Start test', 'Submit test', 'Submit now']) await click(b)(page); }],
+  ['14-review', '#/review', { sidebar: true }],
+  ['15-progress', '#/stats', {}],
+  ['16-settings', '#/settings', { sidebar: true }],
 ];
 
 async function waitForServer() {

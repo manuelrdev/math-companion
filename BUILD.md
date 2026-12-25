@@ -33,27 +33,16 @@ The [Release workflow](.github/workflows/release.yml) runs every test, builds al
 
 ## Updates that install themselves
 
-Without a signing key, the Updates button finds new versions and opens the download page. To let the app download and install them itself, set up a key once:
+Release builds are signed with a private key. Installed apps have the public half and accept only updates signed with that key.
 
-1. Create the key. It asks for a password.
+| Part | Where it is |
+|---|---|
+| Private key | `~/.tauri/math-companion.key` on the maintainer's computer, and the GitHub secret `TAURI_SIGNING_PRIVATE_KEY` |
+| Public key | `plugins.updater.pubkey` in `src-tauri/tauri.conf.json` |
 
-   ```bash
-   npx tauri signer generate -w ~/.tauri/math-companion.key
-   ```
-
-2. Give the private key and its password to GitHub:
-
-   ```bash
-   gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/math-companion.key
-   ```
-
-   ```bash
-   gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD
-   ```
-
-3. Put the contents of `~/.tauri/math-companion.key.pub` in `src-tauri/tauri.conf.json`, as `plugins.updater.pubkey`. This half is public.
-4. Release a version. Students install that one by hand; every later one can install itself.
-
-**Keep a backup of the private key and its password.** Installed apps accept only updates signed with it. If you lose it, everyone has to download the next version by hand. Never commit it.
+- **Keep a backup of the private key.** If you lose it, everyone has to download the next version by hand. Never commit it. It has no password, so treat the file itself as the secret.
+- Versions up to 0.2.0 have no public key. They open the download page, so students install 0.3.0 by hand once. Every later version can install itself.
+- Builds without a version tag never use the real key. They sign with a key that is thrown away, to test signing on macOS, Windows and Linux.
+- In a fork, make your own key with `npx tauri signer generate -w ~/.tauri/math-companion.key --ci`, store it with `gh secret set TAURI_SIGNING_PRIVATE_KEY < ~/.tauri/math-companion.key`, and put the contents of the `.pub` file in `tauri.conf.json`.
 
 This key only proves that an update comes from you. It does not remove the warning macOS and Windows show the first time the app is opened; that takes a paid developer certificate.

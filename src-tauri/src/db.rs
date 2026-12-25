@@ -25,6 +25,8 @@ const TABLES: &[&str] = &[
 ];
 const SETTINGS: &[&str] =
     &["theme", "booksDir", "sidebarOpen", "drawerOpen", "welcomeSeen", "preferredSubject", "autoCheckUpdates"];
+/// Where a student can start: a subject, or the Pre-Calculus Path.
+const STARTS: &[&str] = &["precalc", "algebra", "trig", "calc1"];
 /// Settings that describe this computer, not the student. Never exported or replaced.
 const LOCAL_SETTING: &str = "booksDir";
 
@@ -82,11 +84,18 @@ pub fn set_setting(conn: &Connection, key: &str, value: &Value) -> Result<()> {
     if !SETTINGS.contains(&key) {
         return invalid(format!("Unknown setting: {key}"));
     }
+    if !valid_setting(key, value) {
+        return invalid(format!("{key} cannot be {value}"));
+    }
     conn.execute(
         "INSERT INTO settings (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
         params![key, value.to_string()],
     )?;
     Ok(())
+}
+
+fn valid_setting(key: &str, value: &Value) -> bool {
+    key != "preferredSubject" || value.is_null() || value.as_str().is_some_and(|v| STARTS.contains(&v))
 }
 
 // ---------------------------------------------------------------- progress
@@ -488,7 +497,8 @@ pub fn import(conn: &mut Connection, data: &Value) -> Result<()> {
             };
             if *table == "settings" {
                 let key = row.get("key").and_then(Value::as_str).unwrap_or_default();
-                if key == LOCAL_SETTING || !SETTINGS.contains(&key) {
+                let value = row.get("value").and_then(Value::as_str).and_then(|v| serde_json::from_str(v).ok()).unwrap_or_default();
+                if key == LOCAL_SETTING || !SETTINGS.contains(&key) || !valid_setting(key, &value) {
                     continue;
                 }
             }
@@ -663,11 +673,12 @@ mod tests {
         set_setting(&conn, "theme", &json!("light")).unwrap();
         assert_eq!(setting(&conn, "theme").unwrap(), Some(json!("light")));
         assert_eq!(setting(&conn, "booksDir").unwrap(), None);
-        for (key, value) in [("welcomeSeen", json!(true)), ("preferredSubject", json!("trig")), ("autoCheckUpdates", json!(false))] {
+        for (key, value) in [("welcomeSeen", json!(true)), ("preferredSubject", json!("trig")), ("preferredSubject", json!("precalc")), ("autoCheckUpdates", json!(false))] {
             set_setting(&conn, key, &value).unwrap();
             assert_eq!(settings(&conn).unwrap()[key], value);
         }
         assert!(set_setting(&conn, "nope", &json!(1)).is_err());
+        assert!(set_setting(&conn, "preferredSubject", &json!("physics")).is_err());
     }
 
     #[test]
@@ -706,6 +717,19 @@ mod tests {
         import(&mut other, &dump).unwrap();
         assert_eq!(export(&other).unwrap()["tables"], dump["tables"]);
         assert_eq!(setting(&other, "booksDir").unwrap(), Some(json!("/mine")));
+    }
+
+    #[test]
+    fn import_leaves_out_an_unknown_starting_point() {
+        let conn = memory();
+        set_setting(&conn, "preferredSubject", &json!("precalc")).unwrap();
+        let mut dump = export(&conn).unwrap();
+        let mut other = memory();
+        import(&mut other, &dump).unwrap();
+        assert_eq!(setting(&other, "preferredSubject").unwrap(), Some(json!("precalc")));
+        dump["tables"]["settings"][0]["value"] = json!("\"physics\"");
+        import(&mut other, &dump).unwrap();
+        assert_eq!(setting(&other, "preferredSubject").unwrap(), None);
     }
 
     #[test]

@@ -16,10 +16,10 @@ export const references: UnitReferences = {
     ['STEWART_SM', '8.1', ['polar'], 'worked_examples', 'Many quick conversions.'],
   ],
   videos: [
-    ['PL_PRE', 'The Law of Sines', ['law-of-sines'], 'Goes through the ambiguous case slowly.'],
-    ['PL_PRE', 'The Law of Cosines', ['law-of-cosines'], 'Shows when each law is the right tool.'],
-    ['PL_PRE', 'Polar Coordinates and Graphs', ['polar'], 'Helps you see how polar graphs are traced.'],
-    ['PL_PRE', 'Complex Numbers in Polar Form', ['de-moivre'], 'Explains products, powers and roots.'],
-    ['PL_PRE', 'Vectors and the Dot Product', ['vectors'], 'From arrows to components and back.'],
+    ['PL_PRE', 'How to Use the Law of Sines in Trigonometry (Trigonometry 32)', ['law-of-sines'], 'Goes through the ambiguous case slowly.'],
+    ['PL_PRE', 'How to Use the Law of Cosines in Trigonometry (Trigonometry 33)', ['law-of-cosines'], 'Shows when each law is the right tool.'],
+    ['PL_PRE', 'How to Graph Basic Polar Equations (Trigonometry 41)', ['polar'], 'Helps you see how polar graphs are traced.'],
+    ['PL_PRE', 'How to Convert From Rectangular Coordinates to Polar Coordinates (Trigonometry 38)', ['de-moivre'], 'The playlist has no lecture on complex numbers in polar form. The conversion shown here is the same calculation.'],
+    ['PL_PRE', 'How to Use the Law of Cosines in Trigonometry (Trigonometry 33)', ['vectors'], 'The playlist has no lecture on vectors. The law of cosines shown here is what makes the dot product work.'],
   ],
 };

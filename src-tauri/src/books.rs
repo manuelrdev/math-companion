@@ -109,7 +109,7 @@ mod tests {
             std::fs::write(dir.path().join(name), "0123456789").unwrap();
         }
         let all = status(dir.path()).unwrap();
-        assert_eq!(all.len(), 14);
+        assert_eq!(all.len(), 15);
         assert_eq!(all.iter().filter(|b| b.file_name.is_some()).count(), 1);
         assert!(locate(dir.path(), "FME_3").unwrap_err().to_string().contains("2 PDFs"));
         assert!(locate(dir.path(), "LANG_BM").is_err());

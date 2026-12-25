@@ -34,7 +34,7 @@ src/main.tsx            starts the app, or the book reader in its own window
 src-tauri/              Rust: database, books, windows
 ```
 
-The lessons are **data, not screens**. One lesson screen shows all 96 lessons, so a layout fix applies everywhere.
+The lessons are **data, not screens**. One lesson screen shows all 107 lessons, so a layout fix applies everywhere.
 
 ## 2. The window
 
@@ -44,7 +44,7 @@ The lessons are **data, not screens**. One lesson screen shows all 96 lessons, s
 | [App.tsx](../src/App.tsx) | Top bar, sidebar, main area and side panel. Picks the screen from the address. Heavier screens load when first opened. |
 | [route.ts](../src/platform/route.ts) | Addresses such as `#/lesson/calc1.u4.first-derivative/2`, where the last number is the lesson stage. |
 | [store.ts](../src/platform/store.ts) | State shared by all screens: settings, progress, skills, messages, and whether notes are locked. |
-| [Navigation.tsx](../src/components/Navigation.tsx) | The sidebar: three subjects, 17 units, their lessons and unit tests. |
+| [Navigation.tsx](../src/components/Navigation.tsx) | The sidebar: the Pre-Calculus Path, three subjects, 18 units, their lessons and unit tests. |
 | [ProgressRing.tsx](../src/components/ProgressRing.tsx) | The small ring showing the share of lessons completed. |
 | [Notice.tsx](../src/components/Notice.tsx) | Messages at the bottom, such as "Progress exported" or an error. |
 | [Modal.tsx](../src/components/Modal.tsx) | The frame for dialogs. `Esc` closes it, and the keyboard focus goes back to where it was. |
@@ -56,27 +56,35 @@ The screenshots use sample data. `npm run build && npm run screenshots` takes th
 
 ### Welcome
 
-[WelcomeView.tsx](../src/components/WelcomeView.tsx). Appears the first time the app starts. Explains how lessons work, then lets you choose a subject, a theme and your books folder. You can skip it, and open it again from Settings.
+[WelcomeView.tsx](../src/components/WelcomeView.tsx). Appears the first time the app starts. Explains how lessons work, then lets you choose the Pre-Calculus Path (recommended) or a subject, a theme and your books folder. You can skip it, and open it again from Settings.
 
 ![Welcome screen](screenshots/01-welcome.png)
 
 ### Study guide
 
-[GuideView.tsx](../src/components/GuideView.tsx). How to use the five stages, what the colors and shapes mean, how to type math with a box to try it in, and the keyboard shortcuts. A test checks that the app can read every example.
+[GuideView.tsx](../src/components/GuideView.tsx). How to use the five stages, what the colors and shapes mean, when to take the path or the full courses, how to solve like Spivak, how to type math with a box to try it in, and the keyboard shortcuts. A test checks that the app can read every example.
 
-![Study guide](screenshots/04-step-guide.png)
+![Study guide](screenshots/05-step-guide.png)
 
 ### Home
 
-[Home.tsx](../src/components/Home.tsx). Offers your next lesson, the review and the study guide, then all units with the number of lessons you have completed. The subject you chose on the welcome screen comes first.
+[Home.tsx](../src/components/Home.tsx). Offers your next lesson, the Pre-Calculus Path, the review and the study guide, then all units with the number of lessons you have completed. The subject you chose on the welcome screen comes first.
 
 ![Home screen](screenshots/02-dashboard.png)
+
+### Pre-Calculus Path
+
+[PreCalcPathView.tsx](../src/components/PreCalcPathView.tsx). The 35 lessons Calculus 1 needs, in four milestones, and the readiness test. [precalcPath.ts](../src/curriculum/precalcPath.ts) lists the lessons by id, so progress is shared with the full courses. The last card also opens chapter 1 of Thomas' Calculus.
+
+![Pre-Calculus Path](screenshots/03-precalc-path.png)
+
+The readiness test uses the same test screen as the units. [readiness.ts](../src/curriculum/readiness.ts) takes 20 different lessons (5, 5, 4 and 6 from the four milestones) and makes one new problem from each.
 
 ### Unit
 
 [UnitView.tsx](../src/components/UnitView.tsx). Lists the lessons with their status and mastery, then the unit test. [MasteryBar.tsx](../src/components/MasteryBar.tsx) draws the bars.
 
-![Unit screen with the References panel](screenshots/08-unit.png)
+![Unit screen with the References panel](screenshots/09-unit.png)
 
 ### Lesson
 
@@ -84,19 +92,19 @@ The screenshots use sample data. `npm run build && npm run screenshots` takes th
 
 **See it.** The picture with all its controls, next to a formula. Point at a colored term to light up its part of the picture, or the other way round.
 
-![See it](screenshots/03-visual-lab.png)
+![See it](screenshots/04-visual-lab.png)
 
-**Understand it.** The idea in numbered steps. Each step moves the picture to match. Below are the common mistakes: wrong, right, why, and a case that proves it.
+**Understand it.** The idea in numbered steps. Each step moves the picture to match. Below are the rule (what must hold, what follows), a method for solving problems, why Calculus 1 needs it, and the common mistakes: wrong, right, why, and a case that proves it.
 
-![Understand it](screenshots/09-understand-it.png)
+![Understand it](screenshots/10-understand-it.png)
 
 **Worked examples.** Basic, intermediate and exam level. Steps appear one at a time, each with "Why this step?", and the picture grows along.
 
-![Worked examples](screenshots/10-worked-examples.png)
+![Worked examples](screenshots/11-worked-examples.png)
 
 **Practice.** [Practice.tsx](../src/components/Practice.tsx) shows 13 problems: 4 warm-up, 6 core and 3 without notes.
 
-![Practice](screenshots/05-practice-scratchpad.png)
+![Practice](screenshots/06-practice-scratchpad.png)
 
 - [ExerciseRunner.tsx](../src/components/ExerciseRunner.tsx) runs one problem. Help comes in three steps: hint, first step, full solution.
 - [AnswerInput.tsx](../src/components/AnswerInput.tsx) picks the right kind of answer box: typed math, multiple choice, or putting the steps of a proof in order.
@@ -109,23 +117,23 @@ The screenshots use sample data. `npm run build && npm run screenshots` takes th
 
 [ExamView.tsx](../src/components/ExamView.tsx). 17 to 20 mixed problems, depending on the unit, timed or not, with the side panel locked. You can visit other screens without losing your answers, but closing the app discards an unfinished test. When time runs out, it hands in what is there.
 
-![Unit test](screenshots/11-unit-test.png)
+![Unit test](screenshots/12-unit-test.png)
 
 The report gives a score, a study plan and the solution to every problem. [diagnose.ts](../src/curriculum/diagnose.ts) builds the plan. It lists only lessons with weak skills, worst first, each with book pages and a lecture.
 
-![Unit test report](screenshots/12-test-report.png)
+![Unit test report](screenshots/13-test-report.png)
 
 ### Spiral review
 
 [ReviewView.tsx](../src/components/ReviewView.tsx). Up to 10 new problems, about 15 minutes, from lessons you have completed. [review.ts](../src/curriculum/review.ts) picks the most overdue skills and mixes units. A skill you get right comes back after 1 day, then 4 days, then at growing intervals. A missed one starts over the next day.
 
-![Spiral review with two skills due](screenshots/13-review.png)
+![Spiral review with two skills due](screenshots/14-review.png)
 
 ### Progress
 
 [StatsView.tsx](../src/components/StatsView.tsx). Problems answered, share correct, study time and days in a row, with a chart of the last 28 days. Below, each unit's completed lessons, mastery and best test.
 
-![Progress](screenshots/14-progress.png)
+![Progress](screenshots/15-progress.png)
 
 [useStudySession.ts](../src/components/useStudySession.ts) measures study time, only while the window is visible.
 
@@ -133,23 +141,23 @@ The report gives a score, a study plan and the solution to every problem. [diagn
 
 [Studio.tsx](../src/components/Studio.tsx) and [scenes.ts](../src/studio/scenes.ts). Free exploration: secant to tangent and area under a curve with your own function, the unit circle, polar roses, and a tool that checks whether two expressions are equal.
 
-![Studio](screenshots/06-studio-light.png)
+![Studio](screenshots/07-studio-light.png)
 
 ### Settings
 
-[SettingsView.tsx](../src/components/SettingsView.tsx). Theme, books folder with the list of books found, export or import of your progress, and whether to look for updates. Importing replaces everything, so it asks first.
+[SettingsView.tsx](../src/components/SettingsView.tsx). Theme, books folder with the list of books found, export or import of your progress, whether to look for updates, and credits. [Attribution.tsx](../src/components/Attribution.tsx) holds the credit that the OpenStax license asks for. Importing replaces everything, so it asks first.
 
-![Settings](screenshots/15-settings.png)
+![Settings](screenshots/16-settings.png)
 
 ### Updates
 
 [UpdateButton.tsx](../src/components/UpdateButton.tsx), in the top bar. Shows whether GitHub has a newer version and what changed. If releases are signed, it backs up your data, installs the update and restarts; otherwise it opens the download page. [BUILD.md](../BUILD.md) explains signing.
 
-![Updates, with an example release](screenshots/07-github-updater.png)
+![Updates, with an example release](screenshots/08-github-updater.png)
 
 ### Jump to a lesson
 
-[QuickJump.tsx](../src/components/QuickJump.tsx), with `Ctrl` or `⌘` + `K`. Searches lesson titles, topics and units.
+[QuickJump.tsx](../src/components/QuickJump.tsx), with `Ctrl` or `⌘` + `K`. Searches lesson titles, topics, units and path milestones.
 
 ## 4. The side panel
 
@@ -197,16 +205,18 @@ A picture is described as a function: given the slider values, it returns the sh
 
 | Content | Count |
 |---|---|
-| Units | 17 |
-| Lessons, each with its own interactive picture | 96 |
-| Concept steps | 478 |
-| Common mistakes | 192 |
-| Worked examples | 288 |
-| Written exercises | 1,248 |
-| Generators for new problem versions | 501 |
-| Formula sheet entries | 216 |
-| Book references | 165 |
-| Lecture references | 90 |
+| Units | 18 |
+| Lessons, each with its own interactive picture | 107 |
+| Concept steps | 538 |
+| Common mistakes | 215 |
+| Worked examples | 321 |
+| Written exercises | 1,391 |
+| Generators for new problem versions | 569 |
+| Formula sheet entries | 244 |
+| Rules with a solving method | 107 |
+| Notes on why Calculus 1 needs it | 61 |
+| Book references | 240 |
+| Lecture references | 99 |
 
 Each unit is a folder such as `src/curriculum/calc1/unit4/`:
 
@@ -214,6 +224,7 @@ Each unit is a folder such as `src/curriculum/calc1/unit4/`:
 |---|---|
 | `lessons.ts` | Summary, concept steps, common mistakes, formulas, skills |
 | `visuals.ts` | The picture for each lesson |
+| `reading.ts` | The rule, the solving method, and why Calculus 1 needs it |
 | `examples.ts` | The three worked examples per lesson |
 | `exercises.ts` | Problems, hints, solutions and generators |
 | `test.ts` | Which problems make up the unit test |
@@ -246,9 +257,10 @@ Here `@m:up{…}` colors the term as a slope and links it to the part of the pic
 | **Calculus 1.** Limits and Continuity | The Idea of a Limit · Limit Laws and 0/0 · The Squeeze Theorem · Limits and Infinity · Continuity and the IVT · The Precise Definition |
 | **Calculus 2.** The Derivative and Its Rules | From Secant to Tangent · Differentiability · Power and Sum Rules · Product and Quotient Rules · Derivatives of Trig Functions · Derivatives of Exponentials and Logs |
 | **Calculus 3.** Advanced Differentiation | The Chain Rule · Implicit Differentiation · Logarithmic Differentiation · Derivatives of Inverses · Linear Approximation · Related Rates |
-| **Calculus 4.** Applications of Derivatives | Extreme Values · Rolle’s and Mean Value Theorems · First Derivative Test · Concavity and Inflection · L’Hôpital’s Rule · Curve Sketching · Optimization |
+| **Calculus 4.** Applications of Derivatives | Extreme Values · Rolle’s and Mean Value Theorems · First Derivative Test · Concavity and Inflection · L’Hôpital’s Rule · Curve Sketching · Optimization · Newton’s Method |
 | **Calculus 5.** Integration and the Fundamental Theorem | Antiderivatives · Riemann Sums · The Definite Integral · The Fundamental Theorem · Net Change · Substitution |
-| **Calculus 6.** Applications of Integration | Area Between Curves · Average Value · Volumes by Cross-Section · Disks and Washers |
+| **Calculus 6.** Applications of Integration | Area Between Curves · Average Value · Volumes by Cross-Section · Disks and Washers · Cylindrical Shells · Arc Length · Surfaces of Revolution · Work, Fluid Force and Balance |
+| **Calculus 7.** Transcendental Functions and Differential Equations | The Logarithm as an Integral · Exponentials and Inverse Functions · Separable Differential Equations · Integrals with Inverse Trig Functions · Hyperbolic Functions · Relative Rates of Growth |
 
 The "Calculus" numbers are the units of the Calculus 1 course.
 
@@ -316,7 +328,7 @@ Everything stays in one file on the student's computer.
 | [app.spec.ts](../e2e/app.spec.ts) | Main screens in both themes, and the book reader |
 | [studio.spec.ts](../e2e/studio.spec.ts) | Playback, dragging, zoom, keyboard and drawing speed |
 | [screens.spec.ts](../e2e/screens.spec.ts) | Welcome, quick jump, updates, and that the top bar fits at every width |
-| [src/components/*.test.tsx](../src/components) | Welcome, guide, practice, updates, and bugs that must not come back |
+| [src/components/*.test.tsx](../src/components) | Welcome, guide, Pre-Calculus Path and readiness test, practice, updates, and bugs that must not come back |
 | [App.test.tsx](../src/App.test.tsx) | Quick checks of the window and its panels |
 | [curriculum.test.ts](../src/curriculum/curriculum.test.ts) | Every answer is accepted by the grader, and every reference points to a real page |
 
@@ -325,6 +337,8 @@ Everything stays in one file on the student's computer.
 | To change | Edit |
 |---|---|
 | The text of a lesson | `src/curriculum/<subject>/unit<N>/lessons.ts` |
+| The rule and method of a lesson | `reading.ts` in the same folder |
+| The Pre-Calculus Path | [precalcPath.ts](../src/curriculum/precalcPath.ts) |
 | A picture | `visuals.ts` in the same folder |
 | A problem, hint or solution | `exercises.ts` in the same folder |
 | The lesson tabs | [LessonView.tsx](../src/components/LessonView.tsx) |

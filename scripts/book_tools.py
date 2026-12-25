@@ -2,12 +2,13 @@
 """Local textbook indexer and page-range extractor.
 
   index    Bookmarks / printed contents, page counts and PDF<->printed page maps
-           for the 14 active books. Never dumps body text.
+           for the 15 registered books. Never dumps body text.
   extract  Clean text for one book and at most 25 PDF pages.
   resolve  Convert a printed page number to a PDF page number.
 
-Excluded books (Calculus on Manifolds, its solution manual, FME-5) are absent
-from the registry, so no subcommand can open them.
+Calculus on Manifolds and FME-5 are absent from the registry, so no subcommand
+can open them. The manifolds solution manual is registered so the app can open
+it, but its text is never read.
 """
 import argparse
 import json
@@ -27,6 +28,9 @@ BOOKS = {b["id"]: b for b in json.loads((ROOT / "shared/books.json").read_text("
 # PDF pages of the printed contents, for books whose bookmarks are missing or useless.
 CONTENTS_PAGES = {"FME_1": (6, 8), "FME_2": (7, 8), "FME_3": (7, 9), "FME_4": (7, 8), "FME_6": (7, 8),
                   "FME_7": (7, 8), "FME_8": (7, 8), "MC_MATEM": (3, 7)}
+
+# Only the page count is taken from these. They have no bookmarks either.
+CLOSED = {"SPIVAK_MANIFOLDS_SM"}
 
 # Spivak's scan has one meaningless bookmark per page and garbled OCR on the
 # contents pages, so this table was read by eye from PDF pages 17-18.
@@ -189,12 +193,19 @@ def heading_on_page(title, text):
     return sum(w in have for w in words) / len(words) >= 0.7
 
 
+def closed_entry(book):
+    return {"title": book["title"], "language": book["language"], "pdfPages": book["pdfPages"], "tocSource": "none", "pageMap": [],
+            "toc": [{"level": 1, "title": "Solution manual", "pdfPage": 1, "printed": None, "headingVerified": False}]}
+
+
 def index_book(job):
     bid, path = job
     book, contents = BOOKS[bid], CONTENTS_PAGES.get(bid)
     pdf = Pdf(path)
     if pdf.pages != book["pdfPages"]:
         sys.exit(f"{bid}: PDF has {pdf.pages} pages but shared/books.json says {book['pdfPages']}")
+    if bid in CLOSED:
+        return bid, closed_entry(book), []
     texts = [pdf.text(i + 1) for i in range(pdf.pages)]
     segs = build_page_map(texts)
     if bid == "SPIVAK_CALC4":
@@ -252,6 +263,8 @@ def cmd_extract(a):
     if not m:
         sys.exit("--pages must be N or N-M (PDF page numbers)")
     lo, hi = int(m[1]), int(m[2] or m[1])
+    if a.book in CLOSED:
+        sys.exit(f"{a.book} is closed: the app may open it, but its text is not read")
     pdf = Pdf(load("BOOK_PATHS.json")["books"][a.book])
     if not 1 <= lo <= hi <= pdf.pages:
         sys.exit(f"pages out of range 1-{pdf.pages}")

@@ -5,6 +5,7 @@
   { "id": "LANG_BM", "match": "Basic Mathematics", "title": "Basic Mathematics (Serge Lang)", "short": "Lang, Basic Mathematics", "language": "en", "pdfPages": 471 },
   { "id": "STEWART_SM", "match": "Stewart Precalculus 8th Edition", "title": "Student Solutions Manual for Stewart Precalculus, 8th Edition", "short": "Stewart Solutions Manual", "language": "en", "pdfPages": 925 },
   { "id": "SPIVAK_CALC4", "match": "Calculus (4th Edition) (Michael Spivak)", "title": "Calculus, 4th Edition (Michael Spivak)", "short": "Spivak, Calculus", "language": "en", "pdfPages": 704 },
+  { "id": "SPIVAK_MANIFOLDS_SM", "match": "A Solution Manual for Spivak", "title": "Calculus on Manifolds: A Solution Manual for Spivak (Jianfei Shen)", "short": "Spivak Manifolds Solutions", "language": "en", "pdfPages": 63 },
   { "id": "FME_1", "match": "matematica-elementar-1", "title": "Fundamentos de Matemática Elementar 1: Conjuntos, Funções", "short": "FME 1: Conjuntos, Funções", "language": "pt", "pdfPages": 420 },
   { "id": "FME_2", "match": "matematica-elementar-2", "title": "Fundamentos de Matemática Elementar 2: Logaritmos", "short": "FME 2: Logaritmos", "language": "pt", "pdfPages": 228 },
   { "id": "FME_3", "match": "matematica-elementar-3", "title": "Fundamentos de Matemática Elementar 3: Trigonometria", "short": "FME 3: Trigonometria", "language": "pt", "pdfPages": 324 },

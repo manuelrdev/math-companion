@@ -78,16 +78,19 @@ jobs:
         working-directory: src-tauri
       - run: cargo test --locked
         working-directory: src-tauri
-      # The key is used only for version tags. Without it, the app links to the download page instead of installing updates.
-      - name: Sign updates if there is a key
+      # The real key is used only for version tags. Every other build rehearses signing with a key that is thrown away.
+      - name: Make a throwaway signing key
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
         shell: bash
-        run: if [ -n "$KEY" ]; then echo "SIGNED=--config src-tauri/updater.conf.json" >> "$GITHUB_ENV"; fi
+        run: |
+          npm run tauri -- signer generate --ci -p "" -w "$RUNNER_TEMP/rehearsal.key" > /dev/null
+          echo "REHEARSAL_KEY=$(cat "$RUNNER_TEMP/rehearsal.key")" >> "$GITHUB_ENV"
+          echo "{\"plugins\":{\"updater\":{\"pubkey\":\"$(cat "$RUNNER_TEMP/rehearsal.key.pub")\"}}}" > src-tauri/rehearsal.conf.json
+          echo "REHEARSAL=--config src-tauri/rehearsal.conf.json" >> "$GITHUB_ENV"
+      - run: npm run tauri -- build --ci --bundles ${{ matrix.bundles }} ${{ matrix.args }} --config src-tauri/updater.conf.json ${{ env.REHEARSAL }}
         env:
-          KEY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
-      - run: npm run tauri -- build --bundles ${{ matrix.bundles }} ${{ matrix.args }} ${{ env.SIGNED }}
-        env:
-          TAURI_SIGNING_PRIVATE_KEY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY || env.REHEARSAL_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
       # Without a sealed signature, macOS can call a downloaded app damaged.
       - if: runner.os == 'macOS'
         run: codesign --verify --deep --strict --verbose=2 "${{ matrix.dir }}/macos/Math Companion.app"
@@ -103,3 +106,19 @@ jobs:
             ${{ matrix.dir }}/nsis/*.exe
             ${{ matrix.dir }}/macos/*.app.tar.gz
             ${{ matrix.dir }}/*/*.sig
+
+  release-files:
+    name: Rehearse the release files
+    needs: package
+    if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v8
+        with: { path: files }
+      # Fails if any system has no signed update.
+      - run: node scripts/release_files.mjs files "v$(node -p "require('./package.json').version")"
+      - run: test -s release/latest.json

@@ -179,6 +179,12 @@ select { font: inherit; color: inherit; background: var(--panel); border: 1px so
 .step > span:last-child { min-width: 0; flex: 1; }
 .step:hover { background: var(--grid-minor); }
 li:not([aria-current]) > .step .formula { opacity: 0.6; }
+.intuition { max-width: 76ch; margin: 0 0 18px; padding-left: 14px; border-left: 3px solid var(--cue-input); line-height: 1.6; }
+.reading { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: start; }
+.reading .card { gap: 10px; border-left-width: 3px; min-width: 0; } .reading h2 { margin: 0; font-size: 1.05rem; } .reading h3 { margin: 0 0 4px; font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
+.reading ul { list-style: disc; } .reading ol { list-style: decimal; } .reading ul, .reading ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; } .reading p { margin: 0; line-height: 1.55; }
+.strategy:last-child, .theorem { grid-column: 1 / -1; } .reading .theorem { border-left-color: var(--cue-area); } .theorem .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px 24px; align-items: start; }
+.reading .strategy { border-left-color: var(--cue-slope); } .strategy .insight { padding-top: 10px; border-top: 1px solid var(--border); } .reading .bridge { border-left-color: var(--cue-output); }
 .pitfalls { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
 .pitfall { display: grid; gap: 8px; align-content: start; }
 .pitfall > div { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; }
@@ -284,6 +290,16 @@ details.ref-book section { margin-bottom: 12px; }
 .subject-choice { position: relative; cursor: pointer; }
 .subject-choice:has(:checked) { border-color: var(--cue-input); box-shadow: 0 0 0 1px var(--cue-input); }
 .subject-choice:has(:focus-visible) { outline: 2px solid var(--cue-input); outline-offset: 3px; }
+.badge { display: inline-block; padding: 1px 8px; border: 1px solid var(--border); border-radius: 99px; font-size: 0.8rem; font-weight: 400; color: var(--text-muted); white-space: nowrap; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin: -8px 0 0; }
+.nav-path { display: block; margin-bottom: 14px; padding: 6px 8px; font-weight: 600; text-decoration: none; border-radius: 6px; } .nav-path:hover, .nav-path[aria-current] { background: var(--panel); }
+.path-progress { display: grid; gap: 6px; max-width: 560px; } .path-progress p { margin: 0; }
+.milestones { display: grid; gap: 12px; } .card.milestone { display: block; } .milestone .mastery { margin-top: 8px; } .milestone .why { margin: 10px 0 0; max-width: 76ch; } .milestone h3 { margin: 18px 0 6px; font-size: 0.95rem; }
+.milestone summary { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; cursor: pointer; list-style: none; } .milestone summary::-webkit-details-marker { display: none; }
+.milestone summary .num { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 50%; } .milestone summary .num[data-done] { border-color: var(--cue-slope); color: var(--cue-slope); }
+.stops { display: grid; margin-top: 8px; } .stops li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--border); }
+.stops a:not(.button) { font-weight: 600; } .stops small { display: block; color: var(--text-muted); } .stops .tick { color: var(--cue-slope); font-weight: 700; }
+.habits { list-style: decimal; padding-left: 1.4em; display: grid; gap: 8px; max-width: 80ch; }
 .page.welcome { gap: 28px; }
 kbd { font: 0.82em ui-monospace, 'SF Mono', Consolas, monospace; padding: 1px 6px; border: 1px solid var(--border); border-radius: 5px; color: var(--text-muted); white-space: nowrap; }
 .jump { display: flex; align-items: center; gap: 10px; color: var(--text-muted); }

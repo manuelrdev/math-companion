@@ -18,5 +18,6 @@ playwright-report/
 # The key that signs updates must never be committed
 *.key
 *.key.pub
+src-tauri/rehearsal.conf.json
 /release/
 /release-notes.md

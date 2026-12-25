@@ -1,6 +1,6 @@
 # Project state
 
-**Current:** all phases are built. The results of the final checks are at the end of this file.
+**Current:** all phases are built. Version 0.3.0 is finished but not released; its checks are in [UPGRADE_STATE.md](UPGRADE_STATE.md).
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -12,6 +12,7 @@
 | 5 | Trigonometry Units 1–5 | Done |
 | 6 | Calc 1 Units 2–6 | Done |
 | 7 | Spiral review, analytics, packaging, CI | Done |
+| 0.3.0 | Pre-Calculus Path, Calculus 1 to Thomas ch. 7, guided reading | Done, see [UPGRADE_STATE.md](UPGRADE_STATE.md) |
 
 ## Phase 0 files
 
@@ -61,7 +62,15 @@ Phase 2 results: tsc 0 errors, eslint 0, vitest 295/295, Playwright 19/19 (4 rea
 - `e2e/screens.spec.ts`; `scripts/capture_screenshots.mjs`, `scripts/release_files.mjs`; `docs/screenshots/`
 - `README.md`, `BUILD.md`, `CHANGELOG.md`, `.github/workflows/ci.yml` and `release.yml`
 
+## Version 0.3.0 files
+
+- `src/curriculum/`: `precalcPath.ts`, `readiness.ts`, `lectures.ts`, `calc1/numeric.ts`, `calc1/unit7/`, a `reading.ts` in every unit; new lessons in `calc1/unit4` and `unit6`
+- `src/components/`: `PreCalcPathView`, `Attribution`, `precalc-path.test.tsx`; `ExamView` now also runs the readiness test
+- `src/math/`: hyperbolic functions; `src-tauri/src/db.rs`: checks `preferredSubject`
+
 ## Findings to remember
+
+- In component tests, a lazy screen that suspends needs an awaited `act` and a preloaded unit, or it never appears.
 
 - A new general class name can collide with `.page.wide` and the like. One did, and blanked pages in narrow windows. Check pages at 860 px after touching the top bar.
 - Vite refuses to run two previews of this project at once, so browser tests and screenshots cannot run side by side.
@@ -115,4 +124,4 @@ BOOKS_DIR="$HOME/Developer/MATH-BOOKS" npm run e2e
 | Real macOS app | Opens on the welcome screen; without a key it compares versions with GitHub |
 | Self-update, with a throwaway key and a local server | 0.1.9 backed up its data, installed 0.2.1 and restarted; a tampered download was refused |
 
-Windows and Linux are built and tested only by CI. No signing key for updates is set up yet, so the app links to the download page.
+Windows and Linux are built and tested only by CI. Release builds are signed since 0.3.0; other CI builds rehearse signing with a throwaway key.

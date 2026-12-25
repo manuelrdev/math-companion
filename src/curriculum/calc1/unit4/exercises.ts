@@ -181,6 +181,36 @@ const reflect = one('distance', {
   q: t`Light travels from $A = (0, a)$ to a mirror (the $x$-axis) at $(x, 0)$ and on to $B = (d, b)$. For the shortest path, what does $L'(x) = \frac{x}{\sqrt{x^2 + a^2}} - \frac{d - x}{\sqrt{(d-x)^2 + b^2}} = 0$ say?`, a: pick('The angles of the two rays with the mirror are equal', 'The light hits the mirror exactly halfway', 'Both parts of the path have the same length', 'The light hits the mirror at a right angle'), h: ['Read each fraction as a side ratio in a right triangle.', 'Horizontal side over hypotenuse is a cosine.'], s: [[t`\cos\alpha = \cos\beta \Rightarrow \alpha = \beta`, 'The law of reflection follows from the principle of the shortest path.']],
 });
 
+// ------------------------------------------------------------ Newton's method
+
+const rootStep = family('step', (r) => [r.int(2, 30), r.int(1, 6)], (a, x) => ({
+  q: t`Use one Newton step for $f(x) = x^2 - ${a}$ from $x_0 = ${x}$. Give $x_1$ exactly.`, a: num(fr(x * x + a, 2 * x)), h: ['Height divided by slope is the size of the step.', t`$f(${x}) = ${x * x - a}$ and $f'(${x}) = ${2 * x}$.`], s: [[t`x_1 = ${x} - \frac{${x * x - a}}{${2 * x}} = ${tx(fr(x * x + a, 2 * x))}`, t`An estimate of $\sqrt{${a}} \approx ${Math.sqrt(a).toFixed(3)}$.`]], check: ['same', `${x} - (${x}^2 - ${a})/(2*${x})`],
+}));
+const cubicStep = family('step', (r): [number, number, number] => { for (;;) { const x = nz(r, -3, 3), p = r.int(-5, 5), q = nz(r, -8, 8); if (3 * x * x + p !== 0 && x ** 3 + p * x + q !== 0) return [x, p, q]; } }, (x, p, q) => {
+  const f = [1, 0, p, q], y = x ** 3 + p * x + q, m = 3 * x * x + p;
+  return { q: t`Use one Newton step for $f(x) = ${tx(poly(f))}$ from $x_0 = ${x}$. Give $x_1$ exactly.`, a: num(fr(x * m - y, m)), h: ['You need the height and the slope at the guess.', t`$f(${x}) = ${y}$ and $f'(${x}) = ${m}$.`], s: [[t`f'(x) = ${tx(poly([3, 0, p]))}`, 'Differentiate.'], [t`x_1 = ${x} - \left(\frac{${y}}{${m}}\right) = ${tx(fr(x * m - y, m))}`, 'Previous guess minus height over slope.']], check: ['same', `(${x}) - ((${x})^3 + (${p})*(${x}) + (${q}))/(3*(${x})^2 + (${p}))`] };
+});
+const twoSteps = family('step', (r): [number, number] => { for (;;) { const a = r.int(2, 12), x = r.int(1, 3); if (x * x !== a) return [a, x]; } }, (a, x) => {
+  const g = x * x + a, h = 2 * x, first = fr(g, h), [p, q] = first.split('/').map(Number) as [number, number?], d = q ?? 1;
+  return { q: t`Estimate $\sqrt{${a}}$ with two Newton steps for $x^2 - ${a}$ from $x_0 = ${x}$. Give $x_2$ exactly.`, a: num(fr(p * p + a * d * d, 2 * p * d)), h: [t`The step simplifies to $\frac{1}{2}\left(x + \frac{${a}}{x}\right)$.`, t`$x_1 = ${tx(first)}$.`], s: [[t`x_1 = \tfrac{1}{2}\left(${x} + ${tx(fr(a, x))}\right) = ${tx(first)}`, 'The mean of the guess and its partner.'], [t`x_2 = ${tx(fr(p * p + a * d * d, 2 * p * d))} \approx ${((p * p + a * d * d) / (2 * p * d)).toFixed(4)}`, t`The true value is about ${Math.sqrt(a).toFixed(4)}.`]], check: ['same', `(${first} + ${a}/(${first}))/2`] };
+});
+const iterations = bank('setup', ([
+  ['x^2 - 7', '(x + 7/x)/2', t`\sqrt{7}`, t`$x - \frac{x^2 - 7}{2x}$.`], ['x^3 - 5', '(2x + 5/x^2)/3', t`\sqrt[3]{5}`, t`$x - \frac{x^3 - 5}{3x^2}$.`], ['1/x - 3', '2x - 3x^2', t`\tfrac{1}{3} \text{ without dividing}`, t`$x + x^2\left(\frac{1}{x} - 3\right)$.`], ['e^x - 2', 'x - 1 + 2e^(-x)', t`\ln 2`, t`$x - \frac{e^x - 2}{e^x}$.`],
+] as const).map(([f, g, goal, h]) => ({ q: t`Newton’s method for $f(x) = ${tx(f)}$ finds $${goal}$. Write the next guess as a formula in the guess $x$.`, a: ex(g, { domain: { x: [0.2, 3] } }), h: ['Start from the general formula and put in this $f$.', h], s: [[t`x - \frac{f(x)}{f'(x)} = ${tx(g)}`, 'Simplify the fraction.']] as [string, string][], check: () => { const F0 = ev(f); return [0.4, 0.9, 1.7].every((x) => { const m = (F0(x + 1e-5) - F0(x - 1e-5)) / 2e-5; return Math.abs(x - F0(x) / m - ev(g)(x)) < 1e-5; }); } })));
+const solveFor = bank('setup', ([
+  ['x^3 + x - 1', 'x^3 + x = 1', 0.6823278038, 1, 3], ['x - cos(x)', 'cos(x) = x', 0.7390851332, 1, 3], ['e^x + x', 'e^x = -x', -0.5671432904, 0, 3], ['x^3 - x - 1', 'x^3 = x + 1', 1.3247179572, 1.5, 3], ['ln(x) + x - 3', 'ln(x) = 3 - x', 2.2079400316, 2, 3],
+] as const).map(([f, e, x, start, d]) => ({ q: t`Solve $${tx(e)}$ to ${d} decimals with Newton’s method. A calculator is fine. Start at $x_0 = ${start}$.`, a: num(String(x), 0.0006), h: ['Bring everything to one side.', t`$f(x) = ${tx(f)}$.`], s: [[t`f(x) = ${tx(f)}, \quad x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}`, 'Repeat until three decimals stop changing.'], [t`x \approx ${x.toFixed(4)}`, 'Put it back into the equation to check.']] as [string, string][], check: () => Math.abs(ev(f)(x)) < 1e-6 })));
+const trouble = bank('limits', ([
+  [t`$f(x) = x^2 - 4x + 1$ and $x_0 = 2$. What happens?`, t`There is no $x_1$, because $f'(2) = 0$`, [t`$x_1 = 2$`, 'The method finds the smaller root', 'The guesses go back and forth between two values'], 'The tangent at the vertex is level and never meets the axis.'],
+  [t`$f(x) = x^3 - 2x + 2$ and $x_0 = 0$. What happens?`, t`The guesses go $0, 1, 0, 1, \dots$`, ['The method finds the root quickly', 'There is no first step', 'The guesses grow without bound'], t`$0 - \frac{2}{-2} = 1$ and $1 - \frac{1}{1} = 0$.`],
+  [t`$f(x) = x^2 + 1$. What can Newton’s method do?`, 'It can never settle, because there is no real root', ['It finds the smallest value of the curve', t`It finds $x = 1$`, 'It needs a larger first guess'], 'If the guesses settled at a number, that number would be a root.'],
+  [t`$f$ has several roots. Which one does the method find?`, 'It depends on the first guess, and need not be the closest root', ['Always the closest root', 'Always the largest root', 'All of them, one after the other'], 'A nearly level tangent can throw the guess far away.'],
+] as [string, string, string[], string][]).map(([q, a, w, why]) => ({ q, a: pick(a, ...w), h: ['Think of the tangent line at the guess.', 'Where does it meet the axis?'], s: [[t`x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}`, why]] as [string, string][] })));
+const newtonProof = one('setup', {
+  q: t`Derive Newton’s formula. Put the steps in order.`, a: proof([t`Take the tangent line at $(x_n, f(x_n))$: $y = f(x_n) + f'(x_n)(x - x_n)$.`, t`Let $x_{n+1}$ be where it meets the axis: $0 = f(x_n) + f'(x_n)(x_{n+1} - x_n)$.`, t`Because $f'(x_n) \ne 0$, divide: $x_{n+1} - x_n = -\frac{f(x_n)}{f'(x_n)}$.`, t`Add $x_n$ to both sides.`], [t`Because $f(x_n) = 0$, the slope is 0.`, t`Differentiate both sides with respect to $x_n$.`]),
+  h: ['Replace the curve by a line.', 'Start with the equation of the tangent.'], s: [[t`x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}`, t`The condition $f'(x_n) \ne 0$ is used in exactly one place.`]],
+});
+
 export const exercises: Record<string, ExerciseSet> = {
   'extreme-values': { families: { critical, rootCrit, closedMax, closedTrans, facts }, tiers: [
     [critical(-1, 1, 0), facts(2), critical(0, 2, 5), facts(1)],
@@ -210,4 +240,8 @@ export const exercises: Record<string, ExerciseSet> = {
     [fence(10, 0), product(5, 1), fence(6, 1), cost(2, 5, 10)],
     [box(2, 0), distance(3), openBox(2, 0), box(3, 1), product(3, 2), openBox(4, 1)],
     [cylinder, distance(6), reflect]] },
+  newton: { families: { rootStep, cubicStep, twoSteps, iterations, solveFor, trouble }, tiers: [
+    [rootStep(5, 2), rootStep(10, 3), trouble(0), cubicStep(1, 1, -1)],
+    [iterations(0), cubicStep(2, -3, 1), twoSteps(3, 2), trouble(1), solveFor(0), trouble(3)],
+    [iterations(2), solveFor(3), newtonProof]] },
 };

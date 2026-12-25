@@ -9,6 +9,7 @@ import { expandCues } from '../theme/cueTex';
 import bookIndex from '../../docs/BOOK_INDEX.json';
 import type { Problem, Template, UnitParts } from './authoring';
 import { disagreement } from './check';
+import { LECTURES } from './lectures';
 import { UNITS } from './outline';
 
 const units = import.meta.glob<{ default: Unit }>('./*/unit*/index.ts');
@@ -34,6 +35,7 @@ function tex(where: string, src: string) {
   try {
     katex.renderToString(expandCues(src), { throwOnError: true, strict: false, trust: true, macros: { '\\cue': '\\htmlClass{cue-#1}{\\htmlData{term=#2}{#3}}' } });
   } catch (e) { badTex.push(`${where}: ${src} — ${(e as Error).message}`); }
+  if (expandCues(src).includes('@')) badTex.push(`${where}: unknown color code in ${src}`);
   if (/- -|\+ -|--|\+ \+|NaN|Infinity|[^ {]undefined|\[object/.test(src)) badTex.push(`${where}: sloppy signs in ${src}`);
 }
 function rich(where: string, src: string) {
@@ -113,6 +115,16 @@ describe.each(paths)('%s', (path) => {
         [...terms(s.tex), ...(s.highlight ?? [])].forEach((x) => there.has(x) || badTex.push(`${l.id}: step ${s.tex} points at missing ${x}`));
         for (const [id, v] of Object.entries(s.params ?? {})) { const p = l.scene.params.find((q) => q.id === id); if (!p || v! < p.min || v! > p.max) badTex.push(`${l.id}: step sets ${id} = ${v}`); }
       }
+      const g = l.guidedReading;
+      if (!g) throw new Error(`${l.id} has no guided reading`);
+      const { formalStatement: rule, solvingStrategy: how } = g;
+      expect(rule?.hypotheses.length, `${l.id}: the rule states no conditions`).toBeGreaterThanOrEqual(1);
+      expect(how.steps.length, l.id).toBeGreaterThanOrEqual(3);
+      expect(how.spivakInsight, l.id).toBeTruthy();
+      if (!l.id.startsWith('calc1')) expect(g.calc1Bridge, `${l.id} does not say where Calculus 1 uses it`).toBeTruthy();
+      const prose = [g.intuition, ...rule!.hypotheses, ...how.steps, how.spivakInsight!, ...(g.calc1Bridge ? [g.calc1Bridge] : [])];
+      prose.forEach((x) => rich(`${l.id} reading`, x)); tex(`${l.id} reading`, rule!.conclusion);
+      expect(prose.join(' ').split(/\s+/).length, `${l.id}: guided reading is too short`).toBeGreaterThanOrEqual(80);
       l.concept.pitfalls.forEach((p) => { tex(l.id, p.wrongTex); tex(l.id, p.rightTex); rich(l.id, p.why); rich(l.id, p.counterexample); });
       expect(l.scene.keyframes.length, l.id).toBeGreaterThanOrEqual(2);
       expect(l.scene.params.length, l.id).toBeGreaterThanOrEqual(1);
@@ -154,6 +166,7 @@ describe.each(paths)('%s', (path) => {
     }
     unit.references.books.forEach((b) => rich(b.id, b.studyTip));
     unit.references.videos.forEach((v) => rich(v.id, v.whyWatch));
+    for (const v of unit.references.videos) expect(LECTURES[v.playlistId], `${v.id}: no such lecture`).toContain(v.recommendedLectureTitle);
     expect([...new Set(badTex)].slice(0, 25)).toEqual([]);
   }, 60_000);
 

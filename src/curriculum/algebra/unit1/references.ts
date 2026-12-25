@@ -14,11 +14,11 @@ export const references: UnitReferences = {
     ['STEWART_SM', '1.4', ['rational-expressions'], 'worked_examples', 'See how each solution keeps the denominators factored.'],
   ],
   videos: [
-    ['PL_TTP', 'Real Numbers and the Number Line', ['real-numbers'], 'A calm start that makes the vocabulary stick.'],
-    ['PL_TTP', 'Exponent Rules', ['exponents'], 'He expands every rule into factors before naming it.'],
-    ['PL_INT', 'Simplifying Radicals', ['radicals'], 'Many examples of pulling squares out of roots.'],
-    ['PL_TTP', 'Multiplying Polynomials', ['polynomials'], 'Distribution done slowly enough to see every term.'],
-    ['PL_INT', 'Factoring Polynomials', ['factoring'], 'One decision process for choosing a factoring method.'],
-    ['PL_INT', 'Rational Expressions', ['rational-expressions'], 'Shows why factoring first saves work.'],
+    ['PL_TTP', 'Introduction to Linear Inequalities and Interval Notation (video 19)', ['real-numbers'], 'This playlist starts after the number sets. This video explains intervals, the notation you use in this lesson.'],
+    ['PL_TTP', 'Exponent Rules -- Product Rule (video 61)', ['exponents'], 'He expands every rule into factors before naming it.'],
+    ['PL_INT', 'Lecture 10.3: Simplifying Radical (Roots) Expressions', ['radicals'], 'Many examples of pulling squares out of roots.'],
+    ['PL_TTP', 'Distribution of Polynomials (video 70)', ['polynomials'], 'Distribution done slowly enough to see every term.'],
+    ['PL_INT', 'Lecture 6.4: Factoring Polynomials (Trinomials) in General', ['factoring'], 'One decision process for choosing a factoring method.'],
+    ['PL_INT', 'Lecture 7.1: Defining and Simplifying Rational Expressions', ['rational-expressions'], 'Shows why factoring first saves work.'],
   ],
 };

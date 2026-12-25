@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BOOKS } from '../curriculum/books';
 import { api, type BookStatus, type Theme } from '../platform/api';
 import { href } from '../platform/route';
+import { Attribution } from './Attribution';
 import { errorText, run, useApp } from '../platform/store';
 
 const THEMES: readonly [Theme, string][] = [['dark', 'Dark'], ['light', 'Light'], ['system', 'Match system']];
@@ -66,6 +67,7 @@ export function SettingsView() {
         <p className="muted">This asks GitHub for the latest version number. Your progress and notes are never sent.</p>
         <div className="row"><button disabled={checking} onClick={() => run(() => checkForUpdates())}>Check now</button></div>
       </section>
+      <Attribution />
       <section>
         <h2>Help</h2>
         <div className="row">

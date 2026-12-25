@@ -2,6 +2,9 @@ import type { GradeResult } from '../math/grader';
 import type { Exercise, Lesson, Skill, Unit } from '../types/curriculum';
 import type { BookReference, VideoReference } from '../types/references';
 
+/** What a test needs to know. A unit has all of it. */
+export type TestPaper = Pick<Unit, 'lessons' | 'skills' | 'test' | 'references'>;
+
 export interface SkillResult { skill: Skill; right: number; total: number }
 export interface Diagnosis {
   score: number;
@@ -13,7 +16,7 @@ export interface Diagnosis {
 }
 
 /** Turns a graded test into a study plan. Problems the grader could not decide are left out of the score. */
-export function diagnose(unit: Unit, items: readonly Exercise[], results: readonly GradeResult[]): Diagnosis {
+export function diagnose(unit: TestPaper, items: readonly Exercise[], results: readonly GradeResult[]): Diagnosis {
   const skills = new Map<string, SkillResult>();
   let right = 0;
   let graded = 0;

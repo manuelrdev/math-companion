@@ -15,6 +15,8 @@ const WelcomeView = lazy(() => import('./components/WelcomeView').then((m) => ({
 const GuideView = lazy(() => import('./components/GuideView').then((m) => ({ default: m.GuideView })));
 const LessonView = lazy(() => import('./components/LessonView').then((m) => ({ default: m.LessonView })));
 const ExamView = lazy(() => import('./components/ExamView').then((m) => ({ default: m.ExamView })));
+const ReadinessView = lazy(() => import('./components/ExamView').then((m) => ({ default: m.ReadinessView })));
+const PreCalcPathView = lazy(() => import('./components/PreCalcPathView').then((m) => ({ default: m.PreCalcPathView })));
 const ReviewView = lazy(() => import('./components/ReviewView').then((m) => ({ default: m.ReviewView })));
 const StatsView = lazy(() => import('./components/StatsView').then((m) => ({ default: m.StatsView })));
 const Studio = lazy(() => import('./components/Studio').then((m) => ({ default: m.Studio })));
@@ -98,6 +100,8 @@ function View({ route }: { route: Route }) {
     case 'settings': return <SettingsView />;
     case 'studio': return <Studio />;
     case 'review': return <ReviewView />;
+    case 'precalc': return <PreCalcPathView key={route.milestone} milestone={route.milestone} />;
+    case 'readiness': return <ReadinessView />;
     case 'stats': return <StatsView />;
     case 'test': return <ExamView key={route.unit.id} unit={route.unit} />;
     case 'unit': return <UnitView unit={route.unit} />;

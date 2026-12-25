@@ -1,6 +1,6 @@
 [package]
 name = "math-companion"
-version = "0.2.0"
+version = "0.3.0"
 description = "Offline visual learning app for Algebra, Trigonometry and Calculus 1"
 license = "MIT"
 edition = "2024"

@@ -21,7 +21,8 @@ Desktop app that works offline, for Algebra, Trigonometry and Calculus 1. Tauri 
 
 ```
 React UI            src/components/   lesson player, stepper, exam, drawers, keypad
-Curriculum (data)   src/curriculum/   <subject>/unitN/{lessons,visuals,examples,exercises,test,references}.ts
+Curriculum (data)   src/curriculum/   <subject>/unitN/{lessons,reading,visuals,examples,exercises,test,references}.ts
+                                      precalcPath.ts, readiness.ts: a path over existing lessons, and its test
 Engine              src/engine/       viewport, timeline, renderer, primitives, cue bus, handles
 Math                src/math/         parser, AST, simplifier, grader, generators
 Platform adapter    src/platform/     typed wrappers over Tauri commands

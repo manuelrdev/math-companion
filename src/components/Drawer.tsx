@@ -16,7 +16,7 @@ const PLAYLIST_TITLES: Record<PlaylistId, string> = {
   PL_CALC1: 'Calculus 1',
 };
 const ROLES: Record<BookReference['role'], string> = {
-  primary: 'Start here', visual_intuition: 'For the picture', worked_examples: 'Worked examples', drill_ladder: 'Extra practice', honors_challenge: 'Challenge',
+  primary: 'Start here', visual_intuition: 'For the picture', worked_examples: 'Worked examples', drill_ladder: 'Extra practice', honors_challenge: 'Challenge', proof_methodology: 'How to write proofs',
 };
 const TABS = [['references', 'References'], ['formulas', 'Formulas'], ['notes', 'Notes']] as const;
 type Tab = (typeof TABS)[number][0];

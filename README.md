@@ -10,13 +10,15 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/manuelrdev/math-companion/ci.yml?branch=main&style=flat-square&label=Tests)](https://github.com/manuelrdev/math-companion/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/License-MIT-109E79?style=flat-square)](LICENSE)
 
-<img src="docs/screenshots/03-visual-lab.png" alt="A lesson: an interactive graph next to its formula, with matching colors" width="100%" />
+<img src="docs/screenshots/04-visual-lab.png" alt="A lesson: an interactive graph next to its formula, with matching colors" width="100%" />
 
 </div>
 
-Math Companion is a free desktop app with 96 lessons. Every one opens with a picture you can drag, linked term by term to its formula. Then come the explanation, worked examples, practice with hints, and a test that tells you what to study next.
+Math Companion is a free desktop app with 107 lessons. Every one opens with a picture you can drag, linked term by term to its formula. Then come the explanation, worked examples, practice with hints, and a test that tells you what to study next.
 
 It works offline, and your progress stays on your computer.
+
+New to calculus? The **Pre-Calculus Path** picks the 35 algebra and trigonometry lessons that Calculus 1 uses, says why each one matters, and ends with a readiness test.
 
 ## Tour
 
@@ -25,18 +27,24 @@ It works offline, and your progress stays on your computer.
 | ![Welcome screen](docs/screenshots/01-welcome.png) | ![Home screen](docs/screenshots/02-dashboard.png) |
 | Choose a subject, a theme and your books folder | Your next lesson, reviews that are due, and your progress |
 
+<img src="docs/screenshots/03-precalc-path.png" alt="The Pre-Calculus Path with progress, the next lesson and the first milestone" width="100%" />
+
+The Pre-Calculus Path: four milestones and a readiness test.
+
 | Study guide | Practice |
 | :---: | :---: |
-| ![Study guide](docs/screenshots/04-step-guide.png) | ![Practice with keypad and scratchpad](docs/screenshots/05-practice-scratchpad.png) |
+| ![Study guide](docs/screenshots/05-step-guide.png) | ![Practice with keypad and scratchpad](docs/screenshots/06-practice-scratchpad.png) |
 | How to study, type math, and read the colors | 13 problems per lesson, with a keypad and a scratchpad |
 
 | Studio, in the light theme | Updates |
 | :---: | :---: |
-| ![Studio](docs/screenshots/06-studio-light.png) | ![Updates dialog with an example release](docs/screenshots/07-github-updater.png) |
+| ![Studio](docs/screenshots/07-studio-light.png) | ![Updates dialog with an example release](docs/screenshots/08-github-updater.png) |
 | Explore with your own functions | Find new versions (this one is an example) |
 
 ## What it does
 
+- **Pre-Calculus Path:** 35 lessons in order, then a 20-problem readiness test. At 85% you are ready for Calculus 1; below that, it lists the lessons to repeat.
+- **Rules you can trust:** every lesson states what must hold, what follows, and how to attack a problem, in the careful spirit of Spivak and in our own words.
 - **Five stages:** see it, understand it, worked examples, practice, and a unit test.
 - **Pictures built for this app:** drag points, move sliders, play, step and zoom. Each color has its own meaning, and most have their own point shape or line pattern too.
 - **Answers judged by meaning:** any equivalent form counts, unless the problem asks for one, such as "factored".
@@ -46,11 +54,24 @@ It works offline, and your progress stays on your computer.
 - **Your textbooks:** choose the folder with your own PDFs, and lessons open the page they cite.
 - **Jump to any lesson** with `Ctrl` or `⌘` + `K`.
 
-| Subject | Units | Lessons |
+| Course | Contents | Lessons |
 | :--- | :--- | :---: |
+| **Pre-Calculus Path** | Algebra for limits and derivatives · Functions, graphs and asymptotes · Exponentials, logarithms and partial fractions · Trigonometry for calculus · Readiness test | 35, shared with Algebra and Trigonometry |
 | **Algebra** | Foundations, exponents and polynomials · Equations, inequalities and coordinate geometry · Functions, graphs and transformations · Polynomial and rational functions · Exponential and logarithmic functions · Systems, matrices and conic sections | 37 |
 | **Trigonometry** | Angles, radians and right triangles · The unit circle and six functions · Graphs and inverse functions · Identities and equations · Oblique triangles, polar form and vectors | 24 |
-| **Calculus 1** | Limits and continuity · The derivative and its rules · Advanced differentiation · Applications of derivatives · Integration and the Fundamental Theorem · Applications of integration | 35 |
+| **Calculus 1** | Limits and continuity · The derivative and its rules · Advanced differentiation · Applications of derivatives · Integration and the Fundamental Theorem · Applications of integration · Transcendental functions and differential equations | 46 |
+
+## Which books it follows
+
+| Course | Book | Chapters |
+| :--- | :--- | :--- |
+| Algebra and Trigonometry | OpenStax, Algebra and Trigonometry 2e | 1–12, the topics listed above |
+| Calculus 1 | Thomas’ Calculus, 15th edition (Early Transcendentals and the regular edition) | 1–7; chapter 1 as review |
+| Careful reasoning | Spivak, Calculus | Suggested reading |
+
+Access for free at openstax.org — Algebra and Trigonometry 2e, OpenStax, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The explanations and problems are original. For all other books, lessons only name the section and page to read in your own copy.
 
 ## Install
 

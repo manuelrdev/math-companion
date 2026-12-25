@@ -1207,6 +1207,62 @@
  "calc1.u1": [
   {
    "bookId": "THOMAS_ET15",
+   "section": "1.1 Functions and Their Graphs",
+   "pdfPageStart": 25,
+   "pdfPageEnd": 37,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "1.2 Combining Functions; Shifting and Scaling Graphs",
+   "pdfPageStart": 38,
+   "pdfPageEnd": 44,
+   "printedStart": "14"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "1.3 Trigonometric Functions",
+   "pdfPageStart": 45,
+   "pdfPageEnd": 52,
+   "printedStart": "21"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "1.5 Exponential Functions",
+   "pdfPageStart": 57,
+   "pdfPageEnd": 61,
+   "printedStart": "33"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "1.6 Inverse Functions and Logarithms",
+   "pdfPageStart": 62,
+   "pdfPageEnd": 74,
+   "printedStart": "38"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "1.1 Functions and Their Graphs",
+   "pdfPageStart": 25,
+   "pdfPageEnd": 37,
+   "printedStart": "1"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "1.2 Combining Functions; Shifting and Scaling Graphs",
+   "pdfPageStart": 38,
+   "pdfPageEnd": 44,
+   "printedStart": "14"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "1.3 Trigonometric Functions",
+   "pdfPageStart": 45,
+   "pdfPageEnd": 52,
+   "printedStart": "21"
+  },
+  {
+   "bookId": "THOMAS_ET15",
    "section": "2.1 Rates of Change and Tangent Lines to Curves",
    "pdfPageStart": 80,
    "pdfPageEnd": 86,
@@ -1246,6 +1302,48 @@
    "pdfPageStart": 126,
    "pdfPageEnd": 138,
    "printedStart": "102"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "2.1 Rates of Change and Tangent Lines to Curves",
+   "pdfPageStart": 62,
+   "pdfPageEnd": 68,
+   "printedStart": "38"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "2.2 Limit of a Function and Limit Laws",
+   "pdfPageStart": 69,
+   "pdfPageEnd": 79,
+   "printedStart": "45"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "2.3 The Precise Definition of a Limit",
+   "pdfPageStart": 80,
+   "pdfPageEnd": 88,
+   "printedStart": "56"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "2.4 One-Sided Limits",
+   "pdfPageStart": 89,
+   "pdfPageEnd": 95,
+   "printedStart": "65"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "2.5 Continuity",
+   "pdfPageStart": 96,
+   "pdfPageEnd": 106,
+   "printedStart": "72"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "2.6 Limits Involving Infinity; Asymptotes of Graphs",
+   "pdfPageStart": 107,
+   "pdfPageEnd": 119,
+   "printedStart": "83"
   },
   {
    "bookId": "FME_8",
@@ -1295,6 +1393,13 @@
    "pdfPageStart": 142,
    "pdfPageEnd": 152,
    "printedStart": "122"
+  },
+  {
+   "bookId": "SPIVAK_MANIFOLDS_SM",
+   "section": "Solution manual",
+   "pdfPageStart": 1,
+   "pdfPageEnd": 63,
+   "printedStart": null
   }
  ],
  "calc1.u2": [
@@ -1332,6 +1437,48 @@
    "pdfPageStart": 178,
    "pdfPageEnd": 183,
    "printedStart": "154"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "3.1 Tangent Lines and the Derivative at a Point",
+   "pdfPageStart": 126,
+   "pdfPageEnd": 129,
+   "printedStart": "102"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "3.2 The Derivative as a Function",
+   "pdfPageStart": 130,
+   "pdfPageEnd": 138,
+   "printedStart": "106"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "3.3 Differentiation Rules",
+   "pdfPageStart": 139,
+   "pdfPageEnd": 147,
+   "printedStart": "115"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "3.4 The Derivative as a Rate of Change",
+   "pdfPageStart": 148,
+   "pdfPageEnd": 156,
+   "printedStart": "124"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "3.5 Derivatives of Trigonometric Functions",
+   "pdfPageStart": 157,
+   "pdfPageEnd": 162,
+   "printedStart": "133"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.3 Exponential Functions",
+   "pdfPageStart": 410,
+   "pdfPageEnd": 422,
+   "printedStart": "386"
   },
   {
    "bookId": "FME_8",
@@ -1406,6 +1553,55 @@
    "printedStart": "198"
   },
   {
+   "bookId": "THOMAS_STD15",
+   "section": "3.6 The Chain Rule",
+   "pdfPageStart": 163,
+   "pdfPageEnd": 170,
+   "printedStart": "139"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "3.7 Implicit Differentiation",
+   "pdfPageStart": 171,
+   "pdfPageEnd": 175,
+   "printedStart": "147"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "3.8 Related Rates",
+   "pdfPageStart": 176,
+   "pdfPageEnd": 183,
+   "printedStart": "152"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "3.9 Linearization and Differentials",
+   "pdfPageStart": 184,
+   "pdfPageEnd": 195,
+   "printedStart": "160"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.1 Inverse Functions and Their Derivatives",
+   "pdfPageStart": 390,
+   "pdfPageEnd": 400,
+   "printedStart": "366"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.2 Natural Logarithms",
+   "pdfPageStart": 401,
+   "pdfPageEnd": 409,
+   "printedStart": "377"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.6 Inverse Trigonometric Functions",
+   "pdfPageStart": 444,
+   "pdfPageEnd": 458,
+   "printedStart": "420"
+  },
+  {
    "bookId": "FME_8",
    "section": "IV. Derivada de uma função composta (regra da cadeia)",
    "pdfPageStart": 160,
@@ -1471,6 +1667,62 @@
    "printedStart": "261"
   },
   {
+   "bookId": "THOMAS_ET15",
+   "section": "4.7 Newton’s Method",
+   "pdfPageStart": 297,
+   "pdfPageEnd": 301,
+   "printedStart": "273"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "4.1 Extreme Values of Functions on Closed Intervals",
+   "pdfPageStart": 204,
+   "pdfPageEnd": 211,
+   "printedStart": "180"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "4.2 The Mean Value Theorem",
+   "pdfPageStart": 212,
+   "pdfPageEnd": 218,
+   "printedStart": "188"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "4.3 Monotonic Functions and the First Derivative Test",
+   "pdfPageStart": 219,
+   "pdfPageEnd": 223,
+   "printedStart": "195"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "4.4 Concavity and Curve Sketching",
+   "pdfPageStart": 224,
+   "pdfPageEnd": 236,
+   "printedStart": "200"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "4.5 Applied Optimization",
+   "pdfPageStart": 237,
+   "pdfPageEnd": 248,
+   "printedStart": "213"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "4.6 Newton’s Method",
+   "pdfPageStart": 249,
+   "pdfPageEnd": 253,
+   "printedStart": "225"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.5 Indeterminate Forms and L’HÔpital’s Rule",
+   "pdfPageStart": 435,
+   "pdfPageEnd": 443,
+   "printedStart": "411"
+  },
+  {
    "bookId": "FME_8",
    "section": "CAPÍTULO VIII — Estudo da variação das funções",
    "pdfPageStart": 171,
@@ -1492,6 +1744,13 @@
    "pdfPageStart": 302,
    "pdfPageEnd": 311,
    "printedStart": "278"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "4.7 Antiderivatives",
+   "pdfPageStart": 254,
+   "pdfPageEnd": 262,
+   "printedStart": "230"
   },
   {
    "bookId": "THOMAS_ET15",
@@ -1534,6 +1793,48 @@
    "pdfPageStart": 369,
    "pdfPageEnd": 379,
    "printedStart": "345"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "5.1 Area and Estimating with Finite Sums",
+   "pdfPageStart": 270,
+   "pdfPageEnd": 279,
+   "printedStart": "246"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "5.2 Sigma Notation and Limits of Finite Sums",
+   "pdfPageStart": 280,
+   "pdfPageEnd": 286,
+   "printedStart": "256"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "5.3 The Definite Integral",
+   "pdfPageStart": 287,
+   "pdfPageEnd": 299,
+   "printedStart": "263"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "5.4 The Fundamental Theorem of Calculus",
+   "pdfPageStart": 300,
+   "pdfPageEnd": 310,
+   "printedStart": "276"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "5.5 Indefinite Integrals and the Substitution Method",
+   "pdfPageStart": 311,
+   "pdfPageEnd": 317,
+   "printedStart": "287"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "5.6 Definite Integral Substitutions and the Area Between Curves",
+   "pdfPageStart": 318,
+   "pdfPageEnd": 327,
+   "printedStart": "294"
   },
   {
    "bookId": "FME_8",
@@ -1580,11 +1881,244 @@
    "printedStart": "364"
   },
   {
+   "bookId": "THOMAS_ET15",
+   "section": "6.2 Volumes Using Cylindrical Shells",
+   "pdfPageStart": 399,
+   "pdfPageEnd": 406,
+   "printedStart": "375"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "6.3 Arc Length",
+   "pdfPageStart": 407,
+   "pdfPageEnd": 412,
+   "printedStart": "383"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "6.4 Areas of Surfaces of Revolution",
+   "pdfPageStart": 413,
+   "pdfPageEnd": 417,
+   "printedStart": "389"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "6.5 Work and Fluid Forces",
+   "pdfPageStart": 418,
+   "pdfPageEnd": 427,
+   "printedStart": "394"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "6.6 Moments and Centers of Mass",
+   "pdfPageStart": 428,
+   "pdfPageEnd": 438,
+   "printedStart": "404"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "5.3 The Definite Integral",
+   "pdfPageStart": 287,
+   "pdfPageEnd": 299,
+   "printedStart": "263"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "5.6 Definite Integral Substitutions and the Area Between Curves",
+   "pdfPageStart": 318,
+   "pdfPageEnd": 327,
+   "printedStart": "294"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "6.1 Volumes Using Cross-Sections",
+   "pdfPageStart": 335,
+   "pdfPageEnd": 345,
+   "printedStart": "311"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "6.2 Volumes Using Cylindrical Shells",
+   "pdfPageStart": 346,
+   "pdfPageEnd": 352,
+   "printedStart": "322"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "6.3 Arc Length",
+   "pdfPageStart": 353,
+   "pdfPageEnd": 358,
+   "printedStart": "329"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "6.4 Areas of Surfaces of Revolution",
+   "pdfPageStart": 359,
+   "pdfPageEnd": 363,
+   "printedStart": "335"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "6.5 Work and Fluid Forces",
+   "pdfPageStart": 364,
+   "pdfPageEnd": 373,
+   "printedStart": "340"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "6.6 Moments and Centers of Mass",
+   "pdfPageStart": 374,
+   "pdfPageEnd": 384,
+   "printedStart": "350"
+  },
+  {
    "bookId": "FME_8",
    "section": "V. Uma aplicação geométrica: cálculo de volumes",
    "pdfPageStart": 241,
    "pdfPageEnd": 243,
    "printedStart": "233"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "13 Integrals",
+   "pdfPageStart": 273,
+   "pdfPageEnd": 304,
+   "printedStart": "253"
+  }
+ ],
+ "calc1.u7": [
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "1.5 Exponential Functions",
+   "pdfPageStart": 57,
+   "pdfPageEnd": 61,
+   "printedStart": "33"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "1.6 Inverse Functions and Logarithms",
+   "pdfPageStart": 62,
+   "pdfPageEnd": 74,
+   "printedStart": "38"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.8 Derivatives of Inverse Functions and Logarithms",
+   "pdfPageStart": 197,
+   "pdfPageEnd": 207,
+   "printedStart": "173"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "3.9 Inverse Trigonometric Functions",
+   "pdfPageStart": 208,
+   "pdfPageEnd": 213,
+   "printedStart": "184"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "4.5 Indeterminate Forms and L’HÔpital’s Rule",
+   "pdfPageStart": 276,
+   "pdfPageEnd": 284,
+   "printedStart": "252"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "7.1 The Logarithm Defined as an Integral",
+   "pdfPageStart": 444,
+   "pdfPageEnd": 454,
+   "printedStart": "420"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "7.2 Exponential Change and Separable Differential Equations",
+   "pdfPageStart": 455,
+   "pdfPageEnd": 464,
+   "printedStart": "431"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "7.3 Hyperbolic Functions",
+   "pdfPageStart": 465,
+   "pdfPageEnd": 472,
+   "printedStart": "441"
+  },
+  {
+   "bookId": "THOMAS_ET15",
+   "section": "7.4 Relative Rates of Growth",
+   "pdfPageStart": 473,
+   "pdfPageEnd": 477,
+   "printedStart": "449"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.1 Inverse Functions and Their Derivatives",
+   "pdfPageStart": 390,
+   "pdfPageEnd": 400,
+   "printedStart": "366"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.2 Natural Logarithms",
+   "pdfPageStart": 401,
+   "pdfPageEnd": 409,
+   "printedStart": "377"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.3 Exponential Functions",
+   "pdfPageStart": 410,
+   "pdfPageEnd": 422,
+   "printedStart": "386"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.4 Exponential Change and Separable Differential Equations",
+   "pdfPageStart": 423,
+   "pdfPageEnd": 434,
+   "printedStart": "399"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.5 Indeterminate Forms and L’HÔpital’s Rule",
+   "pdfPageStart": 435,
+   "pdfPageEnd": 443,
+   "printedStart": "411"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.6 Inverse Trigonometric Functions",
+   "pdfPageStart": 444,
+   "pdfPageEnd": 458,
+   "printedStart": "420"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.7 Hyperbolic Functions",
+   "pdfPageStart": 459,
+   "pdfPageEnd": 468,
+   "printedStart": "435"
+  },
+  {
+   "bookId": "THOMAS_STD15",
+   "section": "7.8 Relative Rates of Growth",
+   "pdfPageStart": 469,
+   "pdfPageEnd": 474,
+   "printedStart": "445"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "12 Inverse Functions",
+   "pdfPageStart": 250,
+   "pdfPageEnd": 272,
+   "printedStart": "230"
+  },
+  {
+   "bookId": "SPIVAK_CALC4",
+   "section": "18 The Logarithm and Exponential Functions",
+   "pdfPageStart": 359,
+   "pdfPageEnd": 382,
+   "printedStart": "339"
   }
  ]
 }

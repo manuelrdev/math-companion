@@ -120,4 +120,21 @@ export const lessons: Record<string, LessonText> = {
     formulas: [['Method', t`\text{quantity} \to \text{condition} \to \text{one variable} \to f' = 0 \to \text{check}`]],
     skills: { geometry: ['Optimize shapes', 'a sheet folded into a box'], cost: ['Minimize cost and material', 'a sheet folded into a box'], distance: ['Minimize distance', 'a sheet folded into a box'] },
   },
+  newton: {
+    summary: 'You cannot solve most equations exactly. But you can guess, follow the tangent line down to the axis, and guess again from there. A few hops usually give more digits than you need.',
+    connection: [t`@x:iter{x_{n+1}} = x_n - \frac{@y:drop{f(x_n)}}{@m:tan{f'(x_n)}}`, 'Add hops with the first slider. Each hop goes up or down to the curve, then along the tangent to the axis. Then start at 0 and see the method go in circles.'],
+    steps: [
+      [t`f(x) = 0`, 'Write the equation so that one side is 0. The solutions are where the curve meets the axis.', { x0: -2.4, n: 0 }, ['curve', 'root']],
+      [t`y = f(x_0) + @m:tan{f'(x_0)}(x - x_0)`, 'Near the guess, the tangent line is almost the curve. A line is easy to solve.', { x0: -2.4, n: 1 }, ['tan']],
+      [t`0 = f(x_0) + f'(x_0)(x_1 - x_0) \Rightarrow @x:iter{x_1} = x_0 - \frac{f(x_0)}{f'(x_0)}`, 'Where the tangent meets the axis is the next guess.', { x0: -2.4, n: 1 }, ['iter', 'tan']],
+      [t`@x:iter{x_1, x_2, x_3, \dots}`, 'Repeat. Close to a simple root, each hop roughly doubles the number of correct digits.', { x0: -2.4, n: 4 }, ['iter', 'root']],
+      [t`x_0 = 0: \quad 0 \to 1 \to 0 \to \dots`, 'It can fail. Here the guesses jump back and forth forever. A sketch and a better start solve that.', { x0: 0, n: 6 }, ['iter', 'tan']],
+    ],
+    pitfalls: [
+      [t`x_1 = x_0 - \frac{f'(x_0)}{f(x_0)}`, t`x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}`, 'The step is height divided by slope. With the fraction upside down, you move away from the root.', 'For $x^2 - 2$ at $x_0 = 1$: the right step gives $1.5$, the wrong one gives $3$.'],
+      [t`f'(x_0) = 0 \Rightarrow x_1 = x_0`, t`f'(x_0) = 0 \Rightarrow \text{no next guess}`, 'A level tangent never meets the axis. Choose another start.', '$x^2 - 2$ at $x_0 = 0$: the tangent is the line $y = -2$.'],
+    ],
+    formulas: [['Newton’s method', t`x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}`], ['Square root of a', t`x_{n+1} = \frac{1}{2}\left(x_n + \frac{a}{x_n}\right)`]],
+    skills: { step: ['Take Newton steps', 'hops along tangent lines'], setup: ['Set up the iteration', 'hops along tangent lines'], limits: ['Know when it fails', 'hops along tangent lines'] },
+  },
 };

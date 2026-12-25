@@ -175,6 +175,7 @@ export const UNITS: readonly UnitOutline[] = [
     ['lhopital', 'L’Hôpital’s Rule', 'Indeterminate forms'],
     ['curve-sketching', 'Curve Sketching', 'Combining every clue'],
     ['optimization', 'Optimization', 'Modeling and finding the best value'],
+    ['newton', 'Newton’s Method', 'Finding roots by following tangent lines'],
   ]),
   unit('calc1', 5, 'Integration and the Fundamental Theorem', [
     { playlist: 'PL_CALC1', part: 'Unit 5' },
@@ -193,6 +194,20 @@ export const UNITS: readonly UnitOutline[] = [
     ['average-value', 'Average Value', 'The height of an equal rectangle'],
     ['cross-sections', 'Volumes by Cross-Section', 'Stacking known shapes'],
     ['disks-washers', 'Disks and Washers', 'Solids of revolution'],
+    ['cylindrical-shells', 'Cylindrical Shells', 'Volumes from unrolled tubes'],
+    ['arc-length', 'Arc Length', 'Measuring a curve with tiny chords'],
+    ['surface-area', 'Surfaces of Revolution', 'Areas from slanted bands'],
+    ['work-moments', 'Work, Fluid Force and Balance', 'Springs, tanks, dams and centers of mass'],
+  ]),
+  unit('calc1', 7, 'Transcendental Functions and Differential Equations', [
+    { playlist: 'PL_CALC1', part: 'Search by topic' },
+  ], [
+    ['ln-as-integral', 'The Logarithm as an Integral', 'Area under 1/t, and why logs add'],
+    ['exp-inverse-transcendentals', 'Exponentials and Inverse Functions', 'Mirrored slopes, e^x, a^x and their integrals'],
+    ['separable-ode', 'Separable Differential Equations', 'Slope fields, growth, half-life, cooling'],
+    ['inverse-trig-calculus', 'Integrals with Inverse Trig Functions', 'arcsin and arctan as areas'],
+    ['hyperbolic-functions', 'Hyperbolic Functions', 'sinh, cosh, tanh and hanging cables'],
+    ['relative-growth', 'Relative Rates of Growth', 'Which function wins, little-o and big-O'],
   ]),
 ];
 

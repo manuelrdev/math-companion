@@ -16,11 +16,11 @@ export const references: UnitReferences = {
     ['STEWART_SM', '3.6', ['rational-functions'], 'worked_examples', 'Good for checking sketches.'],
   ],
   videos: [
-    ['PL_PRE', 'Quadratic Functions and Vertex Form', ['quadratic-functions'], 'Connects completing the square with the graph.'],
-    ['PL_PRE', 'Graphing Polynomials', ['end-behavior'], 'Combines end behavior and multiplicity in one sketch.'],
-    ['PL_PRE', 'Long Division and Synthetic Division of Polynomials', ['division'], 'Slow, complete examples with missing powers.'],
-    ['PL_PRE', 'Rational Zeros Theorem', ['rational-zeros'], 'Shows how to organize the search.'],
-    ['PL_PRE', 'Complex Zeros of Polynomials', ['complex-zeros'], 'Explains why complex zeros come in pairs.'],
-    ['PL_PRE', 'Graphing Rational Functions', ['rational-functions'], 'Step-by-step routine for asymptotes and holes.'],
+    ['PL_PRE', 'Graphing Quadratic Functions (College Algebra 24)', ['quadratic-functions'], 'Connects completing the square with the graph.'],
+    ['PL_PRE', 'Multiplicity and End Behavior of Polynomials (College Algebra 29)', ['end-behavior'], 'Combines end behavior and multiplicity in one sketch.'],
+    ['PL_PRE', 'Synthetic Division and Long Division of Polynomials (College Algebra 32)', ['division'], 'Slow, complete examples with missing powers.'],
+    ['PL_PRE', 'How to Use the Rational Zeros Theorem (College Algebra 34)', ['rational-zeros'], 'Shows how to organize the search.'],
+    ['PL_PRE', 'Finding ALL Solutions of Polynomials (College Algebra 37)', ['complex-zeros'], 'Explains why complex zeros come in pairs.'],
+    ['PL_PRE', 'Graphing Rational Functions (College Algebra 44)', ['rational-functions'], 'Step-by-step routine for asymptotes and holes.'],
   ],
 };

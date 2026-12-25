@@ -5,9 +5,9 @@ import { BOOKS, findBook, READINGS } from './books';
 import { SUBJECTS, UNITS } from './outline';
 
 describe('curriculum outline', () => {
-  it('has the 17 units in order', () => {
+  it('has the 18 units in order', () => {
     expect(SUBJECTS.map((s) => UNITS.filter((u) => u.subject === s.id).map((u) => u.number)))
-      .toEqual([[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6]]);
+      .toEqual([[1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6, 7]]);
   });
   it('has unique, URL-safe lesson ids inside their unit', () => {
     const ids = UNITS.flatMap((u) => u.lessons.map((l) => ({ u: u.id, l: l.id })));

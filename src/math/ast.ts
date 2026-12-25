@@ -3,6 +3,7 @@ import { isInt, neg as negRat, rat, type Rat } from './rational';
 export type BinaryOp = '+' | '-' | '*' | '/' | '^';
 export type FnName =
   | 'sin' | 'cos' | 'tan' | 'sec' | 'csc' | 'cot' | 'arcsin' | 'arccos' | 'arctan'
+  | 'sinh' | 'cosh' | 'tanh' | 'arcsinh' | 'arccosh' | 'arctanh'
   | 'ln' | 'log' | 'exp' | 'sqrt' | 'cbrt' | 'abs' | 'int' | 'lim';
 
 export type Node =

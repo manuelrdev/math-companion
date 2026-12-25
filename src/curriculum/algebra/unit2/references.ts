@@ -16,11 +16,11 @@ export const references: UnitReferences = {
     ['LANG_BM', '4 Quadratic', ['quadratic-equations'], 'honors_challenge', 'Derives the formula in a few lines. Try it yourself first.'],
   ],
   videos: [
-    ['PL_INT', 'Solving Linear Equations', ['linear-equations'], 'Keeps the balance idea in view at every step.'],
-    ['PL_INT', 'Absolute Value Equations and Inequalities', ['absolute-value'], 'Explains when to use “and” and when to use “or”.'],
-    ['PL_PRE', 'Distance, Midpoint and Circles', ['distance-midpoint'], 'Completes the square to find centers and radii.'],
-    ['PL_CALC1', 'Lines, Angle of Inclination and Distance', ['lines'], 'The review of lines you will need for calculus.'],
-    ['PL_INT', 'Complex Numbers', ['complex-numbers'], 'Careful with signs and with powers of i.'],
-    ['PL_INT', 'Completing the Square and the Quadratic Formula', ['quadratic-equations'], 'Builds the formula instead of just quoting it.'],
+    ['PL_INT', 'Lecture C.1: A BRIEF Review of Solving Equations and Factoring', ['linear-equations'], 'Keeps the balance idea in view at every step.'],
+    ['PL_INT', 'Lecture 9.2: Solving Absolute Value Equations', ['absolute-value'], 'Explains when to use “and” and when to use “or”.'],
+    ['PL_INT', 'Lecture 13.1: A Study of Conic Sections -- Parabola and Circle', ['distance-midpoint'], 'Circles come in the second half, with the distance formula behind them.'],
+    ['PL_CALC1', 'Lecture 0.1: Lines, Angle of Inclination, and the Distance Formula', ['lines'], 'The review of lines you will need for calculus.'],
+    ['PL_INT', 'Lecture 10.7: An Introduction to Operations with Complex Numbers', ['complex-numbers'], 'Careful with signs and with powers of i.'],
+    ['PL_INT', 'Lecture 11.1: Solving Quadratic Equations By Completing the Square', ['quadratic-equations'], 'Builds the formula instead of just quoting it.'],
   ],
 };

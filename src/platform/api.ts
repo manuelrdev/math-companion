@@ -5,12 +5,12 @@ import { ask, open, save } from '@tauri-apps/plugin-dialog';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { relaunch } from '@tauri-apps/plugin-process';
 import { check, type Update } from '@tauri-apps/plugin-updater';
-import type { SubjectId } from '../types/curriculum';
+import type { StartId } from '../types/curriculum';
 
 export type Theme = 'dark' | 'light' | 'system';
 export interface Settings {
   theme: Theme; booksDir: string | null; sidebarOpen: boolean; drawerOpen: boolean;
-  welcomeSeen: boolean; preferredSubject: SubjectId | null; autoCheckUpdates: boolean;
+  welcomeSeen: boolean; preferredSubject: StartId | null; autoCheckUpdates: boolean;
 }
 export interface ReleaseInfo {
   currentVersion: string; latestVersion: string; available: boolean; notes: string; publishedAt: string | null; releaseUrl: string;

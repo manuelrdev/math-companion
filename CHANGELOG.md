@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0 (2026-12-25)
+
+**New**
+
+- The Pre-Calculus Path: the 35 algebra and trigonometry lessons that Calculus 1 uses, in order, with the reason for each. Your progress is shared with the full courses.
+- A readiness test with 20 problems. At 85% you are ready for Calculus 1; below that, it lists the lessons to repeat.
+- 11 more Calculus 1 lessons: Newton's method, cylindrical shells, arc length, surfaces of revolution, work and fluid force, and a new Unit 7 on logarithms as integrals, exponentials, separable differential equations, inverse trigonometric integrals, hyperbolic functions and rates of growth.
+- Every lesson now states its rule (what must hold, what follows) and a method for solving problems. Algebra and Trigonometry lessons also say why Calculus 1 needs them.
+- "How to solve like Spivak" in the study guide.
+- Lessons show the matching OpenStax or Thomas section. Both editions of Thomas are cited.
+- Answers can use sinh, cosh, tanh and their inverses, also from the keypad.
+- The app can install later updates itself: open Updates and choose Install and restart. To get this version, download it once by hand.
+
+**Fixed**
+
+- Lecture references now use the real titles from Professor Leonard's playlists, and say so when a playlist does not cover the topic.
+
+
 ## 0.2.0 (2026-12-25)
 
 **New**

@@ -15,13 +15,25 @@ it('welcomes a new student and starts the subject they choose', async () => {
   expect(await screen.findByRole('heading', { name: 'Welcome to Math Companion' })).toBeTruthy();
   expect(screen.queryByRole('navigation', { name: 'Curriculum' })).toBeNull();
   await user.click(screen.getByRole('button', { name: 'Set up my study space' }));
-  await user.click(screen.getByRole('radio', { name: /Calculus 1/ }));
+  await user.click(screen.getByRole('radio', { name: /^Calculus 1/ }));
   await user.click(screen.getByRole('radio', { name: 'Light' }));
   await user.click(screen.getByRole('button', { name: 'Start Calculus 1 lesson 1' }));
   expect(window.location.hash).toBe('#/lesson/calc1.u1.intuitive-limits');
   await waitFor(() => expect(shell.called('settings_set')).toEqual([
     { key: 'theme', value: 'light' }, { key: 'preferredSubject', value: 'calc1' }, { key: 'welcomeSeen', value: true },
   ]));
+});
+
+it('recommends the Pre-Calculus Path', async () => {
+  firstRun();
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(await screen.findByRole('button', { name: 'Set up my study space' }));
+  expect(screen.getAllByRole('radio', { name: /lessons, recommended|units/ })).toHaveLength(4);
+  expect(screen.getByRole<HTMLInputElement>('radio', { name: /^Pre-Calculus Path/ }).checked).toBe(true);
+  await user.click(screen.getByRole('button', { name: 'Start the Pre-Calculus Path' }));
+  expect(window.location.hash).toBe('#/lesson/algebra.u1.real-numbers');
+  await waitFor(() => expect(shell.called('settings_set')).toEqual([{ key: 'preferredSubject', value: 'precalc' }, { key: 'welcomeSeen', value: true }]));
 });
 
 it('skipping saves no subject, and home follows', async () => {

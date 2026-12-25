@@ -1,10 +1,15 @@
-import { el, type SceneDef } from '../../authoring';
+import { el, type SceneDef, type SceneElement } from '../../authoring';
 
 const f0 = (x: number) => x ** 3 / 3 - x + 0.4, CRIT = [-1, 1];
 const mv = (x: number) => x ** 3 / 4 - x / 2 + 0.6, dmv = (x: number) => (3 * x * x) / 4 - 0.5, A = -2, B = 2.4, SEC = (mv(B) - mv(A)) / (B - A);
 const g = (x: number) => (x ** 3 / 3 - x * x / 2 - 2 * x) * 0.55, dg = (x: number) => (x * x - x - 2) * 0.55;
 const box = (x: number) => x * (12 - 2 * x) ** 2;
 const EPS = 1e-6;
+
+/** Newton's method on x³ − 2x + 2, which has one root and a famous loop. */
+const cubic = (x: number) => x ** 3 - 2 * x + 2, cubicSlope = (x: number) => 3 * x * x - 2;
+const newtonFrom = (x0: number, n: number) => { const xs = [x0]; for (let i = 0; i < n; i++) { const x = xs[i]!, m = cubicSlope(x); if (Math.abs(m) < 1e-6) break; xs.push(Math.round((x - cubic(x) / m) * 1e9) / 1e9); } return xs; };
+const hops = (n: number) => Math.floor(n + 1e-6);
 
 export const visuals: Record<string, SceneDef> = {
   'extreme-values': {
@@ -32,7 +37,7 @@ export const visuals: Record<string, SceneDef> = {
       const m = dmv(c!), y = mv(c!), hit = Math.abs(m - SEC) < 0.03, w = 1.1 / Math.hypot(1, m), L = mv(A) + SEC * (c! - A);
       return [el.fn('curve', 'output', mv, 'f'), el.seg('secant', 'area', [A, mv(A)], [B, mv(B)]), el.pt('secant.a', 'area', [A, mv(A)], 'a'), el.pt('secant.b', 'area', [B, mv(B)], 'b'), el.seg('gap', 'neutral', [c!, L], [c!, y], { dashed: true, opacity: 0.6 }), el.seg('tangent', 'slope', [c! - w, y - m * w], [c! + w, y + m * w]), el.pt('tangent.p', 'slope', [c!, y], 'c'), ...(hit ? [el.txt('hit', 'slope', [-1.9, 3.5], 'parallel')] : [])];
     },
-    readouts: [["f'(c)", 'slope', (p) => dmv(p.c!)], [String.raw`\text{average slope}`, 'area', () => SEC]],
+    readouts: [["f'(c)", 'slope', (p) => dmv(p.c!)], [String.raw`\\text{average slope}`, 'area', () => SEC]],
   },
   'first-derivative': {
     title: 'Sign scanner', desc: 'Upper graph: a function. Lower graph: its derivative. A vertical scanner line marks the same x in both.',
@@ -71,13 +76,13 @@ export const visuals: Record<string, SceneDef> = {
   lhopital: {
     title: 'Two zeros under a microscope', desc: 'The functions f(x) = e^(1.5x) − 1 and g(x) = sin x have a common zero at 0. Zooming in turns both into straight lines.',
     view: [-3, 3, -2.8, 2.8],
-    params: { z: [String.raw`\text{zoom } 10^z`, 0, 2, 0.01, 0, 'neutral'], x: ['x', 0.3, 1.8, 0.05, 1.6, 'input'] },
+    params: { z: [String.raw`\\text{zoom } 10^z`, 0, 2, 0.01, 0, 'neutral'], x: ['x', 0.3, 1.8, 0.05, 1.6, 'input'] },
     frames: [[0, 'Numerator and denominator both pass through 0.', { z: 0, x: 1.6 }], [6, 'Closer in, both are almost lines.', { z: 1, x: 1.6 }], [10, 'The ratio of the heights settles at 3 : 2.', { z: 2, x: 1.6 }]],
     draw: ({ z, x }) => {
       const Z = 10 ** z!, f = (s: number) => Z * (Math.exp((1.5 * s) / Z) - 1), h = (s: number) => Z * Math.sin(s / Z), a = f(x!), b = h(x!);
       return [el.fn('f', 'output', f, 'f'), el.fn('g', 'input', h, 'g'), el.seg('ratio.f', 'output', [x!, 0], [x!, Math.min(a, 2.8)], { dashed: true }), el.seg('ratio.g', 'input', [x! + 0.08, 0], [x! + 0.08, b]), ...(a < 2.8 ? [el.pt('ratio.fp', 'output', [x!, a])] : []), el.pt('ratio.gp', 'input', [x!, b]), el.txt('scale', 'neutral', [-2.3, 2.3], `× ${Math.round(Z)}`)];
     },
-    readouts: [[String.raw`\tfrac{f(x)}{g(x)}`, 'slope', (p) => { const s = p.x! / 10 ** p.z!; return (Math.exp(1.5 * s) - 1) / Math.sin(s); }]],
+    readouts: [[String.raw`\\tfrac{f(x)}{g(x)}`, 'slope', (p) => { const s = p.x! / 10 ** p.z!; return (Math.exp(1.5 * s) - 1) / Math.sin(s); }]],
   },
   'curve-sketching': {
     title: 'One family, many shapes', desc: 'The curves (x² + c)/(x² + 1), with zeros, asymptote, turning point and inflection points marked.',
@@ -91,7 +96,7 @@ export const visuals: Record<string, SceneDef> = {
         ...(flat ? [] : [el.pt('turn', 'slope', [0, c!], c! > 1 ? 'max' : 'min'), el.seg('turn.t', 'slope', [-0.7, c!], [0.7, c!]), el.pt('bend.1', 'area', [-i, f(i)]), el.pt('bend.2', 'area', [i, f(i)])]),
       ];
     },
-    readouts: [['f(0)', 'slope', (p) => p.c!], [String.raw`\text{zeros at } \pm`, 'input', (p) => (p.c! <= 0 ? Math.sqrt(-p.c!) : NaN)]],
+    readouts: [['f(0)', 'slope', (p) => p.c!], [String.raw`\\text{zeros at } \\pm`, 'input', (p) => (p.c! <= 0 ? Math.sqrt(-p.c!) : NaN)]],
   },
   optimization: {
     title: 'The best box', desc: 'A square sheet with corners cut away, the box folded from it, and the graph of its volume.',
@@ -109,5 +114,22 @@ export const visuals: Record<string, SceneDef> = {
       ];
     },
     readouts: [['V', 'area', (p) => box(p.x!)], ["V'", 'slope', (p) => (12 - 2 * p.x!) * (12 - 6 * p.x!)]],
+  },
+  newton: {
+    title: 'Tangent hops', desc: 'A cubic curve with one root. From a movable starting guess, hops lead to the curve and along the tangent line back to the axis.',
+    view: [-3.2, 3.2, -8, 9],
+    params: { n: [String.raw`\text{hops}`, 0, 6, 1, 1, 'slope', 'integer'], x0: ['x_0', -3, 2.5, 0.05, -2.4, 'input'] },
+    drag: [['x0', 'First guess', 'input', (p) => [p.x0!, 0], ([x]) => ({ x0: x })]],
+    frames: [[0, 'A first guess on the axis.', { n: 0, x0: -2.4 }], [3, 'Go to the curve, then follow the tangent to the axis.', { n: 1, x0: -2.4 }], [8, 'After a few hops, the guess and the root look the same.', { n: 4, x0: -2.4 }, 'linear'], [11, 'A bad start: from 0, the hops go in circles.', { n: 0, x0: 0 }], [16, 'From 0 to 1 and back to 0, forever.', { n: 6, x0: 0 }, 'linear']],
+    draw: ({ n, x0 }) => {
+      const xs = newtonFrom(x0!, hops(n!)), last = xs.length - 1, out: SceneElement[] = [];
+      xs.forEach((x, i) => {
+        const fade = i === last ? 1 : 0.65;
+        if (i < last) out.push(el.seg(`drop.${i}`, 'output', [x, 0], [x, cubic(x)], { dashed: true, opacity: fade }), el.seg(`tan.${i}`, 'slope', [x, cubic(x)], [xs[i + 1]!, 0], { opacity: fade }), el.pt(`on.${i}`, 'output', [x, cubic(x)], { opacity: fade }));
+        if (i > 0) out.push(el.pt(`iter.${i}`, 'input', [x, 0], i === last && Math.abs(x + 1.7693) > 0.25 ? `x${'₀₁₂₃₄₅₆'[i]}` : undefined));
+      });
+      return [el.fn('curve', 'neutral', cubic, 'f'), el.pt('root', 'alert', [-1.7692923542, 0], 'root'), ...out];
+    },
+    readouts: [[String.raw`x_n`, 'input', (p) => newtonFrom(p.x0!, hops(p.n!)).at(-1)!], [String.raw`f(x_n)`, 'output', (p) => cubic(newtonFrom(p.x0!, hops(p.n!)).at(-1)!)]],
   },
 };

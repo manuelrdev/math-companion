@@ -13,9 +13,9 @@ export const references: UnitReferences = {
     ['STEWART_SM', '7.5', ['equations'], 'worked_examples', 'Compare how they collect all solutions.'],
   ],
   videos: [
-    ['PL_PRE', 'Trigonometric Identities', ['fundamental-identities', 'verifying'], 'Watch how each step is justified.'],
-    ['PL_PRE', 'Sum and Difference Formulas', ['sum-difference'], 'Plenty of exact values.'],
-    ['PL_PRE', 'Double-Angle and Half-Angle Formulas', ['double-half'], 'Careful with the signs of half angles.'],
-    ['PL_PRE', 'Trigonometric Equations', ['equations'], 'Shows how not to lose solutions.'],
+    ['PL_PRE', 'How to Prove Trigonometric Identities (Trigonometry 24)', ['fundamental-identities', 'verifying'], 'Watch how each step is justified.'],
+    ['PL_PRE', 'Using Sum and Difference Formulas in Trigonometry (Trigonometry 26)', ['sum-difference'], 'Plenty of exact values.'],
+    ['PL_PRE', 'How to Use the Double and Half Angle Formulas for Trigonometry (Trigonometry 28)', ['double-half'], 'Careful with the signs of half angles.'],
+    ['PL_PRE', 'How to Solve Trigonometric Equations (Trigonometry 22)', ['equations'], 'Shows how not to lose solutions.'],
   ],
 };

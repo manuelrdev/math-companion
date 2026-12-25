@@ -11,8 +11,8 @@ export const references: UnitReferences = {
     ['STEWART_SM', '5.2', ['six-functions'], 'worked_examples', 'All six values from one known value.'],
   ],
   videos: [
-    ['PL_PRE', 'The Unit Circle', ['unit-circle', 'exact-values'], 'Shows how the special triangles fit into the circle.'],
-    ['PL_PRE', 'Signs of the Trigonometric Functions', ['signs'], 'Works through all four quadrants.'],
-    ['PL_PRE', 'The Six Trigonometric Functions', ['six-functions'], 'Connects the reciprocals with the circle.'],
+    ['PL_PRE', 'Trigonometric Functions and the Unit Circle (Trigonometry 6)', ['unit-circle', 'exact-values'], 'Shows how the special triangles fit into the circle.'],
+    ['PL_PRE', 'Basic Properties of Trigonometric Functions (Trigonometry 8)', ['signs'], 'Works through all four quadrants.'],
+    ['PL_PRE', 'Reciprocal Identities in Trigonometry (Trigonometry 9)', ['six-functions'], 'Connects the reciprocals with the circle.'],
   ],
 };

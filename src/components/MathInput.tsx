@@ -15,6 +15,7 @@ const GROUPS: readonly { title: string; keys: readonly Key[] }[] = [
   { title: 'Functions', keys: [
     ['\\sin', 'sin(▯)', 'Sine'], ['\\cos', 'cos(▯)', 'Cosine'], ['\\tan', 'tan(▯)', 'Tangent'], ['\\sec', 'sec(▯)', 'Secant'], ['\\csc', 'csc(▯)', 'Cosecant'], ['\\cot', 'cot(▯)', 'Cotangent'],
     ['\\arcsin', 'arcsin(▯)', 'Inverse sine'], ['\\arccos', 'arccos(▯)', 'Inverse cosine'], ['\\arctan', 'arctan(▯)', 'Inverse tangent'],
+    ['\\sinh', 'sinh(▯)', 'Hyperbolic sine'], ['\\cosh', 'cosh(▯)', 'Hyperbolic cosine'], ['\\tanh', 'tanh(▯)', 'Hyperbolic tangent'],
     ['\\ln', 'ln(▯)', 'Natural logarithm'], ['\\log', 'log(▯)', 'Common logarithm'], ['\\log_b', 'log_(▯)()', 'Logarithm with a base'], ['e^{x}', 'e^(▯)', 'Exponential'],
   ] },
   { title: 'Calculus', keys: [

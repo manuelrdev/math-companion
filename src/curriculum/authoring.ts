@@ -1,6 +1,6 @@
 import type { CueId } from '../theme/cues';
 import type {
-  AnimationScene, AnswerSpec, ConceptStep, Exercise, Formula, HandleSpec, Keyframe, Lesson, LessonExercises, LessonId, ParamSpec,
+  AnimationScene, AnswerSpec, ConceptStep, Exercise, Formula, GuidedReading, HandleSpec, Keyframe, Lesson, LessonExercises, LessonId, ParamSpec,
   ParamValues, Pitfall, ProblemGenerator, RichText, SceneElement, Unit, UnitId, Vec2, ViewportSpec, WorkedExample,
 } from '../types/curriculum';
 export type { SceneElement } from '../types/curriculum';
@@ -212,6 +212,24 @@ export interface LessonText {
   /** Skill key → [title, picture to go back to] */
   skills: Record<string, readonly [string, string]>;
 }
+/** The guided reading of a lesson, in compact form. */
+export interface ReadingText {
+  idea: RichText;
+  /** [title, what must hold, what follows] */
+  rule?: readonly [title: string, hypotheses: RichText[], conclusion: string];
+  solve: readonly [title: string, ...steps: RichText[]];
+  /** A habit of careful proof that helps here. */
+  insight?: RichText;
+  /** Algebra and trigonometry only: where Calculus 1 uses this. */
+  bridge?: RichText;
+}
+const guided = (r: ReadingText): GuidedReading => ({
+  intuition: r.idea,
+  ...(r.rule && { formalStatement: { title: r.rule[0], hypotheses: r.rule[1], conclusion: r.rule[2] } }),
+  solvingStrategy: { title: r.solve[0], steps: r.solve.slice(1), ...(r.insight && { spivakInsight: r.insight }) },
+  ...(r.bridge && { calc1Bridge: r.bridge }),
+});
+
 export interface ExampleDef { level: WorkedExample['level']; q: RichText; fig: Figure; steps: (readonly [badge: string, tex: string, why: RichText])[] }
 
 export interface UnitReferences {
@@ -229,6 +247,7 @@ export interface UnitParts {
   /** "lesson/family", 15 to 20 of them. */
   test: { minutes: number; items: string[] };
   references: UnitReferences;
+  readings?: Record<string, ReadingText>;
 }
 
 export function unit(id: UnitId, parts: UnitParts): Unit {
@@ -264,6 +283,7 @@ export function unit(id: UnitId, parts: UnitParts): Unit {
         steps: text.steps.map(([tex, body, params, highlight]) => ({ tex, text: body, ...(params && { params }), ...(highlight && { highlight }) })),
         pitfalls: text.pitfalls.map(([wrongTex, rightTex, why, counterexample]): Pitfall => ({ wrongTex, rightTex, why, counterexample })),
       },
+      ...(parts.readings?.[slug] && { guidedReading: guided(parts.readings[slug]) }),
       examples: parts.examples[slug]!.map((e, i) => ({
         id: `${lid}.e${i + 1}`, level: e.level, prompt: e.q, scene: figureScene(`${lid}.e${i + 1}`, `Example ${i + 1}`, e.steps.length, e.fig),
         steps: e.steps.map(([badge, tex, why]) => ({ badge, tex, why })),

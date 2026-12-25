@@ -3,12 +3,13 @@ import { create } from 'zustand';
 import { findBook } from '../curriculum/books';
 import { loadUnit } from '../curriculum/load';
 import { subjectTitle, type UnitOutline } from '../curriculum/outline';
-import { diagnose, type Diagnosis } from '../curriculum/diagnose';
+import { diagnose, type Diagnosis, type TestPaper } from '../curriculum/diagnose';
 import { grade, type Answer, type GradeResult } from '../math/grader';
+import { loadReadiness, READINESS_ID } from '../curriculum/readiness';
 import { api, type ExamSummary } from '../platform/api';
 import { href } from '../platform/route';
 import { errorText, run, useApp } from '../platform/store';
-import type { Exercise, Unit } from '../types/curriculum';
+import type { Exercise } from '../types/curriculum';
 import { AnswerInput, isBlank } from './AnswerInput';
 import { AnswerKey, Solution } from './ExerciseRunner';
 import { percent } from './MasteryBar';
@@ -28,37 +29,56 @@ interface Exam {
 const useExam = create<{ exam: Exam | null }>()(() => ({ exam: null }));
 const update = (change: Partial<Exam>) => useExam.setState((s) => ({ exam: s.exam && { ...s.exam, ...change } }));
 
+/** What differs between a unit test and the readiness test. */
+interface Words { id: string; lead: string; passed: string; failed: string }
+
 export function ExamView({ unit }: { unit: UnitOutline }) {
-  const content = use(loadUnit(unit.id));
-  const exam = useExam((s) => (s.exam?.unitId === unit.id ? s.exam : null));
+  return (
+    <div className="page wide">
+      <p className="crumb"><a href={href.unit(unit.id)}>{subjectTitle(unit.subject)}, Unit {unit.number}</a></p>
+      <h1>{unit.title}: unit test</h1>
+      <Test content={use(loadUnit(unit.id))} words={{
+        id: unit.id, lead: 'mixed problems from every lesson in this unit.', passed: 'You passed. These are the only gaps left.', failed: 'Study only the lessons below, then take a fresh test.',
+      }} />
+    </div>
+  );
+}
+
+export function ReadinessView() {
+  return (
+    <div className="page wide">
+      <p className="crumb"><a href={href.precalc()}>Pre-Calculus Path</a></p>
+      <h1>Readiness test</h1>
+      <Test content={use(loadReadiness())} words={{
+        id: READINESS_ID, lead: 'mixed problems from the whole Pre-Calculus Path.', passed: 'You are ready for Calculus 1. These lessons are worth another look.', failed: 'Not yet. Repeat the lessons below, then take a fresh test.',
+      }} />
+    </div>
+  );
+}
+
+function Test({ content, words }: { content: TestPaper; words: Words }) {
+  const exam = useExam((s) => (s.exam?.unitId === words.id ? s.exam : null));
   const items = useMemo(() => (exam ? content.test.items(exam.seed) : []), [content, exam?.seed]);  
   const running = exam !== null && !exam.report;
   useEffect(() => {
     useApp.setState({ notesLocked: running });
     return () => useApp.setState({ notesLocked: false });
   }, [running]);
-  return (
-    <div className="page wide">
-      <p className="crumb"><a href={href.unit(unit.id)}>{subjectTitle(unit.subject)}, Unit {unit.number}</a></p>
-      <h1>{unit.title}: unit test</h1>
-      {!exam ? <Start unit={unit} content={content} /> : exam.report
-        ? <Report content={content} items={items} exam={exam} report={exam.report} />
-        : <Running content={content} items={items} exam={exam} />}
-    </div>
-  );
+  if (!exam) return <Start words={words} content={content} />;
+  return exam.report ? <Report words={words} content={content} items={items} exam={exam} report={exam.report} /> : <Running content={content} items={items} exam={exam} />;
 }
 
-function Start({ unit, content }: { unit: UnitOutline; content: Unit }) {
+function Start({ words, content }: { words: Words; content: TestPaper }) {
   const [timed, setTimed] = useState(true);
   const [past, setPast] = useState<ExamSummary[]>([]);
-  useEffect(() => run(async () => setPast((await api.exams()).filter((e) => e.unitId === unit.id))), [unit]);
+  useEffect(() => run(async () => setPast((await api.exams()).filter((e) => e.unitId === words.id))), [words.id]);
   const { suggestedMinutes, masteryThreshold } = content.test;
   const start = () => useExam.setState({ exam: {
-    unitId: unit.id, seed: 1 + Math.floor(Math.random() * 1e6), startedAt: Date.now(), limitMs: timed ? suggestedMinutes * 60_000 : null, answers: {}, report: null,
+    unitId: words.id, seed: 1 + Math.floor(Math.random() * 1e6), startedAt: Date.now(), limitMs: timed ? suggestedMinutes * 60_000 : null, answers: {}, report: null,
   } });
   return (
     <div className="exam-start">
-      <p className="lead">{content.test.items(1).length} mixed problems from every lesson in this unit. Notes, references and formulas are locked until you submit.</p>
+      <p className="lead">{content.test.items(1).length} {words.lead} Notes, references and formulas are locked until you submit.</p>
       <p>Aim for {percent(masteryThreshold)}. Afterwards you get a study plan that covers only what you missed.</p>
       <fieldset className="choices">
         <legend>Time</legend>
@@ -78,7 +98,7 @@ function Start({ unit, content }: { unit: UnitOutline; content: Unit }) {
 
 const unreadable = (e: Exercise, a: Answer | undefined) => !isBlank(a) && grade(e.answer, a!).status === 'invalid';
 
-function Running({ content, items, exam }: { content: Unit; items: Exercise[]; exam: Exam }) {
+function Running({ content, items, exam }: { content: TestPaper; items: Exercise[]; exam: Exam }) {
   const [at, setAt] = useState(0);
   const [confirming, setConfirming] = useState(false);
   const [now, setNow] = useState(() => Date.now());
@@ -173,14 +193,14 @@ function clock(ms: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-function Report({ content, items, exam, report }: { content: Unit; items: Exercise[]; exam: Exam; report: NonNullable<Exam['report']> }) {
+function Report({ words, content, items, exam, report }: { words: Words; content: TestPaper; items: Exercise[]; exam: Exam; report: NonNullable<Exam['report']> }) {
   const { diagnosis, results } = report;
   const passed = diagnosis.score >= content.test.masteryThreshold;
   const booksDir = useApp((s) => s.settings.booksDir);
   return (
     <div className="report">
       <p className="score"><strong>{percent(diagnosis.score)}</strong> {diagnosis.right} of {diagnosis.graded} correct</p>
-      <p className="lead">{!diagnosis.plan.length ? 'Everything here is solid. Nothing to restudy.' : passed ? 'You passed. These are the only gaps left.' : 'Study only the lessons below, then take a fresh test.'}</p>
+      <p className="lead">{!diagnosis.plan.length ? words.id === READINESS_ID ? 'You are ready for Calculus 1. Everything here is solid.' : 'Everything here is solid. Nothing to restudy.' : passed ? words.passed : words.failed}</p>
 
       {diagnosis.plan.length > 0 && (
         <section>

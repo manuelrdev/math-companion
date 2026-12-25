@@ -9,6 +9,8 @@ export type Route =
   | { view: 'studio' }
   | { view: 'review' }
   | { view: 'stats' }
+  | { view: 'precalc'; milestone: number | null }
+  | { view: 'readiness' }
   | { view: 'test'; unit: UnitOutline }
   | { view: 'unit'; unit: UnitOutline }
   | { view: 'lesson'; unit: UnitOutline; lesson: LessonOutline; stage: Stage };
@@ -21,6 +23,7 @@ export function parseRoute(hash: string): Route {
   const [, view, id = '', part] = hash.split('/');
   const plain = PLAIN.find((v) => v === view);
   if (plain) return { view: plain };
+  if (view === 'precalc') return id === 'test' ? { view: 'readiness' } : { view: 'precalc', milestone: /^[1-5]$/.test(id) ? Number(id) : null };
   const unit = view === 'unit' || view === 'test' ? findUnit(id) : undefined;
   if (unit) return { view: view === 'test' ? 'test' : 'unit', unit };
   const hit = view === 'lesson' ? findLesson(id) : undefined;
@@ -34,6 +37,8 @@ export const href = {
   guide: '#/guide',
   settings: '#/settings',
   studio: '#/studio',
+  precalc: (milestone?: number) => `#/precalc${milestone ? `/${milestone}` : ''}`,
+  readiness: '#/precalc/test',
   unit: (id: string) => `#/unit/${id}`,
   review: '#/review',
   stats: '#/stats',

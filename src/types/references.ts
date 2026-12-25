@@ -1,5 +1,5 @@
 export type BookId =
-  | 'OPENSTAX_AT2E' | 'THOMAS_ET15' | 'THOMAS_STD15' | 'LANG_BM' | 'STEWART_SM' | 'SPIVAK_CALC4'
+  | 'OPENSTAX_AT2E' | 'THOMAS_ET15' | 'THOMAS_STD15' | 'LANG_BM' | 'STEWART_SM' | 'SPIVAK_CALC4' | 'SPIVAK_MANIFOLDS_SM'
   | 'FME_1' | 'FME_2' | 'FME_3' | 'FME_4' | 'FME_6' | 'FME_7' | 'FME_8' | 'MC_MATEM';
 
 export interface BookReference {
@@ -11,7 +11,7 @@ export interface BookReference {
   printedPages: string;
   /** 1-based PDF page, validated against docs/BOOK_INDEX.json by the integrity test. */
   pdfPageStart: number;
-  role: 'primary' | 'visual_intuition' | 'worked_examples' | 'drill_ladder' | 'honors_challenge';
+  role: 'primary' | 'visual_intuition' | 'worked_examples' | 'drill_ladder' | 'honors_challenge' | 'proof_methodology';
   studyTip: string;
   lessonIds: string[];
 }

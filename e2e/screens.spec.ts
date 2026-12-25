@@ -63,3 +63,25 @@ test('the updates dialog shows a new version', async ({ page }) => {
   await page.setViewportSize({ width: 860, height: 700 });
   expect(await topbarFits(page)).toBe(true);
 });
+
+test('the Pre-Calculus Path fits a small window, and its test is locked and saved', async ({ page }) => {
+  await page.setViewportSize({ width: 860, height: 700 });
+  await shell(page, { sidebar: true });
+  await page.goto('/#/precalc/4');
+  await expect(page.getByRole('link', { name: 'Radian Measure', exact: true })).toBeVisible();
+  // Last first: an opened card leaves the list, which would renumber the ones after it.
+  for (const summary of (await page.locator('.milestone:not([open]) summary').all()).reverse()) await summary.click();
+  expect(await page.locator('main').evaluate((m) => m.scrollWidth - m.clientWidth)).toBeLessThanOrEqual(0);
+  await page.getByRole('link', { name: 'Open the readiness test' }).click();
+  await page.getByRole('button', { name: 'Start test' }).click();
+  await expect(page.getByRole('heading', { name: 'Problem 1 of 20' })).toBeVisible();
+  for (let i = 1; i <= 20; i++) {
+    await page.getByRole('button', { name: new RegExp(`^Problem ${i},`) }).click();
+    expect(await page.locator('main').evaluate((m) => m.scrollWidth - m.clientWidth), `problem ${i}`).toBeLessThanOrEqual(0);
+  }
+  await page.getByRole('button', { name: 'Submit test' }).click();
+  await page.getByRole('button', { name: 'Submit now' }).click();
+  await expect(page.getByText('Not yet. Repeat the lessons below')).toBeVisible();
+  await page.getByRole('link', { name: 'Pre-Calculus Path' }).first().click();
+  await expect(page.getByText('Best score 0%')).toBeAttached();
+});

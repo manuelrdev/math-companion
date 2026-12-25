@@ -23,6 +23,14 @@ it('explains every color and lets the student try typing math', async () => {
   expect(input.value).toBe('cbrt(8)');
 });
 
+it('compares the two ways, sums up careful solving, and credits the free textbook', () => {
+  render(<GuideView />);
+  expect(screen.getByRole('link', { name: /Pre-Calculus Path/ }).getAttribute('href')).toBe('#/precalc');
+  expect(screen.getByRole('heading', { name: 'How to solve like Spivak' })).toBeTruthy();
+  expect(document.querySelectorAll('.habits li')).toHaveLength(5);
+  expect(document.body.textContent).toContain('Access for free at openstax.org — Algebra and Trigonometry 2e, OpenStax, CC BY 4.0');
+});
+
 it.each(SYNTAX.flatMap(([, examples]) => examples))('the app reads the example %s', (example) => {
   expect(previewTex(example)).toBeTruthy();
 });

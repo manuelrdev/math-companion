@@ -51,6 +51,7 @@ export function toTex(n: Node): string {
         case 'log': return `${b!.k === 'num' && b!.v.n === 10n && isInt(b!.v) ? '\\log' : `\\log_{${toTex(b!)}}`}${paren(toTex(a!))}`;
         case 'int': return `\\int_{${toTex(c!)}}^{${toTex(d!)}} ${wrap(a!, P.product)}\\,d${toTex(b!)}`;
         case 'lim': return `\\lim_{${toTex(b!)} \\to ${toTex(c!)}} ${wrap(a!, P.product)}`;
+        case 'arcsinh': case 'arccosh': case 'arctanh': return `\\${n.name.slice(3)}^{-1}${paren(toTex(a!))}`;
         default: return `\\${n.name}${paren(toTex(a!))}`;
       }
     }
@@ -67,7 +68,7 @@ export function toTex(n: Node): string {
         case '/': return `\\frac{${toTex(n.a)}}{${toTex(n.b)}}`;
         case '^':
           // sin(x)^2 reads better as sin²(x), and means the same.
-          if (n.a.k === 'fn' && /^(sin|cos|tan|sec|csc|cot)$/.test(n.a.name)) return `\\${n.a.name}^{${toTex(n.b)}}${paren(toTex(n.a.args[0]!))}`;
+          if (n.a.k === 'fn' && /^(sin|cos|tan|sec|csc|cot|sinh|cosh|tanh)$/.test(n.a.name)) return `\\${n.a.name}^{${toTex(n.b)}}${paren(toTex(n.a.args[0]!))}`;
           return `${texLevel(n.a) < P.atom || (n.a.k === 'bin') || (n.a.k === 'fn' && n.a.name === 'exp') ? paren(toTex(n.a)) : toTex(n.a)}^{${toTex(n.b)}}`;
       }
   }

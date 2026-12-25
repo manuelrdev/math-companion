@@ -13,9 +13,9 @@ export const references: UnitReferences = {
     ['STEWART_SM', '5.5', ['inverse-trig'], 'worked_examples', 'Quick checks for exact values.'],
   ],
   videos: [
-    ['PL_PRE', 'Graphs of Sine and Cosine', ['sine-cosine-graphs'], 'Builds the graphs from the unit circle.'],
-    ['PL_PRE', 'Amplitude, Period and Phase Shift', ['sinusoids'], 'One step at a time through all four numbers.'],
-    ['PL_PRE', 'Graphs of Tangent, Cotangent, Secant and Cosecant', ['other-graphs'], 'Shows how each graph follows from sine and cosine.'],
-    ['PL_PRE', 'Inverse Trigonometric Functions', ['inverse-trig'], 'Explains why the domain has to be cut.'],
+    ['PL_PRE', 'The Graphs of Sine and Cosine (Trigonometry 11)', ['sine-cosine-graphs'], 'Builds the graphs from the unit circle.'],
+    ['PL_PRE', 'How to Graph Phase Shifts of Trigonometric Functions (Trigonometry 16)', ['sinusoids'], 'One step at a time through all four numbers.'],
+    ['PL_PRE', 'How to Graph Tangent and Cotangent (Trigonometry 13)', ['other-graphs'], 'Shows how each graph follows from sine and cosine.'],
+    ['PL_PRE', 'Introduction to Inverse Trigonometric Functions (Trigonometry 17)', ['inverse-trig'], 'Explains why the domain has to be cut.'],
   ],
 };

@@ -5,7 +5,8 @@ import { VisualCueBus } from '../engine/cueBus';
 import { api } from '../platform/api';
 import { href, type Stage } from '../platform/route';
 import { run, useApp } from '../platform/store';
-import type { Lesson, WorkedExample } from '../types/curriculum';
+import type { GuidedReading, Lesson, WorkedExample } from '../types/curriculum';
+import type { BookId } from '../types/references';
 import { Formula } from './Formula';
 import { Practice } from './Practice';
 import { Rich } from './Rich';
@@ -14,12 +15,17 @@ import { useStudySession } from './useStudySession';
 
 const STAGES = [[1, 'See it'], [2, 'Understand it'], [3, 'Worked examples'], [4, 'Practice']] as const;
 
+/** Books whose sections a course would name. */
+const BADGES: Partial<Record<BookId, string>> = { OPENSTAX_AT2E: 'OpenStax', THOMAS_ET15: 'Thomas ET', THOMAS_STD15: 'Thomas' };
+
 export function LessonView({ unit, lesson: outline, stage }: { unit: UnitOutline; lesson: LessonOutline; stage: Stage }) {
   const content = use(loadUnit(unit.id));
   const lesson = content.lessons.find((l) => l.id === outline.id)!;
   const [bus] = useState(() => new VisualCueBus());
   const i = unit.lessons.indexOf(outline);
   const next = unit.lessons[i + 1];
+  const chapters = [...new Set(content.references.books.filter((b) => b.lessonIds.includes(lesson.id) && b.role !== 'drill_ladder' && BADGES[b.bookId])
+    .map((b) => `${BADGES[b.bookId]} ${b.section.split(' ')[0]}`))];
   useStudySession('lesson');
 
   useEffect(() => {
@@ -36,6 +42,7 @@ export function LessonView({ unit, lesson: outline, stage }: { unit: UnitOutline
     <article className="page wide lesson">
       <p className="crumb"><a href={href.unit(unit.id)}>{subjectTitle(unit.subject)}, Unit {unit.number}</a> · Lesson {i + 1} of {unit.lessons.length}</p>
       <h1>{lesson.title}</h1>
+      {chapters.length > 0 && <p className="badges" aria-label="Matching book sections">{chapters.map((c) => <span key={c} className="badge">{c}</span>)}</p>}
       <nav className="stages" aria-label="Lesson stages">
         {STAGES.map(([n, label]) => <a key={n} href={href.lesson(lesson.id, n)} aria-current={n === stage ? 'step' : undefined}>{label}</a>)}
       </nav>
@@ -84,12 +91,36 @@ function useStepKeys(count: number, step: number, setStep: (n: number) => void, 
   }, [count, step, setStep, min]);
 }
 
+/** The rule, how to use it, and why it matters. */
+function Reading({ text: { formalStatement: rule, solvingStrategy: how, calc1Bridge } }: { text: GuidedReading }) {
+  return (
+    <section className="reading">
+      {rule && (
+        <div className="card theorem">
+          <h2>{rule.title}</h2>
+          <div className="parts">
+            <div><h3>What must hold</h3><ul>{rule.hypotheses.map((h) => <li key={h}><Rich text={h} /></li>)}</ul></div>
+            <div><h3>What follows</h3>{rule.conclusion.split(/[,;]?\s*\\q?quad\s+/).map((c) => <Formula key={c} tex={c} block />)}</div>
+          </div>
+        </div>
+      )}
+      <div className="card strategy">
+        <h2>{how.title}</h2>
+        <ol>{how.steps.map((s) => <li key={s}><Rich text={s} /></li>)}</ol>
+        {how.spivakInsight && <p className="insight"><strong>In the spirit of Spivak.</strong> <Rich text={how.spivakInsight} /></p>}
+      </div>
+      {calc1Bridge && <div className="card bridge"><h2>Why Calculus 1 needs this</h2><p><Rich text={calc1Bridge} /></p></div>}
+    </section>
+  );
+}
+
 function Concept({ lesson, bus }: { lesson: Lesson; bus: VisualCueBus }) {
   const { steps, pitfalls } = lesson.concept;
   const [at, setAt] = useState(0);
   useStepKeys(steps.length - 1, at, setAt);
   return (
     <>
+      {lesson.guidedReading && <p className="intuition"><strong>The idea.</strong> <Rich text={lesson.guidedReading.intuition} /></p>}
       <div className="split">
         <div className="sticky"><ScenePlayer scene={lesson.scene} bus={bus} state={steps[at]} guided /></div>
         <div className="steps-panel">
@@ -110,6 +141,7 @@ function Concept({ lesson, bus }: { lesson: Lesson; bus: VisualCueBus }) {
           </div>
         </div>
       </div>
+      {lesson.guidedReading && <Reading text={lesson.guidedReading} />}
       <section>
         <h2>Common mistakes</h2>
         <div className="pitfalls">

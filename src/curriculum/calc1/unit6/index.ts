@@ -2,8 +2,9 @@ import { unit } from '../../authoring';
 import { examples } from './examples';
 import { exercises } from './exercises';
 import { lessons } from './lessons';
+import { readings } from './reading';
 import { references } from './references';
 import { test } from './test';
 import { visuals } from './visuals';
 
-export default unit('calc1.u6', { lessons, visuals, examples, exercises, test, references });
+export default unit('calc1.u6', { lessons, visuals, examples, exercises, test, references, readings });

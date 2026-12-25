@@ -1,16 +1,23 @@
 import { useState } from 'react';
 import { firstLesson, LESSON_COUNT, SUBJECTS, subjectTitle, UNITS } from '../curriculum/outline';
+import { lessonAt, PATH } from '../curriculum/precalcPath';
 import { api } from '../platform/api';
 import { href } from '../platform/route';
 import { run, useApp } from '../platform/store';
-import type { SubjectId } from '../types/curriculum';
+import type { StartId } from '../types/curriculum';
 import { ThemeChoice } from './SettingsView';
 
-const TAGLINES: Record<SubjectId, string> = {
+const TAGLINES: Record<StartId, string> = {
+  precalc: 'Only the algebra and trigonometry that Calculus 1 uses, ending with a readiness test.',
   algebra: 'Intervals, exponents, factoring, functions, logarithms and conics.',
   trig: 'Radians, the unit circle, waves, identities, polar curves and vectors.',
   calc1: 'Limits, derivatives, related rates, optimization and integrals.',
 };
+
+const STARTS: readonly { id: StartId; title: string; size: string }[] = [
+  { id: 'precalc', title: 'Pre-Calculus Path', size: `${PATH.length} lessons, recommended` },
+  ...SUBJECTS.map((s) => ({ ...s, size: `${UNITS.filter((u) => u.subject === s.id).length} units` })),
+];
 
 const PILLARS = [
   ['See the picture first', 'Every lesson opens with a picture you can move, so the idea comes before the formula.'],
@@ -23,7 +30,7 @@ export function WelcomeView() {
   const { booksDir, preferredSubject } = useApp((s) => s.settings);
   const setSetting = useApp((s) => s.setSetting);
   const [setup, setSetup] = useState(false);
-  const [subject, setSubject] = useState<SubjectId>(preferredSubject ?? 'algebra');
+  const [subject, setSubject] = useState<StartId>(preferredSubject ?? 'precalc');
 
   const finish = (to: string) => {
     window.location.hash = to;
@@ -55,12 +62,12 @@ export function WelcomeView() {
       <section>
         <h2>Where would you like to start?</h2>
         <p className="muted">All {UNITS.length} units and {LESSON_COUNT} lessons stay open, so you can switch at any time.</p>
-        <div className="cards" role="radiogroup" aria-label="Starting subject">
-          {SUBJECTS.map((s) => (
+        <div className="cards" role="radiogroup" aria-label="Where to start">
+          {STARTS.map((s) => (
             <label key={s.id} className="card subject-choice">
               <input type="radio" name="subject" className="sr-only" checked={subject === s.id} onChange={() => setSubject(s.id)} />
               <strong>{s.title}</strong>
-              <small>{UNITS.filter((u) => u.subject === s.id).length} units</small>
+              <small>{s.size}</small>
               <span className="muted">{TAGLINES[s.id]}</span>
             </label>
           ))}
@@ -85,7 +92,7 @@ export function WelcomeView() {
         <button onClick={() => setSetup(false)}>Back</button>
         <span className="spacer" />
         <button onClick={() => finish(href.guide)}>Read the study guide</button>
-        <button className="primary" onClick={() => finish(href.lesson(firstLesson(subject).id))}>Start {subjectTitle(subject)} lesson 1</button>
+        <button className="primary" onClick={() => finish(subject === 'precalc' ? href.lesson(lessonAt(PATH[0]!).id) : href.lesson(firstLesson(subject).id))}>Start {subject === 'precalc' ? 'the Pre-Calculus Path' : `${subjectTitle(subject)} lesson 1`}</button>
       </div>
     </div>
   );

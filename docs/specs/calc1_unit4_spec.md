@@ -1,6 +1,6 @@
 # Applications of Derivatives
 
-Unit `calc1.u4`, 7 lessons.
+Unit `calc1.u4`, 8 lessons.
 
 ## Extreme Values
 
@@ -51,7 +51,7 @@ The second derivative describes the bend. Positive: the curve opens like a bowl.
 When both the top and the bottom go to 0, what matters is which one gets there faster. Compare their slopes.
 
 - **Scene:** Two zeros under a microscope. The functions f(x) = e^(1.5x) − 1 and g(x) = sin x have a common zero at 0. Zooming in turns both into straight lines.
-- **Controls:** $\text{zoom } 10^z$ from 0 to 2, $x$ from 0.3 to 1.8
+- **Controls:** $\\text{zoom } 10^z$ from 0 to 2, $x$ from 0.3 to 1.8
 - **Formulas:** L’Hôpital: $\frac{0}{0}, \frac{\infty}{\infty}: \; \lim\frac{f}{g} = \lim\frac{f'}{g'}$; Powers: $\lim f^g = e^{\lim g\ln f}$
 - **Skills:** Use the rule for 0/0; Compare growth; Rewrite other forms
 - **Pitfalls:** Check the form first. Here it is $\frac{1}{1}$, so just put in the number. This is not the quotient rule.
@@ -78,3 +78,14 @@ Best shape, least cost, shortest path: write the quantity as a function of one v
 - **Skills:** Optimize shapes; Minimize cost and material; Minimize distance
 - **Pitfalls:** The variables depend on each other. Reduce to one before differentiating. The critical point could be the worst choice.
 - **Examples:** Two numbers have the sum 20. How large can their product be? · Find the largest rectangle under the parabola $y = 12 - x^2$ with its base on the $x$-axis. · A cable runs from a platform 3 km offshore to a station 8 km along the coast. It costs 5 per km under water and 4 per km on land. Where should it come ashore?
+
+## Newton’s Method
+
+You cannot solve most equations exactly. But you can guess, follow the tangent line down to the axis, and guess again from there. A few hops usually give more digits than you need.
+
+- **Scene:** Tangent hops. A cubic curve with one root. From a movable starting guess, hops lead to the curve and along the tangent line back to the axis.
+- **Controls:** $\text{hops}$ from 0 to 6, $x_0$ from -3 to 2.5
+- **Formulas:** Newton’s method: $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$; Square root of a: $x_{n+1} = \frac{1}{2}\left(x_n + \frac{a}{x_n}\right)$
+- **Skills:** Take Newton steps; Set up the iteration; Know when it fails
+- **Pitfalls:** The step is height divided by slope. With the fraction upside down, you move away from the root. A level tangent never meets the axis. Choose another start.
+- **Examples:** Estimate $\sqrt{2}$ with two Newton steps, starting at $x_0 = 1$. · Solve $\cos x = x$ to three decimals, starting at $x_0 = 1$. · Apply Newton’s method to $f(x) = \sqrt[3]{x}$ with any $x_0 \ne 0$. What happens?

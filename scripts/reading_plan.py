@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-OS, TH, ST, LG, SP, MC = "OPENSTAX_AT2E", "THOMAS_ET15", "STEWART_SM", "LANG_BM", "SPIVAK_CALC4", "MC_MATEM"
+OS, TH, TS, ST, LG, SP, SM, MC = "OPENSTAX_AT2E", "THOMAS_ET15", "THOMAS_STD15", "STEWART_SM", "LANG_BM", "SPIVAK_CALC4", "SPIVAK_MANIFOLDS_SM", "MC_MATEM"
 
 SUBJECTS = {"Algebra": "algebra", "Trig": "trig", "Calc": "calc1"}
 
@@ -51,21 +51,29 @@ PLAN = {
         ("FME_6", "IV. Potenciação"), (LG, "§2. POLAR FORM"), *[(ST, f"6.{i} ") for i in (5, 6)],
         *[(ST, f"8.{i} ") for i in (1, 2, 3, 5, 6)]],
     "Calc 1: Limits & Continuity": [
-        *[(TH, f"2.{i} ") for i in range(1, 7)], ("FME_8", "CAPÍTULO II "), ("FME_8", "CAPÍTULO III "),
-        ("FME_8", "CAPÍTULO IV "), ("FME_8", "CAPÍTULO V "), (SP, "5 Limits"), (SP, "6 Continuous"), (SP, "7 Three Hard")],
+        *[(TH, f"1.{i} ") for i in (1, 2, 3, 5, 6)], *[(TS, f"1.{i} ") for i in (1, 2, 3)],
+        *[(b, f"2.{i} ") for b in (TH, TS) for i in range(1, 7)], ("FME_8", "CAPÍTULO II "), ("FME_8", "CAPÍTULO III "),
+        ("FME_8", "CAPÍTULO IV "), ("FME_8", "CAPÍTULO V "), (SP, "5 Limits"), (SP, "6 Continuous"), (SP, "7 Three Hard"),
+        (SM, "Solution manual")],
     "Calc 2: Derivative Concept & Rules": [
-        *[(TH, f"3.{i} ") for i in range(1, 6)], ("FME_8", "CAPÍTULO VI "), ("FME_8", "CAPÍTULO VII "),
+        *[(b, f"3.{i} ") for b in (TH, TS) for i in range(1, 6)], (TS, "7.3 "), ("FME_8", "CAPÍTULO VI "), ("FME_8", "CAPÍTULO VII "),
         (SP, "9 Derivatives"), (SP, "10 Differentiation")],
     "Calc 3: Chain, Implicit, Inverse & Related Rates": [
-        *[(TH, f"3.{i} ") for i in range(6, 12)], ("FME_8", "IV. Derivada de uma função composta"),
+        *[(TH, f"3.{i} ") for i in range(6, 12)], *[(TS, f"3.{i} ") for i in range(6, 10)],
+        *[(TS, f"7.{i} ") for i in (1, 2, 6)], ("FME_8", "IV. Derivada de uma função composta"),
         ("FME_8", "V. Derivada da função inversa"), (SP, "12 Inverse")],
     "Calc 4: Applications of Derivatives": [
-        *[(TH, f"4.{i} ") for i in range(1, 7)], ("FME_8", "CAPÍTULO VIII "), (SP, "11 Significance")],
+        *[(TH, f"4.{i} ") for i in range(1, 8)], *[(TS, f"4.{i} ") for i in range(1, 7)], (TS, "7.5 "),
+        ("FME_8", "CAPÍTULO VIII "), (SP, "11 Significance")],
     "Calc 5: Integration & FTC": [
-        (TH, "4.8 "), *[(TH, f"5.{i} ") for i in range(1, 7)], ("FME_8", "CAPÍTULO IX "), (SP, "13 Integrals"),
+        (TH, "4.8 "), (TS, "4.7 "), *[(b, f"5.{i} ") for b in (TH, TS) for i in range(1, 7)], ("FME_8", "CAPÍTULO IX "), (SP, "13 Integrals"),
         (SP, "14 The Fundamental")],
     "Calc 6: Applications of Integration": [
-        (TH, "5.3 "), (TH, "5.6 "), (TH, "6.1 "), ("FME_8", "V. Uma aplicação geométrica")],
+        *[(b, s) for b in (TH, TS) for s in ("5.3 ", "5.6 ", *(f"6.{i} " for i in range(1, 7)))],
+        ("FME_8", "V. Uma aplicação geométrica"), (SP, "13 Integrals")],
+    "Calc 7: Transcendental Functions & Differential Equations": [
+        (TH, "1.5 "), (TH, "1.6 "), (TH, "3.8 "), (TH, "3.9 "), (TH, "4.5 "), *[(TH, f"7.{i} ") for i in range(1, 5)],
+        *[(TS, f"7.{i} ") for i in range(1, 9)], (SP, "12 Inverse"), (SP, "18 The Logarithm")],
 }
 
 

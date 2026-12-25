@@ -23,6 +23,7 @@ export function Navigation({ route }: { route: Route }) {
 
   return (
     <nav id="curriculum" className="sidebar" aria-label="Curriculum">
+      <a className="nav-path" href={href.precalc()} aria-current={route.view === 'precalc' ? 'page' : undefined}>Pre-Calculus Path</a>
       {SUBJECTS.map((subject) => (
         <section key={subject.id}>
           <h2>{subject.title}</h2>

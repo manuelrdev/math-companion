@@ -1,7 +1,8 @@
 import { findLesson, firstLesson, LESSON_COUNT, SUBJECTS, UNITS } from '../curriculum/outline';
 import { REVIEW_MINUTES, reviewQueue } from '../curriculum/review';
+import { nextOnPath, lessonAt, PATH } from '../curriculum/precalcPath';
 import { href } from '../platform/route';
-import { useApp } from '../platform/store';
+import { completedLessons, useApp } from '../platform/store';
 import { MasteryBar } from './MasteryBar';
 import { ProgressRing } from './ProgressRing';
 
@@ -11,8 +12,10 @@ export function Home() {
   const { booksDir, preferredSubject } = useApp((s) => s.settings);
   const due = reviewQueue(skills, Date.now()).length;
   const last = progress[0] && findLesson(progress[0].lessonId);
-  const next = last?.lesson ?? firstLesson(preferredSubject ?? 'algebra');
-  const completed = new Set(progress.filter((p) => p.completedAt !== null).map((p) => p.lessonId));
+  const completed = completedLessons(progress);
+  const onPath = nextOnPath(completed);
+  const pathDone = PATH.filter((s) => completed.has(s.id)).length;
+  const next = last?.lesson ?? (preferredSubject === 'precalc' && onPath ? lessonAt(onPath) : firstLesson(preferredSubject === 'precalc' ? 'algebra' : preferredSubject ?? 'algebra'));
   const subjects = [...SUBJECTS].sort((a, b) => Number(b.id === preferredSubject) - Number(a.id === preferredSubject));
   return (
     <div className="page wide home">
@@ -23,6 +26,11 @@ export function Home() {
           <small>{last ? 'Continue' : 'First lesson'}</small>
           <strong>{next.title}</strong>
           <span>{findLesson(next.id)!.unit.title}</span>
+        </a>
+        <a className="card action" href={href.precalc()}>
+          <small>Pre-Calculus Path</small>
+          <strong>{pathDone} of {PATH.length} lessons</strong>
+          <span>{onPath ? `Next: ${lessonAt(onPath).title}` : 'Next: the readiness test'}</span>
         </a>
         <a className="card action" data-due={due > 0 || undefined} href={href.review}>
           <small>Spiral review</small>

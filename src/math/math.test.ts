@@ -17,6 +17,7 @@ describe('parser and evaluator', () => {
     ['sin x', Math.sin(0.7)], ['sin 2x', Math.sin(1.4)], ['sin2x cos x', Math.sin(1.4) * Math.cos(0.7)], ['sin x / x', Math.sin(0.7) / 0.7],
     ['xsinx', 0.7 * Math.sin(0.7)], ['sin^2 x', Math.sin(0.7) ** 2], ['sin^2(x)+cos^2(x)', 1], ['sin(x)^2', Math.sin(0.7) ** 2],
     ['sin^-1(1/2)', Math.PI / 6], ['arctan 1', Math.PI / 4], ['ln x^2', Math.log(0.49)], ['ln(x)^2', Math.log(0.7) ** 2],
+    ['sinh(ln 2)', 0.75], ['cosh 0', 1], ['tanh(ln 3)', 0.8], ['cosh^2(x) - sinh^2(x)', 1], ['sinh^-1(3/4)', Math.LN2], ['arcosh(1)', 0], ['atanh(0.8)', Math.log(3)], ['xsinh x', 0.7 * Math.sinh(0.7)],
     ['log 100', 2], ['log_2(8)', 3], ['log_2 8', 3], ['log_(1/2)(4)', -2],
     ['|-3|', 3], ['2|x-1|', 0.6], ['|x-1||x+1|', 0.3 * 1.7], ['|(|-2|-5)|', 3], ['||-2|-5|', 3],
     ['(-8)^(1/3)', -2], ['(-8)^(2/3)', 4], ['cbrt(-27)', -3], ['x(x+1)', 0.7 * 1.7], ['(x+1)(x-1)', 0.49 - 1], ['[2+(3)]{4}', 20],
@@ -70,7 +71,7 @@ describe('parser and evaluator', () => {
 
   it.each([
     ['1/2x', '\\frac{1}{2} x'], ['x^2+1', 'x^{2} + 1'], ['(x+1)^2', '\\left(x + 1\\right)^{2}'], ['sqrt(x+1)', '\\sqrt{x + 1}'],
-    ['sin(x)^2', '\\sin^{2}\\left(x\\right)'], ['2*3', '2 \\cdot 3'], ['int(x,x,0,1)', '\\int_{0}^{1} x\\,dx'], ['log_2(x)', '\\log_{2}\\left(x\\right)'],
+    ['sin(x)^2', '\\sin^{2}\\left(x\\right)'], ['sinh(x)^2', '\\sinh^{2}\\left(x\\right)'], ['arcsinh(x)', '\\sinh^{-1}\\left(x\\right)'], ['2*3', '2 \\cdot 3'], ['int(x,x,0,1)', '\\int_{0}^{1} x\\,dx'], ['log_2(x)', '\\log_{2}\\left(x\\right)'],
     ['lim(1/x,x,inf)', '\\lim_{x \\to \\infty} \\frac{1}{x}'], ['-x^2', '-x^{2}'], ['-5x^2 - 8', '-5 x^{2} - 8'], ['3 + (-5x)', '3 + \\left(-5 x\\right)'], ['3 - (-5x)', '3 - \\left(-5 x\\right)'], ['(-5x)^2', '\\left(-5 x\\right)^{2}'], ['2*(-3)', '2 \\left(-3\\right)'], ['(-x)^2', '\\left(-x\\right)^{2}'], ['a-(b-c)', 'a - \\left(b - c\\right)'],
   ])('typesets %s', (src, tex) => expect(toTex(parse(src))).toBe(tex));
 

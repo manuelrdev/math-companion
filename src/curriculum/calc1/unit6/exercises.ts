@@ -1,4 +1,4 @@
-import { bank, co, F as ev, family, fr, num, nz, one, pick, poly, proof, set, sg, t, tx, type ExerciseSet } from '../../authoring';
+import { bank, co, ex, F as ev, family, fr, num, nz, one, pick, poly, proof, set, sg, t, tup, tx, type ExerciseSet } from '../../authoring';
 
 const P = (c: number[], v = 'x') => tx(poly(c, v));
 const at = (c: number[], x: number) => c.reduce((s, k) => s * x + k, 0);
@@ -120,6 +120,125 @@ const ball = one('disks', {
   h: ['Which curve do you turn?', 'The square removes the root.'], s: [[t`\pi\int_{-r}^{r}(r^2 - x^2)\,dx = \tfrac{4}{3}\pi r^3`, t`Differentiate with respect to $r$, and you get the surface $4\pi r^2$. That is no accident.`]],
 });
 
+// ---------------------------------------------------------- cylindrical shells
+
+const shellPower = family('shells', (r) => [r.int(1, 5), r.int(1, 3), r.int(1, 3)], (k, n, b) => {
+  const v = pi(2 * k * b ** (n + 2), n + 2), f = `${co(k)}x${n === 1 ? '' : `^${n}`}`;
+  return { q: t`The region under $y = ${tx(f)}$ for $0 \le x \le ${b}$ turns around the $y$-axis. Find the volume.`, a: num(v), h: ['Upright strips are parallel to this axis, so use shells.', t`Radius $x$, height $${tx(f)}$.`], s: [[t`2\pi\int_0^{${b}} x \cdot ${tx(f)}\,dx = 2\pi\int_0^{${b}} ${co(k)}x^{${n + 1}}\,dx`, 'Radius times height.'], [t`= ${tx(v)}`, 'Integrate.']], check: () => near(area((x) => 2 * Math.PI * k * x ** (n + 1), 0, b), ev(v)(0)) };
+});
+const shellHill = family('shells', (r) => [r.int(1, 5), r.int(1, 6)], (b, k) => {
+  const v = pi(k * b ** 4, 6);
+  return { q: t`The region between $y = ${P([-k, k * b, 0])}$ and the $x$-axis turns around the $y$-axis. Find the volume.`, a: num(v), h: [t`The curve meets the axis at 0 and ${b}.`, t`$V = 2\pi\int_0^{${b}} x(${P([-k, k * b, 0])})\,dx$.`], s: [[t`2\pi\left[${tx(poly([-k, 0, 0, 0, 0]).replace(/^(-?\d*)x\^4$/, (_, c: string) => `${c}x^4/4`))} + ${tx(`${co(k * b)}x^3/3`)}\right]_0^{${b}}`, 'Integrate term by term.'], [t`= ${tx(v)}`, 'Washers would need two solutions for $x$.']], check: () => near(area((x) => 2 * Math.PI * x * (k * b * x - k * x * x), 0, b), ev(v)(0)) };
+});
+const shellF = bank('shells', ([
+  ['1/x', '1', '3', '4pi', t`2\pi\int_1^3 1\,dx`, t`The factor $x$ cancels.`], ['e^(-x^2)', '0', '1', 'pi(1 - 1/e)', t`\pi\left[-e^{-x^2}\right]_0^1`, t`$u = x^2$. Without the shell factor $x$, this integral has no simple antiderivative.`], ['1/(1+x^2)', '0', '1', 'pi*ln(2)', t`\pi\left[\ln(1 + x^2)\right]_0^1`, t`$u = 1 + x^2$.`], ['cos(x^2)', '0', 'sqrt(pi/2)', 'pi', t`\pi\left[\sin x^2\right]_0^{\sqrt{\pi/2}}`, t`$u = x^2$.`],
+] as const).map(([f, a, b, v, st, h]) => ({ q: t`The region under $y = ${tx(f)}$ for $${tx(a)} \le x \le ${tx(b)}$ turns around the $y$-axis. Find the volume exactly.`, a: num(v), h: [t`Write $2\pi\int x f(x)\,dx$.`, h], s: [[`${st} = ${tx(v)}`, h]] as [string, string][], check: () => near(area((x) => 2 * Math.PI * x * ev(f)(x), ev(a)(0), ev(b)(0)), ev(v)(0)) })));
+const shellAxis = family('axis', (r) => [r.int(1, 4), r.int(1, 4), r.int(0, 1)], (a, c, right) => {
+  const v = right ? pi(c * a ** 3, 3) : pi(2 * c * a ** 3 + 3 * c * a * a, 3);
+  return { q: t`The region under $y = ${co(c)}x$ for $0 \le x \le ${a}$ turns around the line $x = ${right ? a : -1}$. Find the volume.`, a: num(v), h: ['Only the radius changes: measure from the new axis.', t`The radius is $${right ? t`${a} - x` : 'x + 1'}$.`], s: [[t`2\pi\int_0^{${a}} (${right ? t`${a} - x` : 'x + 1'}) \cdot ${co(c)}x\,dx`, 'Radius times height.'], [t`= ${tx(v)}`, 'Expand, then integrate.']], check: () => near(area((x) => 2 * Math.PI * (right ? a - x : x + 1) * c * x, 0, a), ev(v)(0)) };
+});
+const shellBetween = family('shells', (r) => [r.int(1, 5), r.int(1, 4)], (k, m) => {
+  const v = pi(m * k ** 4, 6);
+  return { q: t`The region between $y = ${co(m * k)}x$ and $y = ${co(m)}x^2$ turns around the $y$-axis. Find the volume.`, a: num(v), h: ['The height of a shell is top minus bottom.', t`They meet at 0 and ${k}. The line is on top.`], s: [[t`2\pi\int_0^{${k}} x(${P([-m, m * k, 0])})\,dx = 2\pi \cdot ${tx(fr(m * k ** 4, 12))}`, 'Integrate.'], [t`= ${tx(v)}`, 'Multiply.']], check: () => near(area((x) => 2 * Math.PI * x * (m * k * x - m * x * x), 0, k), ev(v)(0)) };
+});
+const shellChoice = bank('choose', ([
+  [t`The region under $y = x - x^4$ on $[0, 1]$ turns around the $y$-axis. Which method avoids solving for $x$?`, t`Shells: $2\pi\int_0^1 x(x - x^4)\,dx$`, [t`Washers: $\pi\int_0^1 (x - x^4)^2\,dx$`, t`Shells: $2\pi\int_0^1 (x - x^4)\,dx$`, t`Disks: $\pi\int_0^1 (x - x^4)\,dx$`], t`Solving $y = x - x^4$ for $x$ is hopeless. Upright strips next to an upright axis give shells.`],
+  [t`The region under $y = \sqrt{x}$ on $[0, 4]$ turns around the $x$-axis. Which integral uses shells?`, t`$2\pi\int_0^2 y(4 - y^2)\,dy$`, [t`$2\pi\int_0^4 x\sqrt{x}\,dx$`, t`$2\pi\int_0^2 y \cdot y^2\,dy$`, t`$\pi\int_0^2 (4 - y^2)^2\,dy$`], t`Level strips are parallel to the $x$-axis. They run from $x = y^2$ to $x = 4$. Disks are easier here: $8\pi$ both ways.`],
+  [t`The region under $y = f(x)$ on $[1, 3]$ turns around the line $x = 5$. What is the radius of a shell?`, t`$5 - x$`, [t`$x$`, t`$x - 5$`, t`$5 - f(x)$`], 'The distance from the strip to the axis. The axis is on the right.'],
+  [t`A ball with radius $R$ gets a hole with radius $r$ drilled through its center. Which integral gives the rest?`, t`$4\pi\int_r^R x\sqrt{R^2 - x^2}\,dx$`, [t`$4\pi\int_0^r x\sqrt{R^2 - x^2}\,dx$`, t`$2\pi\int_r^R \sqrt{R^2 - x^2}\,dx$`, t`$\pi\int_r^R (R^2 - x^2)\,dx$`], t`Shells from $r$ to $R$ with height $2\sqrt{R^2 - x^2}$.`],
+] as [string, string, string[], string][]).map(([q, a, w, why]) => ({ q, a: pick(a, ...w), h: ['Draw a strip and the axis. Are they parallel?', 'Parallel: shells. At right angles: disks or washers.'], s: [[t`V = \int 2\pi\,(\text{radius})(\text{height})`, why]] as [string, string][] })));
+const shellProof = one('shells', {
+  q: t`Show that a tube with inner radius $r_1$, outer radius $r_2$ and height $h$ has volume $2\pi\bar{r}h\,\Delta r$, where $\bar{r}$ is the mean radius and $\Delta r = r_2 - r_1$. Put the steps in order.`, a: proof([t`The tube is a cylinder without its core: $V = \pi r_2^2h - \pi r_1^2h$.`, t`Factor: $V = \pi h(r_2 + r_1)(r_2 - r_1)$.`, t`Write $r_2 + r_1 = 2 \cdot \frac{r_1 + r_2}{2} = 2\bar{r}$.`, t`So $V = 2\pi\bar{r}h\,\Delta r$.`], [t`Because the tube is thin, $r_1 = r_2$.`, t`$V = \pi(r_2 - r_1)^2h$.`]),
+  h: ['Subtract two cylinders.', 'A difference of squares factors.'], s: [[t`\pi h(r_2^2 - r_1^2) = 2\pi\bar{r}h\,\Delta r`, 'This is exact, even for thick tubes. That is why the shell sum is a true Riemann sum.']],
+});
+
+// ------------------------------------------------------------------ arc length
+
+const TRI = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17]] as const;
+const lineLength = family('compute', (r) => [r.int(0, TRI.length - 1), r.int(1, 3), r.int(-3, 5)], (i, k, c) => {
+  const [x, y, z] = TRI[i]!;
+  return { q: t`Find the length of $y = ${tx(`${fr(y, x)}*x`)} ${c === 0 ? '' : sg(c)}$ from $x = 0$ to $x = ${k * x}$.`, a: num(k * z), h: ['The slope is constant.', t`$1 + \left(${tx(fr(y, x))}\right)^2 = ${tx(fr(z * z, x * x))}$.`], s: [[t`\int_0^{${k * x}} ${tx(fr(z, x))}\,dx = ${k * z}`, t`Check: a right triangle with sides ${k * x} and ${k * y}.`]], check: ['same', `sqrt(${k * x}^2 + ${k * y}^2)`] };
+});
+const rootLength = family('compute', (r) => [r.int(2, 5), r.int(0, 6)], (n, c) => {
+  const b = n * n - 1, v = fr(2 * (n ** 3 - 1), 3), base = c ? `(x - ${c})` : 'x';
+  return { q: t`Find the length of $y = \frac{2}{3}${base}^{3/2}$ from $x = ${c}$ to $x = ${c + b}$.`, a: num(v), h: [t`$f'(x) = \sqrt{${c ? `x - ${c}` : 'x'}}$.`, t`The integrand is $\sqrt{${c === 1 ? 'x' : c ? `x - ${c - 1}` : '1 + x'}}$.`], s: [[t`\left[\tfrac{2}{3}(${c === 1 ? 'x' : c ? `x - ${c - 1}` : '1 + x'})^{3/2}\right]_{${c}}^{${c + b}} = \tfrac{2}{3}(${n ** 3} - 1) = ${tx(v)}`, 'A simple substitution.']], check: () => near(area((x) => Math.sqrt(1 + x), 0, b), (2 * (n ** 3 - 1)) / 3) };
+});
+const squareLength = bank('square', ([
+  ['x^3/6 + 1/(2x)', '1', '3', '14/3', 'x^2/2 + 1/(2x^2)', 'x^3/6 - 1/(2x)'], ['x^4/4 + 1/(8x^2)', '1', '2', '123/32', 'x^3 + 1/(4x^3)', 'x^4/4 - 1/(8x^2)'], ['x^2/2 - ln(x)/4', '1', 'e', '(2e^2 - 1)/4', 'x + 1/(4x)', 'x^2/2 + ln(x)/4'], ['x^3/3 + 1/(4x)', '1', '3', '53/6', 'x^2 + 1/(4x^2)', 'x^3/3 - 1/(4x)'], ['(e^x + e^(-x))/2', '0', 'ln(3)', '4/3', '(e^x + e^(-x))/2', '(e^x - e^(-x))/2'],
+] as const).map(([f, a, b, v, r, G]) => ({ q: t`Find the length of $y = ${tx(f)}$ from $x = ${tx(a)}$ to $x = ${tx(b)}$ exactly.`, a: num(v), h: [t`Compute $1 + f'(x)^2$ and look for a perfect square.`, t`$\sqrt{1 + f'(x)^2} = ${tx(r)}$.`], s: [[t`\sqrt{1 + f'(x)^2} = ${tx(r)}`, 'The added 1 only flips the sign of the middle term.'], [t`\left[${tx(G)}\right]_{${tx(a)}}^{${tx(b)}} = ${tx(v)}`, 'Integrate.']] as [string, string][], check: () => { const g = ev(f), h = 1e-5; return near(area((x) => Math.hypot(1, (g(x + h) - g(x - h)) / (2 * h)), ev(a)(0), ev(b)(0)), ev(v)(0), 1e-5); } })));
+const lengthIntegrand = family('setup', (r) => [r.int(1, 5), r.int(2, 5)], (k, n) => ({
+  q: t`The length of $y = ${co(k)}x^{${n}}$ is $\int_a^b \sqrt{g(x)}\,dx$. Find $g(x)$.`, a: ex(`1 + ${(k * n) ** 2}x^${2 * n - 2}`), h: ['Square the derivative, then add 1.', t`$f'(x) = ${k * n}x${n === 2 ? '' : `^{${n - 1}}`}$.`], s: [[t`g(x) = 1 + \left(${k * n}x${n === 2 ? '' : `^{${n - 1}}`}\right)^2 = 1 + ${(k * n) ** 2}x^{${2 * n - 2}}`, 'This integral has no simple antiderivative. A computer estimates it.']], check: ['same', `1 + (${k * n}*x^${n - 1})^2`],
+}));
+const lengthFacts = bank('setup', ([
+  [t`Which integral gives the length of $y = \sin x$ on $[0, \pi]$?`, t`$\int_0^{\pi}\sqrt{1 + \cos^2 x}\,dx$`, [t`$\int_0^{\pi}\sqrt{1 + \sin^2 x}\,dx$`, t`$\int_0^{\pi}(1 + \cos x)\,dx$`, t`$\int_0^{\pi}\sin x\,dx = 2$`], t`$f'(x) = \cos x$. The value is about 3.82.`],
+  [t`$f$ goes from $(0, 0)$ to $(3, 4)$. What is certain about the length of its graph?`, 'It is at least 5', ['It is exactly 5', 'It is at most 7', 'It is at least 7'], 'The straight line is the shortest way. A curve with many waves can be as long as you like.'],
+  [t`The graph of $f$ is moved up by 10. What happens to its length?`, 'It stays the same', ['It grows by 10', 'It doubles', 'It depends on the interval'], t`Only $f'$ appears in the formula, and $(f + 10)' = f'$.`],
+  [t`Both axes of a picture are stretched by the factor 3. What happens to the length of a curve in it?`, 'It becomes 3 times as long', ['It becomes 9 times as long', 'It stays the same', 'It depends on the slope'], 'Every chord becomes 3 times as long.'],
+] as [string, string, string[], string][]).map(([q, a, w, why]) => ({ q, a: pick(a, ...w), h: ['Think of the chords.', t`$L = \int \sqrt{1 + f'(x)^2}\,dx$.`], s: [[t`ds = \sqrt{1 + f'(x)^2}\,dx`, why]] as [string, string][] })));
+const lengthProof = one('setup', {
+  q: t`Derive the formula for arc length for a function with a continuous derivative. Put the steps in order.`, a: proof([t`Divide $[a, b]$ into short pieces and join the points on the curve by chords.`, t`A chord has length $\sqrt{\Delta x^2 + \Delta y^2}$.`, t`By the mean value theorem, $\Delta y = f'(c)\,\Delta x$ for some $c$ in the piece.`, t`So the chords add up to $\sum\sqrt{1 + f'(c)^2}\,\Delta x$, a Riemann sum.`, t`As $\Delta x \to 0$, the sum approaches $\int_a^b\sqrt{1 + f'(x)^2}\,dx$.`], [t`Because $\Delta y$ is small, leave it out.`, t`By Rolle’s theorem, $f'(c) = 0$.`]),
+  h: ['Start with the chords.', 'Which theorem turns a chord slope into a derivative?'], s: [[t`\sum\sqrt{1 + f'(c)^2}\,\Delta x \to \int_a^b\sqrt{1 + f'(x)^2}\,dx`, t`A continuous $f'$ makes sure that the limit exists.`]],
+});
+
+// --------------------------------------------------------------- surface area
+
+const cone = family('compute', (r) => [r.int(0, TRI.length - 1), r.int(1, 3)], (i, k) => {
+  const [x, y, z] = TRI[i]!, v = `${k * k * y * z}pi`;
+  return { q: t`The line $y = ${tx(`${fr(y, x)}*x`)}$ for $0 \le x \le ${k * x}$ turns around the $x$-axis. Find the area of the surface.`, a: num(v), h: ['The slant factor is constant.', t`$\sqrt{1 + f'(x)^2} = ${tx(fr(z, x))}$.`], s: [[t`\int_0^{${k * x}} 2\pi \cdot ${tx(`${fr(y, x)}*x`)} \cdot ${tx(fr(z, x))}\,dx = ${tx(v)}`, t`Check: $\pi \cdot \text{radius} \cdot \text{slant} = \pi \cdot ${k * y} \cdot ${k * z}$.`]], check: () => near(area((u) => 2 * Math.PI * (y / x) * u * (z / x), 0, k * x), ev(v)(0)) };
+});
+const zone = family('compute', (r): [number, number, number] => { const R = r.int(2, 7), a = r.int(-R + 1, R - 2); return [R, a, r.int(a + 1, R - 1)]; }, (R, a, b) => ({
+  q: t`The curve $y = \sqrt{${R * R} - x^2}$ for $${a} \le x \le ${b}$ turns around the $x$-axis. Find the area of the surface.`, a: num(`${2 * R * (b - a)}pi`), h: [t`$1 + f'(x)^2 = \frac{${R * R}}{${R * R} - x^2}$.`, 'The roots cancel.'], s: [[t`\int_{${a}}^{${b}} 2\pi \cdot ${R}\,dx = ${2 * R * (b - a)}\pi`, 'The area depends only on the width of the slice.']], check: () => near(area((x) => { const y = Math.sqrt(R * R - x * x); return 2 * Math.PI * y * Math.hypot(1, x / y); }, a, b), 2 * R * (b - a) * Math.PI),
+}));
+const rootSurface = family('compute', (r) => [r.int(2, 5), r.int(1, 4)], (n, k) => {
+  // y = 2k√(x) with x scaled so that 1 + f'² = 1 + k²/x
+  const lo = 0, hi = (n * n - 1) * k * k, v = pi(8 * k ** 4 * (n ** 3 - 1), 3);
+  return { q: t`The curve $y = ${2 * k}\sqrt{x}$ for $0 \le x \le ${hi}$ turns around the $x$-axis. Find the area of the surface.`, a: num(v), h: [t`$f'(x) = \frac{${k}}{\sqrt{x}}$.`, t`$f(x)\sqrt{1 + f'(x)^2} = ${2 * k}\sqrt{x + ${k * k}}$.`], s: [[t`${4 * k}\pi\int_0^{${hi}}\sqrt{x + ${k * k}}\,dx = ${4 * k}\pi\left[\tfrac{2}{3}(x + ${k * k})^{3/2}\right]_0^{${hi}}`, 'Pull the slant factor under the first root.'], [t`= ${tx(v)}`, 'Evaluate.']], check: () => near(area((x) => 4 * Math.PI * k * Math.sqrt(x + k * k), lo, hi), ev(v)(0)) };
+});
+const bowl = family('yaxis', (r) => [r.int(2, 6)], (n) => {
+  const v = pi(2 * (n ** 3 - 1), 3), b = n * n - 1;
+  return { q: t`The curve $y = \frac{x^2}{2}$ for $0 \le x \le ${tx(`sqrt(${b})`)}$ turns around the $y$-axis. Find the area of the surface.`, a: num(v), h: [t`The radius is $x$, not $f(x)$.`, t`Substitute $u = 1 + x^2$.`], s: [[t`2\pi\int_0^{${tx(`sqrt(${b})`)}} x\sqrt{1 + x^2}\,dx = \pi\int_1^{${n * n}}\sqrt{u}\,du`, t`$du = 2x\,dx$.`], [t`= \tfrac{2\pi}{3}(${n ** 3} - 1) = ${tx(v)}`, 'Evaluate.']], check: () => near(area((x) => 2 * Math.PI * x * Math.sqrt(1 + x * x), 0, Math.sqrt(b)), ev(v)(0)) };
+});
+const ring = family('yaxis', (r) => [r.int(0, TRI.length - 1), r.int(1, 3)], (i, k) => {
+  const [x, y, z] = TRI[i]!, v = `${k * k * x * z}pi`;
+  return { q: t`The line $y = ${tx(`${fr(y, x)}*x`)}$ for $0 \le x \le ${k * x}$ turns around the $y$-axis. Find the area of the surface.`, a: num(v), h: ['The distance from the $y$-axis is $x$.', t`$ds = ${tx(fr(z, x))}\,dx$.`], s: [[t`\int_0^{${k * x}} 2\pi x \cdot ${tx(fr(z, x))}\,dx = ${tx(v)}`, 'Compare with turning around the $x$-axis: another radius, the same slant.']], check: () => near(area((u) => 2 * Math.PI * u * (z / x), 0, k * x), ev(v)(0)) };
+});
+const surfaceSetup = bank('setup', ([
+  [t`Which integral gives the surface when $y = x^3$, $0 \le x \le 1$, turns around the $x$-axis?`, t`$2\pi\int_0^1 x^3\sqrt{1 + 9x^4}\,dx$`, [t`$2\pi\int_0^1 x\sqrt{1 + 9x^4}\,dx$`, t`$2\pi\int_0^1 x^3\sqrt{1 + x^6}\,dx$`, t`$\pi\int_0^1 x^6\,dx$`], t`Radius $x^3$, slope $3x^2$. The value is $\frac{\pi}{27}(10\sqrt{10} - 1)$.`],
+  [t`The same curve $y = x^3$, $0 \le x \le 1$, turns around the $y$-axis. Which integral is right?`, t`$2\pi\int_0^1 x\sqrt{1 + 9x^4}\,dx$`, [t`$2\pi\int_0^1 x^3\sqrt{1 + 9x^4}\,dx$`, t`$2\pi\int_0^1 x \cdot x^3\,dx$`, t`$2\pi\int_0^1 x\sqrt{1 + 3x^2}\,dx$`], 'Only the radius changes.'],
+  [t`Two parallel planes cut a sphere, 1 cm apart. Where is the surface between them largest?`, 'It is the same everywhere', ['At the equator', 'Near the poles', 'Halfway between equator and pole'], t`Near the poles the way around is shorter, but the band is more slanted. Both effects cancel: $2\pi R\,dx$.`],
+  [t`Why is $\int 2\pi f(x)\,dx$ wrong for a surface?`, 'It uses the width along the axis instead of along the curve', [t`The factor should be $\pi$`, t`$f(x)$ must be squared`, 'It counts the inside twice'], t`The error does not shrink with narrow bands: the slant stays.`],
+] as [string, string, string[], string][]).map(([q, a, w, why]) => ({ q, a: pick(a, ...w), h: ['Way around times slanted width.', 'What is the distance from the axis?'], s: [[t`dS = 2\pi\,(\text{radius})\,ds`, why]] as [string, string][] })));
+const horn = one('setup', {
+  q: t`The curve $y = \frac{1}{x}$ for $x \ge 1$ turns around the $x$-axis and forms an endless horn. Its volume up to $x = b$ is $\pi\left(1 - \frac{1}{b}\right)$, and its surface is more than $2\pi\ln b$. What follows as $b \to \infty$?`, a: pick(t`The volume approaches $\pi$, but the surface grows without bound`, 'Both approach a fixed number', 'Both grow without bound', t`The surface approaches $2\pi$, but the volume grows without bound`), h: ['Look at each expression for large $b$.', t`$\frac{1}{b} \to 0$, but $\ln b \to \infty$.`], s: [[t`2\pi\int_1^b \frac{1}{x}\sqrt{1 + \frac{1}{x^4}}\,dx > 2\pi\int_1^b \frac{dx}{x} = 2\pi\ln b`, 'You could fill the horn with paint, but never paint its wall with a layer of fixed thickness.']],
+});
+
+// ------------------------------------------------- work, fluid force, balance
+
+const G = 9800;
+const spring = family('work', (r): [number, number, number] => { const a = r.int(0, 3); return [2 * r.int(1, 20), a, a + r.int(1, 4)]; }, (k, a, b) => ({
+  q: t`A spring has $F = ${k}x$ (N, with $x$ in meters). How much work, in joules, stretches it from $x = ${a}$ to $x = ${b}$?`, a: num((k * (b * b - a * a)) / 2), h: ['Work is the area under the force.', t`$W = \int_{${a}}^{${b}} ${k}x\,dx$.`], s: [[t`${k / 2}\left[x^2\right]_{${a}}^{${b}} = ${k / 2} \cdot ${b * b - a * a} = ${(k * (b * b - a * a)) / 2}`, a ? 'Stretching by the same distance costs more when the spring is already stretched.' : 'Half of the final force times the distance.']], check: ['integral', `${k}x`, `${a}`, `${b}`],
+}));
+const chain = family('pumping', (r) => [2 * r.int(2, 15), r.int(1, 9)], (L, w) => ({
+  q: t`A chain ${L} m long hangs from a roof and weighs ${w} N per meter. How much work, in joules, pulls all of it up?`, a: num((w * L * L) / 2), h: ['A piece at depth $y$ goes up by $y$.', t`$W = \int_0^{${L}} ${w === 1 ? '' : w}y\,dy$.`], s: [[t`\int_0^{${L}} ${w === 1 ? '' : w}y\,dy = ${(w * L * L) / 2}`, 'As if the whole weight went up by half the length.']], check: ['integral', `${w}x`, '0', `${L}`],
+}));
+const tank = family('pumping', (r) => [r.int(1, 5), r.int(2, 6)], (A, h) => ({
+  q: t`A tank with upright walls and a base of ${A} m² is full to the rim, ${h} m deep. Water weighs 9800 N per cubic meter. How much work, in joules, pumps it all over the rim?`, a: num((G * A * h * h) / 2), h: ['Slice the water into level layers.', t`A layer at depth $y$ weighs $9800 \cdot ${A}\,dy$ and goes up by $y$.`], s: [[t`\int_0^{${h}} ${G * A}\,y\,dy = ${(G * A * h * h) / 2}`, 'The shape of the base does not matter, only its area.']], check: ['integral', `${G * A}x`, '0', `${h}`],
+}));
+const dam = family('force', (r) => [r.int(2, 9), r.int(1, 5), r.int(0, 3)], (w, h, d) => ({
+  q: t`An upright rectangular gate is ${w} m wide and ${h} m high. Its upper edge is ${d === 0 ? 'at the surface of the water' : `${d} m below the surface`}. Find the force of the water on it in newtons (9800 N per cubic meter).`, a: num((G * w * ((d + h) ** 2 - d * d)) / 2), h: ['The pressure at depth $y$ is $9800y$.', t`Integrate over the depth from ${d} to ${d + h}.`], s: [[t`\int_{${d}}^{${d + h}} 9800y \cdot ${w}\,dy = ${(G * w) / 2}\,(${(d + h) ** 2} - ${d * d})`, 'Pressure times width, strip by strip.'], [`= ${(G * w * ((d + h) ** 2 - d * d)) / 2}`, 'Equal to the pressure in the middle times the area.']], check: ['integral', `${G * w}x`, `${d}`, `${d + h}`],
+}));
+const seesaw = family('balance', (r): [number, number, number, number] => { const a = r.int(-5, 2); return [r.int(1, 9), a, r.int(1, 9), a + r.int(1, 8)]; }, (m, a, n, b) => ({
+  q: t`Masses of ${m} kg at $x = ${a}$ and ${n} kg at $x = ${b}$ sit on a light beam. Where does it balance?`, a: num(fr(m * a + n * b, m + n)), h: ['The balance point is a weighted average.', t`Total moment: $${m} \cdot ${a < 0 ? `(${a})` : a} + ${n} \cdot ${b < 0 ? `(${b})` : b} = ${m * a + n * b}$.`], s: [[t`\bar{x} = \frac{${m * a + n * b}}{${m + n}}${fr(m * a + n * b, m + n) === `${m * a + n * b}/${m + n}` ? '' : t` = ${tx(fr(m * a + n * b, m + n))}`}`, 'Closer to the heavier mass.']], check: ['same', `(${m}*(${a}) + ${n}*(${b}))/(${m} + ${n})`],
+}));
+const plate = family('balance', (r) => [r.int(1, 4), r.int(1, 6), r.int(1, 2)], (a, k, n) => {
+  // under y = k xⁿ on [0, a]
+  const X = fr((n + 1) * a, n + 2), Y = fr((n + 1) * k * a ** n, 2 * (2 * n + 1)), f = `${co(k)}x${n === 1 ? '' : '^2'}`;
+  return { q: t`Find the center of mass $(\bar{x}, \bar{y})$ of a thin plate in the shape of the region under $y = ${tx(f)}$ for $0 \le x \le ${a}$.`, a: tup(X, Y), h: [t`$\bar{x} = \frac{1}{A}\int x f(x)\,dx$ and $\bar{y} = \frac{1}{A}\int \frac{1}{2}f(x)^2\,dx$.`, t`The area is $${tx(fr(k * a ** (n + 1), n + 1))}$.`], s: [[t`\bar{x} = ${tx(X)}`, 'Right of the middle, because the plate is wider there.'], [t`\bar{y} = ${tx(Y)}`, 'Each upright strip has its center at half its height.']], check: () => { const A = area((x) => k * x ** n, 0, a); return near(area((x) => k * x ** (n + 1), 0, a) / A, ev(X)(0)) && near(area((x) => (k * x ** n) ** 2 / 2, 0, a) / A, ev(Y)(0)); } };
+});
+const pappus = one('balance', {
+  q: t`A plane region has area $A$, and its center of mass is at distance $d$ from an axis that does not cut it. The region turns once around the axis. What is the volume of the solid, and why?`, a: pick(t`$2\pi d \cdot A$, because $2\pi\int x f(x)\,dx = 2\pi\bar{x}A$`, t`$\pi d^2 \cdot A$, because the center sweeps out a disk`, t`$2\pi d + A$, the way plus the area`, 'It depends on the shape of the region, not only on $d$ and $A$'), h: ['Write the volume with shells.', t`$\int x f(x)\,dx = \bar{x}A$ by the definition of $\bar{x}$.`], s: [[t`V = 2\pi\int x f(x)\,dx = 2\pi\bar{x}A`, 'This is a theorem of Pappus. For a ring with a round cross-section, it gives the volume at once.']],
+});
+
 export const exercises: Record<string, ExerciseSet> = {
   'area-between': { families: { lineParabola, parabolas, crossing, sideways, curves, setup }, tiers: [
     [parabolas(1, 0), lineParabola(0, 2, 2, 0), setup(2), curves(0)],
@@ -137,4 +256,20 @@ export const exercises: Record<string, ExerciseSet> = {
     [disk(1, 4, 0), disk(1, 3, 1), setupV(2), diskF(2)],
     [diskF(0), washer(1, 1), setupV(0), yAxis(4, 1), axis(2, 1), diskF(1)],
     [setupV(1), washer(2, 3), ball]] },
+  'cylindrical-shells': { families: { shellPower, shellHill, shellF, shellAxis, shellBetween, shellChoice }, tiers: [
+    [shellPower(1, 1, 2), shellPower(1, 2, 1), shellChoice(2), shellHill(2, 1)],
+    [shellF(0), shellBetween(1, 1), shellAxis(2, 1, 1), shellChoice(0), shellF(2), shellAxis(1, 3, 0)],
+    [shellF(1), shellChoice(3), shellProof]] },
+  'arc-length': { families: { lineLength, rootLength, squareLength, lengthIntegrand, lengthFacts }, tiers: [
+    [lineLength(1, 1, 2), lengthIntegrand(1, 2), lengthFacts(1), lineLength(2, 1, 0)],
+    [rootLength(2, 0), lengthFacts(0), lengthIntegrand(2, 3), rootLength(3, 1), squareLength(0), lengthFacts(3)],
+    [squareLength(1), squareLength(2), lengthProof]] },
+  'surface-area': { families: { cone, zone, rootSurface, bowl, ring, surfaceSetup }, tiers: [
+    [cone(1, 1), surfaceSetup(3), ring(0, 1), zone(2, 0, 1)],
+    [surfaceSetup(0), zone(5, -3, 2), rootSurface(2, 1), surfaceSetup(1), bowl(2), cone(3, 2)],
+    [bowl(4), surfaceSetup(2), horn]] },
+  'work-moments': { families: { spring, chain, tank, dam, seesaw, plate }, tiers: [
+    [spring(10, 0, 2), seesaw(1, 0, 3, 4), chain(10, 2), spring(4, 1, 3)],
+    [tank(3, 2), dam(4, 2, 0), plate(3, 1, 1), chain(20, 5), seesaw(2, -3, 5, 4), dam(2, 1, 3)],
+    [plate(2, 1, 2), tank(5, 6), pappus]] },
 };

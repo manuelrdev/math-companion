@@ -16,10 +16,10 @@ export const references: UnitReferences = {
     ['STEWART_SM', '4.6', ['modeling'], 'worked_examples', 'Good models of cooling and decay.'],
   ],
   videos: [
-    ['PL_PRE', 'Exponential Functions', ['exponential-functions'], 'Explains where the number e comes from.'],
-    ['PL_PRE', 'Introduction to Logarithms', ['logarithms'], 'Moves back and forth between logarithms and exponents.'],
-    ['PL_PRE', 'Properties of Logarithms', ['log-laws'], 'Shows how the laws follow from the exponent laws.'],
-    ['PL_PRE', 'Solving Exponential and Logarithmic Equations', ['exp-log-equations'], 'Careful with false solutions.'],
-    ['PL_PRE', 'Exponential Growth and Decay', ['modeling'], 'Works through half-life and cooling problems.'],
+    ['PL_PRE', 'Graphs of Exponential Functions (College Algebra 52)', ['exponential-functions'], 'Explains where the number e comes from.'],
+    ['PL_PRE', 'Introduction to Logarithms and Their Graphs (College Algebra 55)', ['logarithms'], 'Moves back and forth between logarithms and exponents.'],
+    ['PL_PRE', 'Properties of Logarithms (College Algebra 58)', ['log-laws'], 'Shows how the laws follow from the exponent laws.'],
+    ['PL_PRE', 'Solving Exponential Equations with Logarithms (College Algebra 64)', ['exp-log-equations'], 'Careful with false solutions.'],
+    ['PL_PRE', 'Exponential Growth and Decay (College Algebra 66)', ['modeling'], 'Works through half-life and cooling problems.'],
   ],
 };

@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { markerOutline } from '../engine/markers';
 import { href } from '../platform/route';
 import { CUES, type CueId } from '../theme/cues';
+import { LESSON_COUNT } from '../curriculum/outline';
+import { PATH } from '../curriculum/precalcPath';
+import { Attribution } from './Attribution';
 import { MathInput } from './MathInput';
 
 const STEPS = [
@@ -13,6 +16,7 @@ const STEPS = [
   ['Understand it', 'Connect what moved to the exact rule.', [
     'Go through the steps with the ← and → keys. The picture follows.',
     'Write down the rule in your own words, in Notes or on paper.',
+    'Read the rule: what must hold, and what follows. Then read how to solve it.',
     'Read the common mistakes. Each comes with a case that proves it wrong.',
   ]],
   ['Worked examples', 'Learn how to attack a problem.', [
@@ -31,6 +35,15 @@ const STEPS = [
     'Follow the study plan. It lists only what you missed.',
     'Do the spiral review, about 15 minutes, before you start something new.',
   ]],
+] as const;
+
+/** Habits for careful work, in our own words. */
+const SPIVAK_HABITS = [
+  ['Say what you know', 'Write down the conditions of the rule before you use it. Check each one.'],
+  ['Go back to the definition', 'When you are stuck, replace a word by what it means. “Continuous” becomes a statement about a limit.'],
+  ['Work backward, write forward', 'Look for the way from the goal on scratch paper. Then write the argument from the start to the goal.'],
+  ['Break it', 'Drop one condition and look for an example where the rule fails. Then you know why the condition is there.'],
+  ['Test the result', 'Put in a simple number or an extreme case. Does the answer make sense?'],
 ] as const;
 
 /** Every example here is checked by a test, so the guide cannot teach something the app does not read. */
@@ -87,6 +100,18 @@ export function GuideView() {
         </ol>
       </section>
       <section>
+        <h2>Which way to go</h2>
+        <div className="cards">
+          <a className="card action main-action" href={href.precalc()}><small>{PATH.length} lessons</small><strong>Pre-Calculus Path</strong><span>You want to start Calculus 1 soon. Only what it uses, in order, with a readiness test at the end.</span></a>
+          <a className="card action" href={href.home}><small>{LESSON_COUNT} lessons</small><strong>Full tracks</strong><span>You have time or need all of Algebra, Trigonometry and Calculus 1. Lessons finished on the path stay finished here.</span></a>
+        </div>
+      </section>
+      <section>
+        <h2>How to solve like Spivak</h2>
+        <p className="muted">Michael Spivak’s Calculus is known for its careful arguments. Every lesson has a short note in that spirit, in our own words.</p>
+        <ol className="habits">{SPIVAK_HABITS.map(([title, body]) => <li key={title}><strong>{title}.</strong> {body}</li>)}</ol>
+      </section>
+      <section>
         <h2>What the colors and shapes mean</h2>
         <p className="muted">They mean the same in every picture, formula and explanation.</p>
         <ul className="cue-legend">
@@ -117,6 +142,7 @@ export function GuideView() {
           <tbody>{SHORTCUTS.map(([keys, action]) => <tr key={keys}><td><kbd>{keys}</kbd></td><td>{action}</td></tr>)}</tbody>
         </table>
       </section>
+      <Attribution />
       <div className="row">
         <a className="button primary" href={href.home}>Go to the lessons</a>
         <a className="button" href={href.welcome}>Open the welcome screen again</a>

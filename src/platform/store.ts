@@ -97,3 +97,5 @@ export const errorText = (e: unknown) => (e instanceof Error ? e.message : Strin
 export function run(action: () => Promise<unknown>) {
   action().catch((e: unknown) => useApp.getState().notify('error', errorText(e)));
 }
+
+export const completedLessons = (progress: readonly { lessonId: string; completedAt: number | null }[]): ReadonlySet<string> => new Set(progress.filter((p) => p.completedAt !== null).map((p) => p.lessonId));

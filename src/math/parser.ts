@@ -13,9 +13,10 @@ interface Token { t: 'num' | 'name' | 'op' | 'end'; s: string; start: number; en
 const FUNCTIONS: Record<string, FnName> = {
   sin: 'sin', cos: 'cos', tan: 'tan', sec: 'sec', csc: 'csc', cot: 'cot',
   arcsin: 'arcsin', arccos: 'arccos', arctan: 'arctan', asin: 'arcsin', acos: 'arccos', atan: 'arctan',
+  sinh: 'sinh', cosh: 'cosh', tanh: 'tanh', arcsinh: 'arcsinh', arccosh: 'arccosh', arctanh: 'arctanh', asinh: 'arcsinh', acosh: 'arccosh', atanh: 'arctanh', arsinh: 'arcsinh', arcosh: 'arccosh', artanh: 'arctanh',
   ln: 'ln', log: 'log', exp: 'exp', sqrt: 'sqrt', cbrt: 'cbrt', abs: 'abs', int: 'int', lim: 'lim',
 };
-const INVERSE: Partial<Record<FnName, FnName>> = { sin: 'arcsin', cos: 'arccos', tan: 'arctan' };
+const INVERSE: Partial<Record<FnName, FnName>> = { sin: 'arcsin', cos: 'arccos', tan: 'arctan', sinh: 'arcsinh', cosh: 'arccosh', tanh: 'arctanh' };
 const CONSTANTS: Record<string, 'pi' | 'e' | 'i' | 'inf'> = { pi: 'pi', e: 'e', i: 'i', inf: 'inf', infinity: 'inf' };
 const GREEK = ['theta', 'alpha', 'beta', 'phi'];
 const NAMES = [...Object.keys(FUNCTIONS), ...Object.keys(CONSTANTS), ...GREEK].sort((a, b) => b.length - a.length);

@@ -7103,6 +7103,22 @@
     }
    ]
   },
+  "SPIVAK_MANIFOLDS_SM": {
+   "title": "Calculus on Manifolds: A Solution Manual for Spivak (Jianfei Shen)",
+   "language": "en",
+   "pdfPages": 63,
+   "tocSource": "none",
+   "pageMap": [],
+   "toc": [
+    {
+     "level": 1,
+     "title": "Solution manual",
+     "pdfPage": 1,
+     "printed": null,
+     "headingVerified": false
+    }
+   ]
+  },
   "FME_1": {
    "title": "Fundamentos de Matemática Elementar 1: Conjuntos, Funções",
    "language": "pt",

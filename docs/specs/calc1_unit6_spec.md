@@ -1,6 +1,6 @@
 # Applications of Integration
 
-Unit `calc1.u6`, 4 lessons.
+Unit `calc1.u6`, 8 lessons.
 
 ## Area Between Curves
 
@@ -45,3 +45,47 @@ Turn a region around an axis, and each strip sweeps out a disk. If the strip doe
 - **Skills:** Use disks; Use washers; Use other axes
 - **Pitfalls:** Square each radius first, then subtract. The area of a disk contains the square of the radius.
 - **Examples:** The region under $y = \sqrt{x}$ for $0 \le x \le 4$ turns around the $x$-axis. Find the volume. · The region between $y = \sqrt{x}$ and $y = x$ turns around the $x$-axis. Find the volume. · The region between $y = x^2$ and $y = 4$ turns around the line $y = 5$. Find the volume.
+
+## Cylindrical Shells
+
+Turn a thin upright strip around the axis next to it, and it sweeps out a tube. Cut the tube open and roll it flat: a thin sheet, as long as the circle was.
+
+- **Scene:** Unrolling a tube. A region next to an upright axis and the tube that one of its strips sweeps out, drawn in perspective. The tube can be cut open and unrolled into a flat sheet.
+- **Controls:** $\text{unroll}$ from 0 to 1, $x$ from 0.3 to 1.9
+- **Formulas:** Shells around the y-axis: $V = 2\pi\int_a^b x\,f(x)\,dx$; General shell: $V = \int 2\pi\,(\text{radius})(\text{height})\,dx$
+- **Skills:** Use shells; Use shells around other axes; Choose shells or washers
+- **Pitfalls:** Each tube has its own radius. Strips farther out sweep a longer way. A strip at right angles to the axis gives a washer. A parallel strip gives a shell.
+- **Examples:** The region under $y = x^2$ for $0 \le x \le 2$ turns around the $y$-axis. Find the volume. · The region under $y = 3x - x^2$ (above the $x$-axis) turns around the $y$-axis. Find the volume. · The region between $y = \sqrt{x}$ and $y = \frac{x}{2}$ turns around the line $x = 4$. Find the volume.
+
+## Arc Length
+
+How long is a curve? Lay straight sticks along it and add their lengths. With more and shorter sticks, the sum approaches the true length.
+
+- **Scene:** Chords along a curve. A curved road and a chain of chords with corners on it. One chord is shown as the hypotenuse of a right triangle.
+- **Controls:** $\text{chords}$ from 1 to 24, $\text{triangle at}$ from 0.05 to 4.95
+- **Formulas:** Arc length: $L = \int_a^b \sqrt{1 + f'(x)^2}\,dx$; Length element: $ds = \sqrt{dx^2 + dy^2}$
+- **Skills:** Set up a length; Compute lengths; Spot perfect squares
+- **Pitfalls:** The root of a sum is not the sum of the roots. The slope decides the length, not the height.
+- **Examples:** Find the length of $y = \frac{3}{4}x + 1$ from $x = 0$ to $x = 4$. · Find the length of $y = \frac{2}{3}x^{3/2}$ from $x = 0$ to $x = 3$. · Find the length of $y = \frac{x^3}{6} + \frac{1}{2x}$ from $x = 1$ to $x = 2$.
+
+## Surfaces of Revolution
+
+Turn a curve around an axis and it sweeps out a surface, like a vase on a wheel. Cut the surface into narrow bands. Each band is almost a flat strip.
+
+- **Scene:** A band on a vase. A curve that turns around a horizontal axis and forms the surface of a vase, drawn in perspective, with one movable band.
+- **Controls:** $\text{turn}$ from 0 to 360, $x$ from 0 to 3.2, $\text{band}$ from 0.1 to 0.8
+- **Formulas:** Around the x-axis: $S = \int_a^b 2\pi f(x)\sqrt{1 + f'(x)^2}\,dx$; Around the y-axis: $S = \int_a^b 2\pi x\sqrt{1 + f'(x)^2}\,dx$
+- **Skills:** Set up a surface area; Compute surfaces; Turn around the y-axis
+- **Pitfalls:** For volumes, the slant does not matter in the limit. For surfaces, it does. Use the distance from the axis you turn around.
+- **Examples:** The line $y = \frac{3}{4}x$ for $0 \le x \le 4$ turns around the $x$-axis. Find the area of the cone, without its base. · The curve $y = \sqrt{9 - x^2}$ for $-1 \le x \le 2$ turns around the $x$-axis. Find the area of this zone of a sphere. · The curve $y = \frac{x^2}{2}$ for $0 \le x \le \sqrt{8}$ turns around the $y$-axis. Find the area of the bowl.
+
+## Work, Fluid Force and Balance
+
+Force times distance is easy when nothing changes. When the force or the distance changes along the way, cut the job into thin slices and add. Balance points work the same way.
+
+- **Scene:** Spring, tank and balance. Three pictures: a stretched spring above the graph of its force, a tank with one layer of water on its way up, and a triangular plate on a movable support.
+- **Controls:** $\text{picture}$ from 1 to 3, $\text{move}$ from 0 to 1
+- **Formulas:** Work: $W = \int_a^b F(x)\,dx$; Fluid force: $F = \int \rho g\,(\text{depth})(\text{width})\,dy$; Center of a plate: $\bar{x} = \frac{1}{A}\int_a^b x f(x)\,dx, \quad \bar{y} = \frac{1}{A}\int_a^b \tfrac{1}{2}f(x)^2\,dx$
+- **Skills:** Compute work; Lift liquids and chains; Compute fluid forces; Find balance points
+- **Pitfalls:** The largest force acts only at the end. Water near the top has almost no way to go.
+- **Examples:** A force of 12 N stretches a spring by 0.3 m. How much work does it take to stretch it by 0.5 m from its natural length? · A box-shaped tank has a base of 2 m by 3 m and is filled 4 m deep, up to the rim. How much work does it take to pump all the water over the rim? One cubic meter of water weighs 9800 N. · Find the center of mass of a thin plate in the shape of the region under $y = 4 - x^2$ (above the $x$-axis).
