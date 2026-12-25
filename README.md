@@ -4,9 +4,10 @@
 
 **Learn Algebra, Trigonometry and Calculus 1 by moving things.**
 
+[![Download for macOS, Windows or Linux](https://img.shields.io/badge/Download-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-087AAE?style=for-the-badge)](https://github.com/manuelrdev/math-companion/releases/latest)
+
 [![Latest release](https://img.shields.io/github/v/release/manuelrdev/math-companion?style=flat-square&label=Release&color=FDC504)](https://github.com/manuelrdev/math-companion/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/manuelrdev/math-companion/ci.yml?branch=main&style=flat-square&label=Tests)](https://github.com/manuelrdev/math-companion/actions/workflows/ci.yml)
-![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-087AAE?style=flat-square)
 [![MIT license](https://img.shields.io/badge/License-MIT-109E79?style=flat-square)](LICENSE)
 
 <img src="docs/screenshots/03-visual-lab.png" alt="A lesson: an interactive graph next to its formula, with matching colors" width="100%" />
