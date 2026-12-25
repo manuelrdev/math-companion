@@ -63,7 +63,7 @@ export function App() {
           <button aria-expanded={sidebarOpen} aria-controls="curriculum" title="Ctrl or ⌘ + B"
             onClick={() => run(() => setSetting('sidebarOpen', !sidebarOpen))}>Curriculum</button>
         )}
-        <a className="brand" href={href.home}>Math Companion</a>
+        <a className="brand" href={href.home}><span className="brand-long">Math Companion</span><span className="brand-short">Home</span></a>
         <button className="jump" aria-label="Jump to a lesson" title="Ctrl or ⌘ + K" onClick={() => setJumping(true)}><span>Jump to a lesson</span> <kbd>{JUMP_KEYS}</kbd></button>
         <span className="spacer" />
         <a className="button" href={href.guide} aria-current={route.view === 'guide' ? 'page' : undefined}>Guide</a>

@@ -316,6 +316,9 @@ kbd { font: 0.82em ui-monospace, 'SF Mono', Consolas, monospace; padding: 1px 6p
 .jump-list a { display: grid; padding: 7px 8px; border-radius: 7px; text-decoration: none; }
 .jump-list a:hover, .jump-list li:first-child a { background: var(--grid-minor); }
 
-.label-short { display: none; }
-@media (max-width: 1240px) { .jump span, .label-long { display: none; } .label-short { display: inline; } }
-@media (max-width: 1000px) { .topbar { gap: 5px; padding: 8px 10px; } .topbar .button, .topbar button { padding: 5px 7px; font-size: 0.9rem; } .jump { gap: 0; } }
+/* The top bar shortens step by step. The widths leave room for wide Linux fonts and a waiting update. */
+.label-short, .brand-short { display: none; }
+@media (max-width: 1439px) { .label-long { display: none; } .label-short { display: inline; } }
+@media (max-width: 1300px) { .jump span { display: none; } }
+@media (max-width: 1120px) { .topbar { gap: 5px; padding: 8px 10px; } .topbar .button, .topbar button { padding: 5px 7px; font-size: 0.9rem; } .jump { gap: 0; } }
+@media (max-width: 1000px) { .brand-long { display: none; } .brand-short { display: inline; } }

@@ -107,7 +107,7 @@ BOOKS_DIR="$HOME/Developer/MATH-BOOKS" npm run e2e
 |---|---|
 | `npx tsc --noEmit`, `npx eslint .` | 0 errors |
 | `npx vitest run` | 379/379, all 17 units |
-| `npx playwright test` | 59/59: 34 lesson runs and 25 others, 4 of them with real books |
+| `npx playwright test` | 60/60: 34 lesson runs and 26 others, 4 of them with real books |
 | `cargo check`, `cargo clippy` | 0 errors |
 | `cargo test` | 18/18, and the live GitHub check (`cargo test -- --ignored`) |
 | `npm run build` | Clean, apart from a chunk size notice |

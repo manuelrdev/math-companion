@@ -18,11 +18,15 @@ test('the welcome screen leads to the first lesson and does not come back', asyn
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome back');
 });
 
-test('the top bar fits at every width', async ({ page }) => {
+// Linux often has wider letters than macOS. Verdana is as wide as the widest common one.
+for (const font of ['the system font', 'Verdana']) test(`the top bar fits at every width in ${font}`, async ({ page }) => {
   await shell(page, { drawer: true });
   await page.goto('/#/unit/calc1.u1');
   await expect(page.getByRole('button', { name: 'References and notes' })).toBeVisible();
-  for (const width of [860, 940, 1001, 1100, 1161, 1320, 1600]) {
+  await page.locator('.jump kbd').evaluate((e) => { e.textContent = 'Ctrl K'; });
+  await page.getByRole('button', { name: 'Updates' }).evaluate((e) => { e.textContent = 'Update to 10.10.0'; });
+  if (font === 'Verdana') await page.addStyleTag({ content: '.topbar, .topbar * { font-family: Verdana, "DejaVu Sans" !important; }' });
+  for (const width of [860, 1000, 1001, 1120, 1121, 1300, 1301, 1320, 1439, 1440]) {
     await page.setViewportSize({ width, height: 700 });
     expect(await topbarFits(page), `${width} px`).toBe(true);
   }
