@@ -14,7 +14,7 @@ The app also schedules a daily 15-minute review, shows your progress, and keeps 
 
 ## Install
 
-Installers are built by the [Build workflow](.github/workflows/build.yml): open its latest run and download the one for your system. They are not signed, so macOS and Windows warn you the first time you open the app.
+Download the installer for your system from the [latest release](https://github.com/manuelrdev/math-companion/releases/latest). They do not carry a paid developer signature, so macOS and Windows warn you the first time you open the app. On macOS, try to open it once, then go to System Settings, Privacy & Security, and choose Open Anyway.
 
 ## Textbooks
 

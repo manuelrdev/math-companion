@@ -78,6 +78,9 @@ jobs:
       - run: cargo test --locked
         working-directory: src-tauri
       - run: npm run tauri -- build --bundles ${{ matrix.bundles }} ${{ matrix.args }}
+      # Without a sealed signature, macOS can call a downloaded app damaged.
+      - if: runner.os == 'macOS'
+        run: codesign --verify --deep --strict --verbose=2 "${{ matrix.dir }}/macos/Math Companion.app"
       - uses: actions/upload-artifact@v7
         with:
           name: math-companion-${{ matrix.name }}
