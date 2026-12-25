@@ -45,6 +45,6 @@ npm run lint && npm test && npm run build && npx playwright install webkit && np
 cd src-tauri && cargo test && cargo clippy --all-targets -- -D warnings
 ```
 
-[Architecture](docs/ARCHITECTURE.md) explains how it is built, [unit specs](docs/specs) list what each lesson teaches, and [project state](docs/PROJECT_STATE.md) records what has been checked.
+[Interface guide](docs/GUI.md) shows every screen and the code behind it, [architecture](docs/ARCHITECTURE.md) explains how the app is built, [unit specs](docs/specs) list what each lesson teaches, and [project state](docs/PROJECT_STATE.md) records what has been checked.
 
 To publish installers, push a tag such as `v0.1.0`. The workflow attaches them to a draft release.
