@@ -1,6 +1,6 @@
 # The interface: screens, guides and the code behind them
 
-This describes everything a student sees in Math Companion 0.1.0 and which file draws it. For the design decisions, see [ARCHITECTURE.md](ARCHITECTURE.md). For what each lesson teaches, see the [unit specs](specs).
+This describes everything a student sees in Math Companion and which file draws it. For the design decisions, see [ARCHITECTURE.md](ARCHITECTURE.md). For what each lesson teaches, see the [unit specs](specs).
 
 **Contents**
 
@@ -151,6 +151,7 @@ The report gives a score, a study plan and the solution to every problem. [diagn
 | [planes.ts](../src/engine/planes.ts), [ticks.ts](../src/engine/ticks.ts) | Grids, axes and their numbers, including multiples of π. |
 | [sample.ts](../src/engine/sample.ts) | Turns functions into smooth curves, broken correctly at jumps and asymptotes. |
 | [primitives.ts](../src/engine/primitives.ts) | Shapes: points, lines, areas, strips, angles. Also finds what is under the pointer. |
+| [markers.ts](../src/engine/markers.ts) | The point shape for each color. |
 | [labels.ts](../src/engine/labels.ts) | Places labels so they do not overlap. |
 | [canvasRenderer.ts](../src/engine/canvasRenderer.ts) | Paints the result, sharp on high-density screens. |
 | [cueBus.ts](../src/engine/cueBus.ts) | Links the terms of a formula to parts of the picture. |
@@ -229,16 +230,22 @@ The "Calculus" numbers are the units of the Calculus 1 course.
 
 [cues.ts](../src/theme/cues.ts) defines each color once for pictures, formulas and text. A color always means the same thing:
 
-| Color | Meaning |
-|---|---|
-| Cyan | Input, x or θ |
-| Amber | Output, f(x) |
-| Emerald | Slope, derivative |
-| Violet | Area, integral |
-| Coral | Discontinuity, asymptote, error |
-| Gray | Supporting lines |
+| Color | Meaning | Lines | Closed points and handles |
+|---|---|---|---|
+| Cyan | Input, x or θ | Solid | Circle |
+| Amber | Output, f(x) | Solid | Diamond |
+| Emerald | Slope, derivative | Long dashes | Triangle |
+| Violet | Area, integral | Solid | Square |
+| Coral | Discontinuity, asymptote, error | Dots | Cross |
+| Gray | Supporting geometry | Solid | Circle |
 
-**Not finished:** the file also defines a dash pattern and a marker shape for each color, meant for people who can't tell the colors apart, but the pictures don't draw them yet. For now, those students can rely on the labels and on highlighting: pointing at a term lights up its part of the picture. Dashed lines in the pictures are helper lines, whatever their color.
+The patterns and shapes help people who can't tell the colors apart. Three exceptions:
+
+- Helper lines use medium dashes, whatever their color.
+- Open points are always round, because an open circle means "not included".
+- Very short lines stay solid.
+
+Cyan, amber and violet lines are all solid, so their labels and highlighting still matter. The point shapes come from [markers.ts](../src/engine/markers.ts).
 
 [applyTheme.ts](../src/theme/applyTheme.ts) switches between dark and light.
 

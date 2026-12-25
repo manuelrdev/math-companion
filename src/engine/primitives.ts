@@ -1,5 +1,5 @@
 import type { SceneElement, Vec2 } from '../types/curriculum';
-import type { CueId } from '../theme/cues';
+import { CUES, type CueId } from '../theme/cues';
 import { sampleFunction, sampleParametric } from './sample';
 import type { Viewport } from './viewport';
 
@@ -20,7 +20,14 @@ export interface Drawing {
 
 const CURVE = 2.75;
 const LINE = 2;
+/** Helper lines, whatever their cue. */
 const DASH = [7, 6];
+/** Shorter lines stay solid: a pattern would only break them in two. */
+const PATTERN_FROM = 40;
+const longerThan = (points: readonly Vec2[], limit: number) => {
+  let length = 0;
+  return points.some((p, i) => i > 0 && (length += Math.hypot(p[0] - points[i - 1]![0], p[1] - points[i - 1]![1])) >= limit);
+};
 const mid = (a: Vec2, b: Vec2): Vec2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 const onScreen = (p: Vec2, vp: Viewport, inset = 12) => p[0] >= inset && p[0] <= vp.width - inset && p[1] >= inset && p[1] <= vp.height - inset;
 
@@ -93,7 +100,11 @@ export function draw(e: SceneElement, vp: Viewport): Drawing {
   const S = (p: Vec2) => vp.toScreen(p);
   const shapes: Shape[] = [];
   let anchor: Vec2 | undefined;
-  const line = (points: readonly Vec2[], width = LINE, dashed?: boolean) => shapes.push({ kind: 'line', points, width, ...(dashed && { dash: DASH }) });
+  const pattern = CUES[e.cue].dash;
+  const line = (points: readonly Vec2[], width = LINE, dashed?: boolean) => {
+    const dash = dashed ? DASH : pattern.length && longerThan(points, PATTERN_FROM) ? pattern : [];
+    shapes.push({ kind: 'line', points, width, ...(dash.length > 0 && { dash }) });
+  };
 
   switch (e.type) {
     case 'function':

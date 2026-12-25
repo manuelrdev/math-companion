@@ -41,7 +41,7 @@ export const lessons: Record<string, LessonText> = {
     steps: [
       [t`f(-1): \; -1 < 1 \Rightarrow @x:left{-1 + 2} = 1`, 'Compare the input with the border. That picks the rule.', { k: 6, x: -1 }, ['left', 'probe']],
       [t`f(3): \; 3 \ge 1 \Rightarrow @y:right{6 - 3} = 3`, 'The other side uses the other rule. Never use both.', { k: 6, x: 3 }, ['right', 'probe']],
-      [t`f(1) = @y:right{6 - 1} = 5`, 'At the border, the sign $\\ge$ says which rule owns the point: a filled dot. The other rule ends in an open dot.', { k: 6, x: 1 }, ['right', 'probe', 'gap']],
+      [t`f(1) = @y:right{6 - 1} = 5`, 'At the border, the sign $\\ge$ says which rule owns the point: a filled point. The other rule ends in an open one.', { k: 6, x: 1 }, ['right', 'probe', 'gap']],
       [t`@x:left{1 + 2} = @y:right{k - 1} \Rightarrow k = 4`, 'The pieces join when both rules give the same value at the border.', { k: 4, x: 1 }, ['left', 'right']],
       [t`|x| = ${cases(['-x', 'x < 0'], ['x', t`x \ge 0`])}`, 'You already know a piecewise function. The absolute value flips negative inputs and keeps the others.', { k: 4, x: 0 }],
     ],

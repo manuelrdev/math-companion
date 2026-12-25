@@ -1,9 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
+import { paint, type Palette } from './canvasRenderer';
+import { CUES, type CueId } from '../theme/cues';
 import { areaScene, circleScene, roseScene, secantScene } from '../studio/scenes';
 import type { AnimationScene, SceneElement, Vec2, ViewportSpec } from '../types/curriculum';
 import { SceneController } from './controller';
 import { VisualCueBus } from './cueBus';
 import { inkOf, placeLabels } from './labels';
+import { markerOutline } from './markers';
 import { clearLabels, plane } from './planes';
 import { draw, hitTest, morph, riemannSum } from './primitives';
 import { sampleFunction } from './sample';
@@ -276,5 +279,41 @@ describe('studio scenes', () => {
         for (const e of l.elementIds) expect(ids, s.id).toContain(e);
       }
     }
+  });
+});
+
+describe('cues without color', () => {
+  const cues = Object.keys(CUES) as CueId[];
+  it('gives every meaning its own point shape', () => {
+    const shapes = cues.filter((c) => c !== 'neutral').map((c) => JSON.stringify(markerOutline(CUES[c].marker, 5)));
+    expect(new Set(shapes).size).toBe(5);
+  });
+  it('draws lines in the pattern of their cue, and helper lines in one pattern of their own', () => {
+    const dashOf = (cue: CueId, dashed: boolean) => {
+      const s = draw({ id: 'l', cue, type: 'segment', from: [0, 0], to: [1, 1], dashed }, vp).shapes[0]!;
+      return s.kind === 'line' ? s.dash ?? [] : null;
+    };
+    for (const c of cues) expect(dashOf(c, false)).toEqual(CUES[c].dash);
+    expect(new Set(cues.map((c) => String(dashOf(c, true)))).size).toBe(1);
+    expect(cues.map((c) => String(CUES[c].dash))).not.toContain(String(dashOf('input', true)));
+    const short = draw({ id: 'l', cue: 'slope', type: 'segment', from: [0, 0], to: [0.3, 0] }, vp).shapes[0];
+    expect(short, 'a mark in a slope field').not.toHaveProperty('dash');
+  });
+  it('paints closed points as markers and open points as circles', () => {
+    const count = (cue: CueId, style: 'open' | 'closed') => {
+      const calls = { arc: 0, lineTo: 0 };
+      const state: Record<string, unknown> = {};
+      const ctx = new Proxy(state, {
+        get: (t, k: string) => (k in t ? t[k] : () => { if (k === 'arc' || k === 'lineTo') calls[k]++; }),
+        set: (t, k: string, v) => { t[k] = v; return true; },
+      }) as unknown as CanvasRenderingContext2D;
+      const palette = { cues: {} } as Palette;
+      paint(ctx, [800, 600], { lines: [], labels: [] }, [draw({ id: 'p', cue, type: 'point', at: [1, 1], style }, vp)], palette, null);
+      return calls;
+    };
+    expect(count('output', 'closed')).toEqual({ arc: 0, lineTo: 3 });
+    expect(count('slope', 'closed')).toEqual({ arc: 0, lineTo: 2 });
+    expect(count('input', 'closed').arc).toBe(1);
+    for (const c of cues) expect(count(c, 'open')).toEqual({ arc: 1, lineTo: 0 });
   });
 });

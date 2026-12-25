@@ -54,7 +54,7 @@ export const lessons: Record<string, LessonText> = {
   },
   'exact-values': {
     summary: 'You only need three values: $\\frac{1}{2}$, $\\frac{\\sqrt{2}}{2}$ and $\\frac{\\sqrt{3}}{2}$. Symmetry carries them from the first quadrant around the whole circle.',
-    connection: [t`(@x:cos{\cos\theta}, @y:sin{\sin\theta}) = (\pm\cos@A:ref{\theta_r}, \pm\sin@A:ref{\theta_r})`, 'The arm jumps between the sixteen special angles. The dotted rectangle joins the four mirror images that share the same numbers.'],
+    connection: [t`(@x:cos{\cos\theta}, @y:sin{\sin\theta}) = (\pm\cos@A:ref{\theta_r}, \pm\sin@A:ref{\theta_r})`, 'The arm jumps between the sixteen special angles. The rectangle joins the four mirror images that share the same numbers.'],
     steps: [
       [t`\sin: \; \tfrac{\sqrt{0}}{2}, \tfrac{\sqrt{1}}{2}, \tfrac{\sqrt{2}}{2}, \tfrac{\sqrt{3}}{2}, \tfrac{\sqrt{4}}{2}`, 'For 0°, 30°, 45°, 60°, 90°. The cosine reads the list backward.', { k: 2 }, ['sin']],
       [t`@A:ref{\theta_r}`, 'Step 1: find the reference angle.', { k: 7 }, ['ref']],

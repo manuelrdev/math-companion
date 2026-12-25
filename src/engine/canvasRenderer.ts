@@ -1,5 +1,6 @@
 import type { Vec2 } from '../types/curriculum';
 import { CUES, type CueId } from '../theme/cues';
+import { markerOutline } from './markers';
 import { groupOf } from './cueBus';
 import type { Plane } from './planes';
 import type { Drawing } from './primitives';
@@ -103,8 +104,15 @@ export function paint(ctx: CanvasRenderingContext2D, size: Vec2, plane: Plane, d
           ctx.closePath();
           ctx.fill();
         } else {
-          ctx.beginPath();
-          ctx.arc(s.at[0], s.at[1], s.radius + (on ? 1.5 : 0), 0, 2 * Math.PI);
+          const radius = s.radius + (on ? 1.5 : 0);
+          const outline = s.open ? null : markerOutline(CUES[d.cue].marker, radius);
+          if (outline) {
+            trace(ctx, outline.map(([x, y]): Vec2 => [s.at[0] + x, s.at[1] + y]));
+            ctx.closePath();
+          } else {
+            ctx.beginPath();
+            ctx.arc(s.at[0], s.at[1], radius, 0, 2 * Math.PI);
+          }
           if (s.open) {
             ctx.shadowBlur = 0;
             ctx.fillStyle = palette.background;

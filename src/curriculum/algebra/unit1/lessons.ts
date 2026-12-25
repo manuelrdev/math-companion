@@ -6,7 +6,7 @@ export const lessons: Record<string, LessonText> = {
     connection: [t`@x:A{A} \cap @y:B{B} = @m:both{[c, b]}`, 'Slide the ends. The emerald stretch is where the cyan and amber intervals overlap. It is empty when they do not meet.'],
     steps: [
       [t`\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}`, 'Counting numbers sit inside the integers, which sit inside the fractions. Numbers such as $\\sqrt{2}$ and $\\pi$ are not fractions. All of them are real.', { a: -4, b: 2, c: -1 }],
-      [t`@x:A{A = [a, b]} \iff a \le x \le b`, 'A square bracket includes the end, shown as a filled dot. A round bracket leaves it out.', { a: -4, b: 2, c: -1 }, ['A']],
+      [t`@x:A{A = [a, b]} \iff a \le x \le b`, 'A square bracket includes the end, shown as a filled point. A round bracket leaves it out.', { a: -4, b: 2, c: -1 }, ['A']],
       [t`@y:B{B = [c, \infty)} \iff x \ge c`, 'Infinity is a direction, not a number, so it always gets a round bracket.', { a: -4, b: 2, c: -1 }, ['B']],
       [t`@m:both{A \cap B} = \{x : x \in A \textbf{ and } x \in B\}`, 'The intersection keeps points that lie in both. The union $A \\cup B$ keeps points that lie in at least one.', { a: -4, b: 2, c: -1 }, ['both']],
       [t`|a - b|`, 'Distance on the line is the absolute value of a difference. The order of subtraction does not matter.', { a: -4, b: 2, c: 1 }],

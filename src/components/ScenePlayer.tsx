@@ -6,7 +6,9 @@ import { inkOf, placeLabels, type Box } from '../engine/labels';
 import { clearLabels, plane } from '../engine/planes';
 import { draw, hitTest } from '../engine/primitives';
 import { formatNumber, piLabel } from '../engine/ticks';
+import { markerOutline } from '../engine/markers';
 import { Viewport } from '../engine/viewport';
+import { CUES } from '../theme/cues';
 import type { AnimationScene, HandleSpec, ParamSpec, SceneState, Vec2 } from '../types/curriculum';
 import { Formula } from './Formula';
 
@@ -279,6 +281,7 @@ function Handle({ spec, at, view, controller, onGrab }: {
 }) {
   if (!at.every(Number.isFinite)) return null;
   const [x, y] = view.toWorld(at);
+  const outline = markerOutline(CUES[spec.cue].marker, 7);
   const nudge = (e: React.KeyboardEvent) => {
     const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (!by) return;
@@ -293,7 +296,7 @@ function Handle({ spec, at, view, controller, onGrab }: {
       style={{ color: `var(--cue-${spec.cue})` }} onPointerDown={onGrab} onKeyDown={nudge}>
       <circle r={20} className="handle-reach" />
       <circle r={12} className="handle-halo" />
-      <circle r={7} className="handle-dot" />
+      {outline ? <polygon points={outline.map((p) => p.join()).join(' ')} className="handle-dot" /> : <circle r={7} className="handle-dot" />}
     </g>
   );
 }

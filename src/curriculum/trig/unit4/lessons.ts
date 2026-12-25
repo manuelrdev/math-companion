@@ -71,7 +71,7 @@ export const lessons: Record<string, LessonText> = {
   },
   equations: {
     summary: 'First find one angle, then use the circle to find its partner, then add full turns. If the inside is $kx$, the solutions are $k$ times as many.',
-    connection: [t`\sin(@m:wave{k}x) = @y:level{c}`, 'The emerald dots are the solutions between 0 and $2\\pi$: on the wave at the right, and as directions on the circle at the left. Raise $k$ and count them.'],
+    connection: [t`\sin(@m:wave{k}x) = @y:level{c}`, 'The emerald points are the solutions between 0 and $2\\pi$: on the wave at the right, and as directions on the circle at the left. Raise $k$ and count them.'],
     steps: [
       [t`\sin x = @y:level{\tfrac{1}{2}} \Rightarrow @m:sol{x = \tfrac{\pi}{6}, \tfrac{5\pi}{6}}`, 'One solution from the inverse sine, one from the symmetry $\\pi - x$.', { k: 1, c: 0.5 }, ['level', 'sol']],
       [t`x = \tfrac{\pi}{6} + 2\pi n, \quad x = \tfrac{5\pi}{6} + 2\pi n`, 'All solutions, with $n$ any whole number.', { k: 1, c: 0.5 }, ['sol']],

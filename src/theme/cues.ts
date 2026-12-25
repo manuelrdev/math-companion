@@ -1,7 +1,8 @@
 /**
  * Semantic visual cues. A cue means the same thing on the canvas, in a formula
  * and in the text. Colour is never the only signal: each cue also has a stroke
- * pattern and a marker glyph, so it survives colour-vision deficiency and print.
+ * pattern and a marker glyph, so it survives colour-vision deficiency and print. Open points stay round,
+ * because an open circle already means "not included".
  */
 export type CueId = 'input' | 'output' | 'slope' | 'area' | 'alert' | 'neutral';
 
@@ -9,7 +10,7 @@ export interface CueToken {
   meaning: string;
   dark: string;
   light: string;
-  /** Canvas line dash in CSS pixels; empty = solid. */
+  /** Canvas line dash in CSS pixels; empty = solid. Round line ends shorten each gap by the line width. */
   dash: readonly number[];
   marker: 'circle' | 'diamond' | 'triangle' | 'square' | 'cross' | 'none';
 }
@@ -17,9 +18,9 @@ export interface CueToken {
 export const CUES: Record<CueId, CueToken> = {
   input: { meaning: 'Input x, θ', dark: '#6CE4FF', light: '#087AAE', dash: [], marker: 'circle' },
   output: { meaning: 'Output f(x)', dark: '#FDC504', light: '#8B6E1C', dash: [], marker: 'diamond' },
-  slope: { meaning: 'Slope, derivative f′(x)', dark: '#109E79', light: '#055741', dash: [10, 4], marker: 'triangle' },
+  slope: { meaning: 'Slope, derivative f′(x)', dark: '#109E79', light: '#055741', dash: [16, 8], marker: 'triangle' },
   area: { meaning: 'Area, integral', dark: '#A56EE3', light: '#7125B4', dash: [], marker: 'square' },
-  alert: { meaning: 'Discontinuity, asymptote, error', dark: '#FE4617', light: '#9F0404', dash: [4, 4], marker: 'cross' },
+  alert: { meaning: 'Discontinuity, asymptote, error', dark: '#FE4617', light: '#9F0404', dash: [3, 7], marker: 'cross' },
   neutral: { meaning: 'Supporting geometry', dark: '#A7B0BE', light: '#565F6C', dash: [], marker: 'none' },
 };
 

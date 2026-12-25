@@ -44,7 +44,7 @@ Dependencies point downward only. `engine` and `math` import neither React nor T
 
 Formula terms are authored as `\cue{cueId}{termId}{...}`. The typesetter emits an element with that term id. Hovering or stepping lights a set of terms and elements on the scene's `VisualCueBus`, with hover taking priority; the renderer highlights the linked elements, and hovering an element does the reverse.
 
-`cues.ts` also defines a dash pattern and marker glyph per cue, so that color is not the only signal, but the renderer does not draw them yet. Labels and highlighting are the only other signals today. Contrast is at least 4.5:1 on both surfaces, and cue pairs stay separable under simulated protanopia, deuteranopia and tritanopia.
+Color is not the only signal: slope and alert lines have their own dash patterns, and closed points and handles have a marker shape per cue. Input, output and area lines are all solid, so they also rely on labels and highlighting. Contrast is at least 4.5:1 on both surfaces, and cue pairs stay separable under simulated protanopia, deuteranopia and tritanopia.
 
 ## Math
 
