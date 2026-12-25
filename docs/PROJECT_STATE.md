@@ -1,6 +1,6 @@
 # Project state
 
-**Current:** all phases are built. Version 0.3.0 is finished but not released; its checks are in [UPGRADE_STATE.md](UPGRADE_STATE.md).
+**Current:** all phases are built. The checks for version 0.3.0 are in [UPGRADE_STATE.md](UPGRADE_STATE.md).
 
 | Phase | Scope | Status |
 |---|---|---|

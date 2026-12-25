@@ -35,4 +35,4 @@ The brief called this version 0.2.0. That number was already released, so it bec
 | `npm run build` | Clean, apart from a chunk size notice |
 | `npm run screenshots` | 16 images |
 
-Not done: the packaged macOS app was not built or opened for this version.
+The signed macOS app was built and opened. CI builds, tests and signs on macOS, Windows and Linux; the Windows and Linux apps were not opened by hand.
