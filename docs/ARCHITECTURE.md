@@ -1,6 +1,6 @@
 # Architecture
 
-Offline desktop app for Algebra, Trigonometry and Calculus 1. Tauri v2 (Rust, SQLite) hosts a React + TypeScript frontend. Curriculum is compiled into the bundle; the database holds only student data.
+Desktop app that works offline, for Algebra, Trigonometry and Calculus 1. Tauri v2 (Rust, SQLite) hosts a React + TypeScript frontend. Curriculum is compiled into the bundle; the database holds only student data.
 
 ## Source of truth
 
@@ -106,3 +106,12 @@ Strict CSP with no remote origins. External links open in the system browser, li
 - Rust: migrations, constraints, export/import round trip.
 - Playwright: every lesson of every unit, exam flow, review, keyboard navigation, both themes, and formulas that do not fit.
 - CI runs all of this, then builds and tests on macOS, Linux and Windows.
+
+## Updates
+
+The app asks GitHub for the latest version when it starts, unless the student turns that off. It sends nothing about them. There are two paths:
+
+- **Signed:** if `plugins.updater.pubkey` is set and the release has a `latest.json`, `tauri-plugin-updater` downloads the update, checks its signature and installs it.
+- **Unsigned:** otherwise `updater.rs` only compares version numbers, and the app links to the download page. Nothing unverified is ever installed.
+
+Before a signed update, `data_auto_backup` copies the database with `VACUUM INTO`. A plain file copy would miss answers that are still in SQLite's write-ahead log. The five newest backups are kept in `backups/`, next to the database.

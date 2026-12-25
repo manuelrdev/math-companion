@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { VisualCueBus } from '../engine/cueBus';
 import { compile } from '../math/evaluate';
 import { freeVariables } from '../math/ast';
@@ -49,7 +49,7 @@ function Explorer({ build }: { build: (f: (x: number) => number) => StudioScene 
   const [good, setGood] = useState(text);
   const result = useMemo(() => readFunction(text), [text]);
   // The scene keeps the last function that made sense while a new one is typed.
-  if ('f' in result && good !== text) setGood(text);
+  useEffect(() => { if ('f' in result) setGood(text); }, [result, text]);
   const item = useMemo(() => {
     const read = readFunction(good);
     return 'f' in read ? build(read.f) : null;

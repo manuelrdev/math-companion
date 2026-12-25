@@ -51,10 +51,20 @@ Phase 2 results: tsc 0 errors, eslint 0, vitest 295/295, Playwright 19/19 (4 rea
 ## Phase 7 files
 
 - Review and progress: `ReviewView`, `StatsView`, and the review and export commands in `src-tauri/src/db.rs`
-- `.github/workflows/build.yml`: checks, then installers for macOS (universal), Linux and Windows. A `v*` tag also creates a draft release.
+- `.github/workflows/ci.yml`: checks, then installers for macOS (universal), Linux and Windows. `release.yml` repeats that for a `v*` tag and publishes the result.
 - `README.md`
 
+## Version 0.2.0 files
+
+- Rust: `updater.rs` (release check, backup)
+- `src/components/`: `WelcomeView`, `GuideView`, `UpdateButton`, `QuickJump`, `Modal`; `testShell.ts` and `*.test.tsx`
+- `e2e/screens.spec.ts`; `scripts/capture_screenshots.mjs`, `scripts/release_files.mjs`; `docs/screenshots/`
+- `README.md`, `BUILD.md`, `CHANGELOG.md`, `.github/workflows/ci.yml` and `release.yml`
+
 ## Findings to remember
+
+- A new general class name can collide with `.page.wide` and the like. One did, and blanked pages in narrow windows. Check pages at 860 px after touching the top bar.
+- Vite refuses to run two previews of this project at once, so browser tests and screenshots cannot run side by side.
 
 - Playwright's headless WebKit runs at 30 frames per second even when idle. Measure work per frame, not frame gaps.
 - A browser check for clipped formulas must compare `scrollWidth` with `clientWidth`. The rectangle of `.katex` hides the overflow.
@@ -91,16 +101,18 @@ BOOKS_DIR="$HOME/Developer/MATH-BOOKS" npm run e2e
 (cd src-tauri && cargo test && cargo clippy --all-targets -- -D warnings)
 ```
 
-## Final checks (2026-12-25, macOS on Apple silicon)
+## Final checks for 0.2.0 (2026-12-25, macOS on Apple silicon)
 
 | Check | Result |
 |---|---|
 | `npx tsc --noEmit`, `npx eslint .` | 0 errors |
-| `npx vitest run` | 347/347, all 17 units |
-| `npx playwright test` | 55/55: 34 lesson runs and 21 others, 4 of them with real books |
+| `npx vitest run` | 379/379, all 17 units |
+| `npx playwright test` | 59/59: 34 lesson runs and 25 others, 4 of them with real books |
 | `cargo check`, `cargo clippy` | 0 errors |
-| `cargo test` | 14/14 |
+| `cargo test` | 18/18, and the live GitHub check (`cargo test -- --ignored`) |
 | `npm run build` | Clean, apart from a chunk size notice |
-| Packaged app | Built, disk image verified, opened by hand |
+| `npm run screenshots` | 15 images |
+| Real macOS app | Opens on the welcome screen; without a key it compares versions with GitHub |
+| Self-update, with a throwaway key and a local server | 0.1.9 backed up its data, installed 0.2.1 and restarted; a tampered download was refused |
 
-Windows and Linux are built and tested only by CI. The installers are not signed.
+Windows and Linux are built and tested only by CI. No signing key for updates is set up yet, so the app links to the download page.

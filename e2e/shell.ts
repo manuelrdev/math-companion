@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
 
 /** A working stand-in for the desktop shell that remembers study data in memory. The Rust commands have their own tests. */
-export async function shell(page: Page, { theme = 'dark', drawer = false, sidebar = false, dueNow = false } = {}) {
-  await page.addInitScript(({ theme, drawer, sidebar, dueNow }) => {
+export async function shell(page: Page, { theme = 'dark', drawer = false, sidebar = false, dueNow = false, welcomeSeen = true } = {}) {
+  await page.addInitScript(({ theme, drawer, sidebar, dueNow, welcomeSeen }) => {
     type Row = Record<string, unknown>;
     const w = window as unknown as Record<string, unknown>;
     let next = 1;
@@ -12,7 +12,13 @@ export async function shell(page: Page, { theme = 'dark', drawer = false, sideba
     const exams: Row[] = [];
     const skills = new Map<string, Row>();
     const commands: Record<string, (a: Row) => unknown> = {
-      settings_get: () => ({ theme, booksDir: '/books', sidebarOpen: sidebar, drawerOpen: drawer }),
+      'plugin:app|version': () => '0.2.0',
+      'plugin:updater|check': () => Promise.reject(new Error('not signed')),
+      github_check_release: () => ({
+        currentVersion: '0.2.0', latestVersion: '9.0.0', available: true, notes: 'Example release notes:\n- A new lesson\n- Smoother graphs', publishedAt: '2027-01-20T12:00:00Z',
+        releaseUrl: 'https://github.com/manuelrdev/math-companion/releases', canAutoInstall: false,
+      }),
+      settings_get: () => ({ theme, booksDir: '/books', sidebarOpen: sidebar, drawerOpen: drawer, welcomeSeen, autoCheckUpdates: false }),
       progress_list: () => [...progress.values()],
       lesson_open: (a) => { progress.set(a.lessonId as string, progress.get(a.lessonId as string) ?? { ...a, stage: 1, startedAt: 1, completedAt: null, lastOpenedAt: 1 }); },
       lesson_advance: (a) => {
@@ -37,5 +43,5 @@ export async function shell(page: Page, { theme = 'dark', drawer = false, sideba
     w.__calls = { attempts, exams, progress, notes };
     w.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener() {} };
     w.__TAURI_INTERNALS__ = { transformCallback: () => next++, invoke: (cmd: string, a: Row) => Promise.resolve(commands[cmd]?.(a ?? {}) ?? null) };
-  }, { theme, drawer, sidebar, dueNow });
+  }, { theme, drawer, sidebar, dueNow, welcomeSeen });
 }

@@ -1,6 +1,6 @@
 [package]
 name = "math-companion"
-version = "0.1.2"
+version = "0.2.0"
 description = "Offline visual learning app for Algebra, Trigonometry and Calculus 1"
 license = "MIT"
 edition = "2024"
@@ -14,12 +14,18 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2.8.1", features = [] }
 
 [dependencies]
+# The same TLS setup as the updater plugin, so only one is compiled in.
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider", "system-proxy"] }
 rusqlite = { version = "0.44.0", features = ["bundled"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+semver = "1"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 tauri = { version = "2.13.1", features = [] }
 tauri-plugin-dialog = "2.9.0"
 tauri-plugin-opener = "2.7.3"
+tauri-plugin-process = "2"
+tauri-plugin-updater = "2"
 thiserror = "2.0.24"
 
 [dev-dependencies]

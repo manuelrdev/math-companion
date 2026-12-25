@@ -1,26 +1,38 @@
 import { useEffect, useState } from 'react';
 import { BOOKS } from '../curriculum/books';
 import { api, type BookStatus, type Theme } from '../platform/api';
+import { href } from '../platform/route';
 import { errorText, run, useApp } from '../platform/store';
 
 const THEMES: readonly [Theme, string][] = [['dark', 'Dark'], ['light', 'Light'], ['system', 'Match system']];
 
+export function ThemeChoice() {
+  const theme = useApp((s) => s.settings.theme);
+  const setSetting = useApp((s) => s.setSetting);
+  return (
+    <fieldset className="choices">
+      <legend className="sr-only">Theme</legend>
+      {THEMES.map(([id, label]) => (
+        <label key={id}>
+          <input type="radio" name="theme" checked={theme === id} onChange={() => run(() => setSetting('theme', id))} />{label}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
 export function SettingsView() {
-  const { theme, booksDir } = useApp((s) => s.settings);
-  const { setSetting, dataReplaced, notify } = useApp.getState();
+  const { booksDir, autoCheckUpdates } = useApp((s) => s.settings);
+  const checking = useApp((s) => s.update.status === 'checking');
+  const { setSetting, dataReplaced, notify, checkForUpdates } = useApp.getState();
+  const [version, setVersion] = useState('');
+  useEffect(() => run(async () => setVersion(await api.appVersion())), []);
   return (
     <div className="page">
       <h1>Settings</h1>
       <section>
         <h2>Appearance</h2>
-        <fieldset className="choices">
-          <legend className="sr-only">Theme</legend>
-          {THEMES.map(([id, label]) => (
-            <label key={id}>
-              <input type="radio" name="theme" checked={theme === id} onChange={() => run(() => setSetting('theme', id))} />{label}
-            </label>
-          ))}
-        </fieldset>
+        <ThemeChoice />
       </section>
       <section>
         <h2>Books folder</h2>
@@ -43,6 +55,22 @@ export function SettingsView() {
             await dataReplaced();
             notify('info', 'Progress imported.');
           })}>Import progress</button>
+        </div>
+      </section>
+      <section>
+        <h2>Updates</h2>
+        {version && <p>You have version {version}.</p>}
+        <label className="check">
+          <input type="checkbox" checked={autoCheckUpdates} onChange={(e) => run(() => setSetting('autoCheckUpdates', e.target.checked))} />Look for a new version when the app starts
+        </label>
+        <p className="muted">This asks GitHub for the latest version number. Your progress and notes are never sent.</p>
+        <div className="row"><button disabled={checking} onClick={() => run(() => checkForUpdates())}>Check now</button></div>
+      </section>
+      <section>
+        <h2>Help</h2>
+        <div className="row">
+          <a className="button" href={href.guide}>Study guide</a>
+          <a className="button" href={href.welcome}>Welcome screen</a>
         </div>
       </section>
     </div>

@@ -1,10 +1,23 @@
+import { getVersion } from '@tauri-apps/api/app';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { ask, open, save } from '@tauri-apps/plugin-dialog';
 import { openUrl } from '@tauri-apps/plugin-opener';
+import { relaunch } from '@tauri-apps/plugin-process';
+import { check, type Update } from '@tauri-apps/plugin-updater';
+import type { SubjectId } from '../types/curriculum';
 
 export type Theme = 'dark' | 'light' | 'system';
-export interface Settings { theme: Theme; booksDir: string | null; sidebarOpen: boolean; drawerOpen: boolean }
+export interface Settings {
+  theme: Theme; booksDir: string | null; sidebarOpen: boolean; drawerOpen: boolean;
+  welcomeSeen: boolean; preferredSubject: SubjectId | null; autoCheckUpdates: boolean;
+}
+export interface ReleaseInfo {
+  currentVersion: string; latestVersion: string; available: boolean; notes: string; publishedAt: string | null; releaseUrl: string;
+  /** False when the app can only open the download page. */
+  canAutoInstall: boolean;
+}
+export interface UpdateProgress { phase: 'backing-up' | 'downloading' | 'installing' | 'restarting'; downloaded: number; total: number | null }
 export interface LessonProgress {
   lessonId: string; unitId: string; stage: number; startedAt: number; completedAt: number | null; lastOpenedAt: number;
 }
@@ -24,6 +37,9 @@ export interface DayActivity { day: string; answered: number; correct: number; m
 export interface Note { id: number; lessonId: string; body: string; videoId: string | null; videoSeconds: number | null; createdAt: number; updatedAt: number }
 export interface BookStatus { id: string; fileName: string | null; problem: string | null }
 export interface ReaderTarget { bookId: string; page: number }
+
+/** The signed update found by the last check, ready to install. */
+let pending: Update | null = null;
 
 const JSON_FILTER = [{ name: 'Math Companion progress', extensions: ['json'] }];
 
@@ -62,6 +78,38 @@ export const api = {
 
   openLink: (url: string) => openUrl(url),
   pickFolder: () => open({ directory: true, title: 'Choose your books folder' }),
+
+  appVersion: () => getVersion(),
+  async checkForUpdate(): Promise<ReleaseInfo> {
+    pending = null;
+    try {
+      pending = await check();
+    } catch {
+      // No signing key, or no signed files in the latest release: compare version numbers only.
+      return invoke<ReleaseInfo>('github_check_release');
+    }
+    const [currentVersion, releaseUrl] = await Promise.all([getVersion(), invoke<string>('github_releases_url')]);
+    return {
+      currentVersion, releaseUrl, latestVersion: pending?.version ?? currentVersion, available: pending !== null,
+      notes: pending?.body ?? '', publishedAt: pending?.date ?? null, canAutoInstall: true,
+    };
+  },
+  /** Backs up the student's data, installs the update found by the last check, and restarts. */
+  async installUpdate(onProgress: (p: UpdateProgress) => void) {
+    if (!pending) throw new Error('Check for updates again first.');
+    let downloaded = 0;
+    let total: number | null = null;
+    const tell = (phase: UpdateProgress['phase']) => onProgress({ phase, downloaded, total });
+    tell('backing-up');
+    await invoke<string>('data_auto_backup');
+    await pending.downloadAndInstall((e) => {
+      if (e.event === 'Started') total = e.data.contentLength ?? null;
+      if (e.event === 'Progress') downloaded += e.data.chunkLength;
+      tell(e.event === 'Finished' ? 'installing' : 'downloading');
+    });
+    tell('restarting');
+    await relaunch();
+  },
 
   /** Resolves to false if the student cancels. */
   async exportData() {

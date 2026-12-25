@@ -1,6 +1,7 @@
 mod books;
 mod db;
 mod error;
+mod updater;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
@@ -191,10 +192,17 @@ fn open_database(dir: &Path) -> Result<Connection> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    let context = tauri::generate_context!();
+    // Without a signing key nothing can be verified, so the app then only links to the download page.
+    let signed = context.config().plugins.0.get("updater").and_then(|u| u["pubkey"].as_str()).is_some_and(|k| !k.is_empty());
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
-        .setup(|app| {
+        .plugin(tauri_plugin_process::init())
+        .setup(move |app| {
+            if signed {
+                app.handle().plugin(tauri_plugin_updater::Builder::new().build())?;
+            }
             // The override lets tests run the real app without touching student data.
             let dir = match std::env::var_os("MATH_COMPANION_DATA_DIR") {
                 Some(dir) => dir.into(),
@@ -228,7 +236,10 @@ pub fn run() {
             book_read,
             book_open_external,
             reader_open,
+            updater::github_releases_url,
+            updater::github_check_release,
+            updater::data_auto_backup,
         ])
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("failed to start Math Companion");
 }

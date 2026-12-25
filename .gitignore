@@ -11,3 +11,12 @@ public/pdfjs/
 src-tauri/gen/
 test-results/
 playwright-report/
+# Student data and backups
+*.db
+*.db-shm
+*.db-wal
+# The key that signs updates must never be committed
+*.key
+*.key.pub
+/release/
+/release-notes.md

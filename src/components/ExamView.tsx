@@ -1,4 +1,4 @@
-import { use, useEffect, useMemo, useState } from 'react';
+import { use, useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
 import { findBook } from '../curriculum/books';
 import { loadUnit } from '../curriculum/load';
@@ -116,8 +116,15 @@ function Running({ content, items, exam }: { content: Unit; items: Exercise[]; e
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, [exam.limitMs]);
-  // Time is up: hand in whatever is there, once.
-  useEffect(() => { if (expired && !saving) submit(); });  
+  // Time is up: hand in whatever is there, once, even if this view mounts when time has already run out.
+  const handedIn = useRef(false);
+  const latest = useRef(submit);
+  useEffect(() => { latest.current = submit; });
+  useEffect(() => {
+    if (!expired || saving || handedIn.current) return;
+    handedIn.current = true;
+    latest.current();
+  }, [expired, saving]);
 
   const blank = items.flatMap((_, i) => (isBlank(exam.answers[i]) ? [i + 1] : []));
   const unread = items.flatMap((e, i) => (unreadable(e, exam.answers[i]) ? [i + 1] : []));

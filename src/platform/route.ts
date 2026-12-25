@@ -3,6 +3,8 @@ import { findLesson, findUnit, type LessonOutline, type UnitOutline } from '../c
 
 export type Route =
   | { view: 'home' }
+  | { view: 'welcome' }
+  | { view: 'guide' }
   | { view: 'settings' }
   | { view: 'studio' }
   | { view: 'review' }
@@ -13,9 +15,12 @@ export type Route =
 
 export type Stage = 1 | 2 | 3 | 4;
 
+const PLAIN = ['welcome', 'guide', 'settings', 'studio', 'review', 'stats'] as const;
+
 export function parseRoute(hash: string): Route {
   const [, view, id = '', part] = hash.split('/');
-  if (view === 'settings' || view === 'studio' || view === 'review' || view === 'stats') return { view };
+  const plain = PLAIN.find((v) => v === view);
+  if (plain) return { view: plain };
   const unit = view === 'unit' || view === 'test' ? findUnit(id) : undefined;
   if (unit) return { view: view === 'test' ? 'test' : 'unit', unit };
   const hit = view === 'lesson' ? findLesson(id) : undefined;
@@ -25,6 +30,8 @@ export function parseRoute(hash: string): Route {
 
 export const href = {
   home: '#/',
+  welcome: '#/welcome',
+  guide: '#/guide',
   settings: '#/settings',
   studio: '#/studio',
   unit: (id: string) => `#/unit/${id}`,

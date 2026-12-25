@@ -23,7 +23,8 @@ const TABLES: &[&str] = &[
     "notes",
     "study_sessions",
 ];
-const SETTINGS: &[&str] = &["theme", "booksDir", "sidebarOpen", "drawerOpen"];
+const SETTINGS: &[&str] =
+    &["theme", "booksDir", "sidebarOpen", "drawerOpen", "welcomeSeen", "preferredSubject", "autoCheckUpdates"];
 /// Settings that describe this computer, not the student. Never exported or replaced.
 const LOCAL_SETTING: &str = "booksDir";
 
@@ -53,7 +54,7 @@ fn schema_version(conn: &Connection) -> Result<usize> {
     Ok(conn.query_row("PRAGMA user_version", [], |r| r.get::<_, i64>(0))? as usize)
 }
 
-fn now() -> i64 {
+pub fn now() -> i64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64)
 }
 
@@ -662,6 +663,10 @@ mod tests {
         set_setting(&conn, "theme", &json!("light")).unwrap();
         assert_eq!(setting(&conn, "theme").unwrap(), Some(json!("light")));
         assert_eq!(setting(&conn, "booksDir").unwrap(), None);
+        for (key, value) in [("welcomeSeen", json!(true)), ("preferredSubject", json!("trig")), ("autoCheckUpdates", json!(false))] {
+            set_setting(&conn, key, &value).unwrap();
+            assert_eq!(settings(&conn).unwrap()[key], value);
+        }
         assert!(set_setting(&conn, "nope", &json!(1)).is_err());
     }
 

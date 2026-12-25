@@ -1,43 +1,59 @@
-import { findLesson, SUBJECTS, UNITS } from '../curriculum/outline';
+import { findLesson, firstLesson, LESSON_COUNT, SUBJECTS, UNITS } from '../curriculum/outline';
 import { REVIEW_MINUTES, reviewQueue } from '../curriculum/review';
 import { href } from '../platform/route';
 import { useApp } from '../platform/store';
+import { MasteryBar } from './MasteryBar';
 import { ProgressRing } from './ProgressRing';
 
 export function Home() {
   const progress = useApp((s) => s.progress);
   const skills = useApp((s) => s.skills);
+  const { booksDir, preferredSubject } = useApp((s) => s.settings);
   const due = reviewQueue(skills, Date.now()).length;
-  const booksDir = useApp((s) => s.settings.booksDir);
   const last = progress[0] && findLesson(progress[0].lessonId);
+  const next = last?.lesson ?? firstLesson(preferredSubject ?? 'algebra');
+  const completed = new Set(progress.filter((p) => p.completedAt !== null).map((p) => p.lessonId));
+  const subjects = [...SUBJECTS].sort((a, b) => Number(b.id === preferredSubject) - Number(a.id === preferredSubject));
   return (
-    <div className="page wide">
-      <h1>{last ? 'Continue studying' : 'Choose a unit to begin'}</h1>
-      {last && (
-        <a className="resume" href={href.lesson(last.lesson.id)}>
-          <strong>{last.lesson.title}</strong>
-          <span>{last.unit.title}</span>
+    <div className="page wide home">
+      <h1>{last ? 'Welcome back' : 'Ready to start'}</h1>
+      {completed.size > 0 && <p className="lead">{completed.size} of {LESSON_COUNT} lessons completed</p>}
+      <div className="cards">
+        <a className="card action main-action" href={href.lesson(next.id)}>
+          <small>{last ? 'Continue' : 'First lesson'}</small>
+          <strong>{next.title}</strong>
+          <span>{findLesson(next.id)!.unit.title}</span>
         </a>
-      )}
-      {due > 0 && (
-        <a className="resume review" href={href.review}>
-          <strong>Spiral review</strong>
-          <span>{due} {due === 1 ? 'skill' : 'skills'} due, up to {REVIEW_MINUTES} minutes</span>
+        <a className="card action" data-due={due > 0 || undefined} href={href.review}>
+          <small>Spiral review</small>
+          <strong>{due > 0 ? `${due} ${due === 1 ? 'skill' : 'skills'} due` : 'Nothing due'}</strong>
+          <span>{due > 0 ? `Up to ${REVIEW_MINUTES} minutes` : completed.size ? 'Finished lessons come back here' : 'Starts the day after your first finished lesson'}</span>
         </a>
-      )}
+        <a className="card action" href={href.guide}>
+          <small>How it works</small>
+          <strong>Study guide</strong>
+          <span>The five steps, typing math, shortcuts</span>
+        </a>
+      </div>
       {!booksDir && (
         <p className="callout">Your textbooks can open at the exact page for each unit. <a href={href.settings}>Choose your books folder</a></p>
       )}
       <div className="subjects">
-        {SUBJECTS.map((subject) => {
+        {subjects.map((subject) => {
           const units = UNITS.filter((u) => u.subject === subject.id);
           return (
             <section key={subject.id}>
               <h2>{subject.title} <ProgressRing units={units} /></h2>
+              <MasteryBar named label={subject.title} lessonIds={units.flatMap((u) => u.lessons.map((l) => l.id))} />
               <ol>
-                {units.map((u) => (
-                  <li key={u.id}><a href={href.unit(u.id)}><span>{u.title}</span><small>{u.lessons.length} lessons</small></a></li>
-                ))}
+                {units.map((u) => {
+                  const done = u.lessons.filter((l) => completed.has(l.id)).length;
+                  return (
+                    <li key={u.id}>
+                      <a href={href.unit(u.id)}><span>{u.title}</span><small>{done ? `${done} of ${u.lessons.length} lessons` : `${u.lessons.length} lessons`}</small></a>
+                    </li>
+                  );
+                })}
               </ol>
             </section>
           );

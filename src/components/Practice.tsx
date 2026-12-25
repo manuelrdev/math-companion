@@ -1,4 +1,4 @@
-import { use, useCallback, useEffect, useState } from 'react';
+import { use, useCallback, useEffect, useRef, useState } from 'react';
 import { loadUnit, unitOf } from '../curriculum/load';
 import { api, type Attempt, type ExerciseResult } from '../platform/api';
 import { run, useApp } from '../platform/store';
@@ -15,19 +15,31 @@ const TIERS = [
 /** A lesson is complete once this many of its 13 problems were last answered correctly. */
 const ENOUGH = 10;
 
+const countSolved = (results: ReadonlyMap<string, ExerciseResult>) => [...results.values()].filter((r) => r.correct && r.hintsUsed < 3).length;
+
 export function Practice({ lesson }: { lesson: Lesson }) {
   const { generators } = use(loadUnit(unitOf(lesson.id)));
   const tiers = [lesson.exercises.tier1, lesson.exercises.tier2, lesson.exercises.tier3] as const;
   const [at, setAt] = useState<readonly [tier: number, item: number]>([0, 0]);
   const [variant, setVariant] = useState<Exercise | null>(null);
   const [results, setResults] = useState<ReadonlyMap<string, ExerciseResult>>(new Map());
+  // The newest results, also for an answer that arrives before the next render.
+  const newest = useRef(results);
+  const [scratchOpen, setScratchOpen] = useState(false);
+  /** One page per problem, so nothing carries over into the no-notes problems. */
+  const [scratch, setScratch] = useState<Record<string, string>>({});
   const [picture, setPicture] = useState(false);
   const completed = useApp((s) => s.progress.some((p) => p.lessonId === lesson.id && p.completedAt !== null));
   const [tier, item] = at;
   const curated: Exercise = tiers[tier]![item]!;
   const exercise = variant ?? curated;
+  const page = `${exercise.id}#${exercise.seed ?? ''}`;
 
-  useEffect(() => run(async () => setResults(new Map((await api.lessonResults(lesson.id)).map((r) => [r.exerciseId, r])))), [lesson]);
+  const show = useCallback((next: ReadonlyMap<string, ExerciseResult>) => { newest.current = next; setResults(next); }, []);
+  useEffect(() => run(async () => {
+    const saved = await api.lessonResults(lesson.id);
+    show(new Map([...saved.map((r) => [r.exerciseId, r] as const), ...newest.current]));
+  }), [lesson, show]);
   useEffect(() => {
     useApp.setState({ notesLocked: tier === 2 });
     return () => useApp.setState({ notesLocked: false });
@@ -37,16 +49,14 @@ export function Practice({ lesson }: { lesson: Lesson }) {
   const record = useCallback((a: Attempt) => run(async () => {
     await api.addAttempt(a, 'lesson');
     if (a.seed === null) {
-      const next = new Map(results).set(a.exerciseId, a);
-      setResults(next);
-      const right = [...next.values()].filter((r) => r.correct && r.hintsUsed < 3).length;
-      if (right >= ENOUGH && !completed) {
+      show(new Map(newest.current).set(a.exerciseId, a));
+      if (countSolved(newest.current) >= ENOUGH && !completed) {
         await api.advanceLesson(lesson.id, 4, true, lesson.skillIds);
         useApp.getState().notify('info', `Lesson complete: ${lesson.title}. It will come back for review tomorrow.`);
       }
     }
     await useApp.getState().loadProgress();
-  }), [results, completed, lesson]);
+  }), [completed, lesson, show]);
 
   const similar = () => {
     const g = generators.find((x) => x.id === curated.generatorId)!;
@@ -56,7 +66,7 @@ export function Practice({ lesson }: { lesson: Lesson }) {
       if (next.prompt !== exercise.prompt || k > 20) { setVariant(next); return; }
     }
   };
-  const solved = [...results.values()].filter((r) => r.correct && r.hintsUsed < 3).length;
+  const solved = Math.min(ENOUGH, countSolved(results));
   const last = tier === 2 && item === 2;
 
   return (
@@ -77,19 +87,34 @@ export function Practice({ lesson }: { lesson: Lesson }) {
             </div>
           </section>
         ))}
-        <p className="muted small">{completed ? 'Lesson complete.' : `${solved} of ${ENOUGH} solved to complete this lesson.`}</p>
+        <div className="meter">
+          {!completed && <progress max={ENOUGH} value={solved} aria-label="Problems solved" />}
+          <p className="muted small">{completed ? 'Lesson complete. It comes back in your reviews.' : `${solved} of ${ENOUGH} solved to complete this lesson.`}</p>
+        </div>
       </nav>
       <section className="problem">
         <h2>{TIERS[tier]![0]}, problem {item + 1}{variant && ' (new version)'}</h2>
         <p className="muted">{TIERS[tier]![1]}</p>
-        <ExerciseRunner key={`${exercise.id}#${exercise.seed ?? ''}`} exercise={exercise} onAttempt={record} />
+        <ExerciseRunner key={page} exercise={exercise} onAttempt={record} />
         <div className="row">
           {curated.generatorId && <button onClick={similar}>Generate similar problem</button>}
           {variant && <button onClick={() => setVariant(null)}>Back to the original</button>}
+          <button aria-expanded={scratchOpen} onClick={() => setScratchOpen(!scratchOpen)}>{scratchOpen ? 'Hide scratchpad' : 'Scratchpad'}</button>
           {tier === 0 && <button aria-expanded={picture} onClick={() => setPicture(!picture)}>{picture ? 'Hide' : 'Show'} the animation</button>}
           <span className="spacer" />
           {!last && <button onClick={() => (item + 1 < tiers[tier]!.length ? open(tier, item + 1) : open(tier + 1, 0))}>Next problem</button>}
         </div>
+        {scratchOpen && (
+          <div className="scratchpad">
+            <div className="row">
+              <label htmlFor="scratch">Scratchpad for this problem</label>
+              <span className="spacer" />
+              <button disabled={!scratch[page]} onClick={() => setScratch({ ...scratch, [page]: '' })}>Clear</button>
+            </div>
+            <textarea id="scratch" rows={5} aria-describedby="scratch-help" value={scratch[page] ?? ''} onChange={(e) => setScratch({ ...scratch, [page]: e.target.value })} />
+            <small id="scratch-help">Not graded, and not saved when you leave this lesson. Use Notes for anything you want to keep.</small>
+          </div>
+        )}
         {tier === 0 && picture && <ScenePlayer scene={lesson.scene} />}
       </section>
     </div>

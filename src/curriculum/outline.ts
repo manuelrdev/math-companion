@@ -196,6 +196,10 @@ export const UNITS: readonly UnitOutline[] = [
   ]),
 ];
 
+/** For text that mentions the size of the course. */
+export const LESSON_COUNT = UNITS.reduce((n, u) => n + u.lessons.length, 0);
+export const firstLesson = (id: SubjectId) => UNITS.find((u) => u.subject === id)!.lessons[0]!;
+
 const unitsById = new Map<string, UnitOutline>(UNITS.map((u) => [u.id, u]));
 const lessonsById = new Map(UNITS.flatMap((u) => u.lessons.map((l) => [l.id as string, { unit: u, lesson: l }] as const)));
 

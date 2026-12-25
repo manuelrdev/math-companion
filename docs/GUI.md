@@ -47,21 +47,36 @@ The lessons are **data, not screens**. One lesson screen shows all 96 lessons, s
 | [Navigation.tsx](../src/components/Navigation.tsx) | The sidebar: three subjects, 17 units, their lessons and unit tests. |
 | [ProgressRing.tsx](../src/components/ProgressRing.tsx) | The small ring showing the share of lessons completed. |
 | [Notice.tsx](../src/components/Notice.tsx) | Messages at the bottom, such as "Progress exported" or an error. |
+| [Modal.tsx](../src/components/Modal.tsx) | The frame for dialogs. `Esc` closes it, and the keyboard focus goes back to where it was. |
 | [Boundary.tsx](../src/components/Boundary.tsx) | If one screen fails, shows the error and a reload button instead of a blank window. |
 
 ## 3. Screens
 
+The screenshots use sample data. `npm run build && npm run screenshots` takes them again.
+
+### Welcome
+
+[WelcomeView.tsx](../src/components/WelcomeView.tsx). Appears the first time the app starts. Explains how lessons work, then lets you choose a subject, a theme and your books folder. You can skip it, and open it again from Settings.
+
+![Welcome screen](screenshots/01-welcome.png)
+
+### Study guide
+
+[GuideView.tsx](../src/components/GuideView.tsx). How to use the five stages, what the colors and shapes mean, how to type math with a box to try it in, and the keyboard shortcuts. A test checks that the app can read every example.
+
+![Study guide](screenshots/04-step-guide.png)
+
 ### Home
 
-[Home.tsx](../src/components/Home.tsx). Offers the last lesson you opened, the review if anything is due, and all units.
+[Home.tsx](../src/components/Home.tsx). Offers your next lesson, the review and the study guide, then all units with the number of lessons you have completed. The subject you chose on the welcome screen comes first.
 
-![Home screen](images/home.png)
+![Home screen](screenshots/02-dashboard.png)
 
 ### Unit
 
 [UnitView.tsx](../src/components/UnitView.tsx). Lists the lessons with their status and mastery, then the unit test. [MasteryBar.tsx](../src/components/MasteryBar.tsx) draws the bars.
 
-![Unit screen with the References panel](images/unit.png)
+![Unit screen with the References panel](screenshots/08-unit.png)
 
 ### Lesson
 
@@ -69,47 +84,48 @@ The lessons are **data, not screens**. One lesson screen shows all 96 lessons, s
 
 **See it.** The picture with all its controls, next to a formula. Point at a colored term to light up its part of the picture, or the other way round.
 
-![See it](images/lesson-1-see-it.png)
+![See it](screenshots/03-visual-lab.png)
 
 **Understand it.** The idea in numbered steps. Each step moves the picture to match. Below are the common mistakes: wrong, right, why, and a case that proves it.
 
-![Understand it](images/lesson-2-understand-it.png)
+![Understand it](screenshots/09-understand-it.png)
 
 **Worked examples.** Basic, intermediate and exam level. Steps appear one at a time, each with "Why this step?", and the picture grows along.
 
-![Worked examples](images/lesson-3-worked-examples.png)
+![Worked examples](screenshots/10-worked-examples.png)
 
 **Practice.** [Practice.tsx](../src/components/Practice.tsx) shows 13 problems: 4 warm-up, 6 core and 3 without notes.
 
-![Practice](images/lesson-4-practice.png)
+![Practice](screenshots/05-practice-scratchpad.png)
 
 - [ExerciseRunner.tsx](../src/components/ExerciseRunner.tsx) runs one problem. Help comes in three steps: hint, first step, full solution.
 - [AnswerInput.tsx](../src/components/AnswerInput.tsx) picks the right kind of answer box: typed math, multiple choice, or putting the steps of a proof in order.
 - **Generate similar problem** makes a new version with other numbers. It appears only on problems that have one.
 - The lesson is complete once 10 of the 13 were last answered correctly without opening the solution.
 - During the no-notes problems, the side panel is locked.
+- **Scratchpad** is a page for rough work, one per problem. It is not graded, and it is gone when you leave the lesson.
 
 ### Unit test
 
 [ExamView.tsx](../src/components/ExamView.tsx). 17 to 20 mixed problems, depending on the unit, timed or not, with the side panel locked. You can visit other screens without losing your answers, but closing the app discards an unfinished test. When time runs out, it hands in what is there.
 
-![Unit test](images/unit-test.png)
+![Unit test](screenshots/11-unit-test.png)
 
 The report gives a score, a study plan and the solution to every problem. [diagnose.ts](../src/curriculum/diagnose.ts) builds the plan. It lists only lessons with weak skills, worst first, each with book pages and a lecture.
 
-![Unit test report](images/unit-test-report.png)
+![Unit test report](screenshots/12-test-report.png)
 
 ### Spiral review
 
 [ReviewView.tsx](../src/components/ReviewView.tsx). Up to 10 new problems, about 15 minutes, from lessons you have completed. [review.ts](../src/curriculum/review.ts) picks the most overdue skills and mixes units. A skill you get right comes back after 1 day, then 4 days, then at growing intervals. A missed one starts over the next day.
 
-![Spiral review before any lesson is complete](images/review.png)
+![Spiral review with two skills due](screenshots/13-review.png)
 
 ### Progress
 
-[StatsView.tsx](../src/components/StatsView.tsx). Problems answered, share correct, study time and days in a row, with a chart of the last 28 days. Below, each unit's completed lessons, mastery and best test. The screenshot shows it before any practice, so the chart is not there yet.
+[StatsView.tsx](../src/components/StatsView.tsx). Problems answered, share correct, study time and days in a row, with a chart of the last 28 days. Below, each unit's completed lessons, mastery and best test.
 
-![Progress](images/progress.png)
+![Progress](screenshots/14-progress.png)
 
 [useStudySession.ts](../src/components/useStudySession.ts) measures study time, only while the window is visible.
 
@@ -117,13 +133,23 @@ The report gives a score, a study plan and the solution to every problem. [diagn
 
 [Studio.tsx](../src/components/Studio.tsx) and [scenes.ts](../src/studio/scenes.ts). Free exploration: secant to tangent and area under a curve with your own function, the unit circle, polar roses, and a tool that checks whether two expressions are equal.
 
-![Studio](images/studio.png)
+![Studio](screenshots/06-studio-light.png)
 
 ### Settings
 
-[SettingsView.tsx](../src/components/SettingsView.tsx). Theme, books folder with the list of books found, and export or import of your progress. Importing replaces everything, so it asks first.
+[SettingsView.tsx](../src/components/SettingsView.tsx). Theme, books folder with the list of books found, export or import of your progress, and whether to look for updates. Importing replaces everything, so it asks first.
 
-![Settings](images/settings.png)
+![Settings](screenshots/15-settings.png)
+
+### Updates
+
+[UpdateButton.tsx](../src/components/UpdateButton.tsx), in the top bar. Shows whether GitHub has a newer version and what changed. If releases are signed, it backs up your data, installs the update and restarts; otherwise it opens the download page. [BUILD.md](../BUILD.md) explains signing.
+
+![Updates, with an example release](screenshots/07-github-updater.png)
+
+### Jump to a lesson
+
+[QuickJump.tsx](../src/components/QuickJump.tsx), with `Ctrl` or `⌘` + `K`. Searches lesson titles, topics and units.
 
 ## 4. The side panel
 
@@ -261,6 +287,7 @@ All other styling is in [styles.css](../src/styles.css). Lesson layouts respond 
 | Arrow keys | On a drag handle | Move it; hold `Shift` for small moves |
 | `H` | Practice, Review | Next hint |
 | `Enter` | Answer box | Check; in a test, go to the next problem |
+| `Ctrl` or `⌘` + `K` | Everywhere except the reader | Jump to a lesson |
 | `Ctrl` or `⌘` + `B` | Everywhere except the reader | Show or hide the sidebar |
 | `Ctrl` or `⌘` + `J` | Everywhere except the reader | Show or hide the side panel |
 | `←` `→` `+` `−` | Book reader | Turn pages, zoom |
@@ -275,6 +302,7 @@ Screens never touch the database. They call [api.ts](../src/platform/api.ts), wh
 |---|---|
 | [lib.rs](../src-tauri/src/lib.rs) | The commands the interface can call, and the reader window |
 | [db.rs](../src-tauri/src/db.rs) | Settings, progress, attempts, mastery, review dates, notes, export and import |
+| [updater.rs](../src-tauri/src/updater.rs) | Asks GitHub for the latest version, and backs up the data before an update |
 | [books.rs](../src-tauri/src/books.rs) | Finds the PDFs and reads parts of them |
 
 Everything stays in one file on the student's computer.
@@ -287,6 +315,8 @@ Everything stays in one file on the student's computer.
 | [learn.spec.ts](../e2e/learn.spec.ts) | A student finishes a lesson, reviews it, and takes a test |
 | [app.spec.ts](../e2e/app.spec.ts) | Main screens in both themes, and the book reader |
 | [studio.spec.ts](../e2e/studio.spec.ts) | Playback, dragging, zoom, keyboard and drawing speed |
+| [screens.spec.ts](../e2e/screens.spec.ts) | Welcome, quick jump, updates, and that the top bar fits at every width |
+| [src/components/*.test.tsx](../src/components) | Welcome, guide, practice, updates, and bugs that must not come back |
 | [App.test.tsx](../src/App.test.tsx) | Quick checks of the window and its panels |
 | [curriculum.test.ts](../src/curriculum/curriculum.test.ts) | Every answer is accepted by the grader, and every reference points to a real page |
 

@@ -4,7 +4,7 @@ import { afterEach, beforeAll, beforeEach, expect, it } from 'vitest';
 import { App } from './App';
 import { loadUnit } from './curriculum/load';
 import { parseRoute } from './platform/route';
-import { useApp } from './platform/store';
+import { DEFAULT_SETTINGS, useApp } from './platform/store';
 
 type Args = Record<string, unknown>;
 let calls: [string, Args][];
@@ -29,7 +29,7 @@ beforeEach(() => {
     calls.push([cmd, (args ?? {}) as Args]);
     return respond[cmd]?.((args ?? {}) as Args);
   });
-  useApp.setState({ settings: { theme: 'dark', booksDir: '/books', sidebarOpen: true, drawerOpen: true }, progress: [], skills: [], notice: null });
+  useApp.setState({ settings: { ...DEFAULT_SETTINGS, booksDir: '/books', welcomeSeen: true, autoCheckUpdates: false }, progress: [], skills: [], notice: null });
   window.location.hash = '';
 });
 afterEach(() => { cleanup(); clearMocks(); });

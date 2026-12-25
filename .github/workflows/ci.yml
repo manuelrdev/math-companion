@@ -1,17 +1,18 @@
-name: Build
+# Tests, then installers. release.yml runs all of this again for a version tag.
+name: CI
 
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
@@ -77,7 +78,16 @@ jobs:
         working-directory: src-tauri
       - run: cargo test --locked
         working-directory: src-tauri
-      - run: npm run tauri -- build --bundles ${{ matrix.bundles }} ${{ matrix.args }}
+      # The key is used only for version tags. Without it, the app links to the download page instead of installing updates.
+      - name: Sign updates if there is a key
+        shell: bash
+        run: if [ -n "$KEY" ]; then echo "SIGNED=--config src-tauri/updater.conf.json" >> "$GITHUB_ENV"; fi
+        env:
+          KEY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
+      - run: npm run tauri -- build --bundles ${{ matrix.bundles }} ${{ matrix.args }} ${{ env.SIGNED }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
       # Without a sealed signature, macOS can call a downloaded app damaged.
       - if: runner.os == 'macOS'
         run: codesign --verify --deep --strict --verbose=2 "${{ matrix.dir }}/macos/Math Companion.app"
@@ -91,19 +101,5 @@ jobs:
             ${{ matrix.dir }}/deb/*.deb
             ${{ matrix.dir }}/msi/*.msi
             ${{ matrix.dir }}/nsis/*.exe
-
-  release:
-    name: Draft a release
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [check, browser, package]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with: { path: installers, merge-multiple: true }
-      - run: gh release create "$TAG" installers/*/* --draft --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
+            ${{ matrix.dir }}/macos/*.app.tar.gz
+            ${{ matrix.dir }}/*/*.sig

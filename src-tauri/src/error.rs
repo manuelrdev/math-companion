@@ -12,6 +12,8 @@ pub enum AppError {
     Tauri(#[from] tauri::Error),
     #[error("Could not open the file: {0}")]
     Opener(#[from] tauri_plugin_opener::Error),
+    #[error("Could not reach GitHub: {0}")]
+    Network(#[from] reqwest::Error),
     #[error("{0}")]
     Invalid(String),
 }

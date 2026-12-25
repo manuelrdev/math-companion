@@ -1,53 +1,90 @@
+<div align="center">
+
 # Math Companion
 
-A desktop app for learning Algebra, Trigonometry and Calculus 1 by moving things. It works offline on macOS, Windows and Linux.
+**Learn Algebra, Trigonometry and Calculus 1 by moving things.**
 
-There are 17 units. Every lesson has the same five stages:
+[![Latest release](https://img.shields.io/github/v/release/manuelrdev/math-companion?style=flat-square&label=Release&color=FDC504)](https://github.com/manuelrdev/math-companion/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/manuelrdev/math-companion/ci.yml?branch=main&style=flat-square&label=Tests)](https://github.com/manuelrdev/math-companion/actions/workflows/ci.yml)
+![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-087AAE?style=flat-square)
+[![MIT license](https://img.shields.io/badge/License-MIT-109E79?style=flat-square)](LICENSE)
 
-1. **See it:** an interactive picture, linked term by term to its formula
-2. **Understand it:** the idea step by step, with common mistakes
-3. **Worked examples:** basic, intermediate and exam level, each drawn as it is solved
-4. **Practice:** 13 problems with hints and full solutions, plus new variants of most of them
-5. **Unit test:** mixed problems, with a report on what to study next
+<img src="docs/screenshots/03-visual-lab.png" alt="A lesson: an interactive graph next to its formula, with matching colors" width="100%" />
 
-The app also schedules a daily 15-minute review, shows your progress, and keeps your notes. You can export everything to one file and import it on another computer.
+</div>
+
+Math Companion is a free desktop app with 96 lessons. Every one opens with a picture you can drag, linked term by term to its formula. Then come the explanation, worked examples, practice with hints, and a test that tells you what to study next.
+
+It works offline, and your progress stays on your computer.
+
+## Tour
+
+| Welcome | Home |
+| :---: | :---: |
+| ![Welcome screen](docs/screenshots/01-welcome.png) | ![Home screen](docs/screenshots/02-dashboard.png) |
+| Choose a subject, a theme and your books folder | Your next lesson, reviews that are due, and your progress |
+
+| Study guide | Practice |
+| :---: | :---: |
+| ![Study guide](docs/screenshots/04-step-guide.png) | ![Practice with keypad and scratchpad](docs/screenshots/05-practice-scratchpad.png) |
+| How to study, type math, and read the colors | 13 problems per lesson, with a keypad and a scratchpad |
+
+| Studio, in the light theme | Updates |
+| :---: | :---: |
+| ![Studio](docs/screenshots/06-studio-light.png) | ![Updates dialog with an example release](docs/screenshots/07-github-updater.png) |
+| Explore with your own functions | Find new versions (this one is an example) |
+
+## What it does
+
+- **Five stages:** see it, understand it, worked examples, practice, and a unit test.
+- **Pictures built for this app:** drag points, move sliders, play, step and zoom. Each color has its own meaning, and most have their own point shape or line pattern too.
+- **Answers judged by meaning:** any equivalent form counts, unless the problem asks for one, such as "factored".
+- **New versions of most problems**, with hints and full solutions.
+- **Tests without notes**, followed by a study plan that covers only what you missed.
+- **Spiral review:** about 15 minutes of older skills, at growing intervals.
+- **Your textbooks:** choose the folder with your own PDFs, and lessons open the page they cite.
+- **Jump to any lesson** with `Ctrl` or `⌘` + `K`.
+
+| Subject | Units | Lessons |
+| :--- | :--- | :---: |
+| **Algebra** | Foundations, exponents and polynomials · Equations, inequalities and coordinate geometry · Functions, graphs and transformations · Polynomial and rational functions · Exponential and logarithmic functions · Systems, matrices and conic sections | 37 |
+| **Trigonometry** | Angles, radians and right triangles · The unit circle and six functions · Graphs and inverse functions · Identities and equations · Oblique triangles, polar form and vectors | 24 |
+| **Calculus 1** | Limits and continuity · The derivative and its rules · Advanced differentiation · Applications of derivatives · Integration and the Fundamental Theorem · Applications of integration | 35 |
 
 ## Install
 
-Download the installer for your system from the [latest release](https://github.com/manuelrdev/math-companion/releases/latest). They do not carry a paid developer signature, so macOS and Windows warn you the first time you open the app. On macOS, try to open it once, then go to System Settings, Privacy & Security, and choose Open Anyway.
+Download the installer for your system from the [latest release](https://github.com/manuelrdev/math-companion/releases/latest): `.dmg` for macOS, `.exe` or `.msi` for Windows, `.AppImage` or `.deb` for Linux.
 
-## Textbooks
+The app has no paid developer signature, so macOS and Windows warn you the first time you open it. On macOS, try to open it once, then go to **System Settings → Privacy & Security** and choose **Open Anyway**.
 
-Lessons cite pages in textbooks, which are **not included**. If you own the PDFs, choose their folder in Settings and the app opens the cited page directly. Everything else works without them. The video links need an internet connection.
+**Textbooks are not included.** Everything except the page links works without them.
 
-## Keyboard
-
-| Key | Action |
-|---|---|
-| `Space` | Play or pause |
-| `←` `→` | Previous or next step |
-| `H` | Next hint |
+**When it uses the internet:** to look for a new version on GitHub when it starts, which you can turn off in Settings, and to open video lectures in your browser. It never sends your progress or notes anywhere.
 
 ## Develop
 
 You need Node 24, a current stable Rust, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 ```bash
+git clone https://github.com/manuelrdev/math-companion.git
+cd math-companion
 npm ci
 npm run tauri dev
 ```
 
-```bash
-npm run lint && npm test && npm run build && npx playwright install webkit && npm run e2e
-```
+| Check | Command |
+|---|---|
+| Types and code rules | `npm run typecheck && npm run lint` |
+| Math, lessons and screens | `npm test` |
+| In a real browser engine | `npx playwright install webkit`, then `npm run build && npm run e2e` |
+| Rust | `cd src-tauri && cargo test && cargo clippy --all-targets -- -D warnings` |
+| Retake the screenshots | `npm run build && npm run screenshots` |
 
-```bash
-cd src-tauri && cargo test && cargo clippy --all-targets -- -D warnings
-```
-
-[Interface guide](docs/GUI.md) shows every screen and the code behind it, [architecture](docs/ARCHITECTURE.md) explains how the app is built, [unit specs](docs/specs) list what each lesson teaches, and [project state](docs/PROJECT_STATE.md) records what has been checked.
-
-To publish installers, push a tag such as `v0.1.0`. The workflow attaches them to a draft release.
+- [Building and releasing](BUILD.md)
+- [Changelog](CHANGELOG.md)
+- [Every screen and the code behind it](docs/GUI.md)
+- [How the app is built](docs/ARCHITECTURE.md)
+- [What each lesson teaches](docs/specs)
 
 ## License
 

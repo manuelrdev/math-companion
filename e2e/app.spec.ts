@@ -58,13 +58,14 @@ for (const theme of ['dark', 'light']) {
   test(`main views fit and render in ${theme} theme`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await shell(page, { theme, booksDir: '/books' }, fake(1));
-    for (const [name, path] of [['home', '/'], ['unit', '/#/unit/calc1.u1'], ['lesson', '/#/lesson/calc1.u1.squeeze'], ['settings', '/#/settings']] as const) {
+    await shell(page, { theme, booksDir: '/books', welcomeSeen: true, autoCheckUpdates: false }, fake(1));
+    for (const [name, path] of [['home', '/'], ['unit', '/#/unit/calc1.u1'], ['lesson', '/#/lesson/calc1.u1.squeeze'], ['settings', '/#/settings'], ['welcome', '/#/welcome'], ['guide', '/#/guide']] as const) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       for (const width of [1320, 860]) {
         await page.setViewportSize({ width, height: 860 });
+        await expect(page.getByRole('heading', { level: 1 }), `${name} at ${width} px`).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
         await page.screenshot({ path: `test-results/${theme}-${name}-${width}.png` });
       }

@@ -17,7 +17,7 @@ button, .button {
 }
 button:hover:not(:disabled), .button:hover { border-color: var(--text-muted); }
 button:disabled { opacity: 0.5; cursor: default; }
-textarea, input:not([type='radio'], [type='range']) { width: 100%; background: var(--background); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; }
+textarea, input:not([type='radio'], [type='checkbox'], [type='range']) { width: 100%; background: var(--background); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; }
 textarea { resize: vertical; }
 :focus-visible { outline: 2px solid var(--cue-input); outline-offset: 2px; }
 main:focus { outline: none; }
@@ -58,8 +58,6 @@ main { flex: 1; min-width: 0; overflow-y: auto; container: main / inline-size; }
 .page section + section { margin-top: 14px; }
 .crumb { color: var(--text-muted); margin-bottom: -12px; }
 .lead { font-size: 1.1rem; color: var(--text-muted); }
-.resume { display: grid; justify-self: start; min-width: 300px; padding: 14px 18px; border: 1px solid var(--cue-input); border-radius: 10px; background: var(--panel); text-decoration: none; }
-.resume span { color: var(--text-muted); }
 .subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 32px; margin-top: 8px; }
 .page .subjects section { margin: 0; align-content: start; }
 .subjects li a, .lesson-list a { display: grid; padding: 10px 0; border-top: 1px solid var(--border); text-decoration: none; }
@@ -263,7 +261,6 @@ li:not([aria-current]) > .step .formula { opacity: 0.6; }
 .legend i:first-child { margin-left: 0; }
 .legend .good { background: var(--cue-slope); } .legend .all { background: var(--border); }
 progress { width: 100%; height: 6px; accent-color: var(--cue-slope); }
-.resume.review { border-color: var(--cue-slope); }
 .formula-sheet dl { margin: 8px 0 0; display: grid; gap: 10px; }
 .formula-sheet dt { color: var(--text-muted); font-size: 0.86rem; } .formula-sheet dd { margin: 0; }
 .guided { display: grid; gap: 14px; }
@@ -275,3 +272,50 @@ details.ref-book section { margin-bottom: 12px; }
 @container main (max-width: 760px) { .practice { grid-template-columns: minmax(0, 1fr); } .problem-list { position: static; } }
 .keep { white-space: nowrap; }
 .prompt { line-height: 1.9; }
+
+.card { display: grid; gap: 4px; align-content: start; padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.action { text-decoration: none; }
+.action strong { font-size: 1.05rem; }
+.action span { color: var(--text-muted); }
+.action:hover { border-color: var(--text-muted); }
+.main-action { border-color: var(--cue-input); }
+.action[data-due] { border-color: var(--cue-slope); }
+.subject-choice { position: relative; cursor: pointer; }
+.subject-choice:has(:checked) { border-color: var(--cue-input); box-shadow: 0 0 0 1px var(--cue-input); }
+.subject-choice:has(:focus-visible) { outline: 2px solid var(--cue-input); outline-offset: 3px; }
+.page.welcome { gap: 28px; }
+kbd { font: 0.82em ui-monospace, 'SF Mono', Consolas, monospace; padding: 1px 6px; border: 1px solid var(--border); border-radius: 5px; color: var(--text-muted); white-space: nowrap; }
+.jump { display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+.update-button[data-available] { border-color: var(--cue-output); color: var(--cue-output); font-weight: 600; }
+.check { display: flex; align-items: center; gap: 8px; }
+
+.guide-steps { display: grid; gap: 20px; }
+.guide-steps > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); }
+.guide-steps .num { font-weight: 650; }
+.guide-steps h3 { font-size: 1rem; }
+.bullets { list-style: disc; padding-left: 18px; margin-top: 4px; }
+.cue-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px 28px; }
+.cue-legend li { display: flex; align-items: center; gap: 14px; }
+.cue-sample { width: 88px; flex: none; fill: currentColor; }
+.cue-sample line { stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.skills.syntax td:last-child { white-space: normal; }
+.syntax td:first-child { white-space: nowrap; }
+.shortcuts td:first-child { width: 220px; }
+
+.meter { display: grid; gap: 6px; }
+.scratchpad { display: grid; gap: 8px; }
+.scratchpad textarea { font: 0.95rem/1.5 ui-monospace, 'SF Mono', Consolas, monospace; }
+
+.modal { width: min(560px, calc(100vw - 40px)); max-height: 85vh; padding: 0; color: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 20px 60px rgb(0 0 0 / 0.45); }
+.modal::backdrop { background: rgb(0 0 0 / 0.55); }
+.modal-body { display: grid; gap: 14px; padding: 20px 22px; }
+.install { display: grid; gap: 8px; }
+.release-notes { margin: 0; padding: 12px; max-height: 240px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.9rem/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; border: 1px solid var(--border); border-radius: 8px; background: var(--background); }
+.jump-list { display: grid; max-height: 50vh; overflow-y: auto; }
+.jump-list a { display: grid; padding: 7px 8px; border-radius: 7px; text-decoration: none; }
+.jump-list a:hover, .jump-list li:first-child a { background: var(--grid-minor); }
+
+.label-short { display: none; }
+@media (max-width: 1240px) { .jump span, .label-long { display: none; } .label-short { display: inline; } }
+@media (max-width: 1000px) { .topbar { gap: 5px; padding: 8px 10px; } .topbar .button, .topbar button { padding: 5px 7px; font-size: 0.9rem; } .jump { gap: 0; } }
