@@ -55,6 +55,8 @@ main { flex: 1; min-width: 0; overflow-y: auto; container: main / inline-size; }
 .page { max-width: 760px; margin: 0 auto; padding: 40px 32px 72px; display: grid; gap: 20px; }
 .page.wide { max-width: 1120px; }
 .page section { display: grid; gap: 12px; }
+/* Lets wide formulas scroll instead of widening the page. Do not use `minmax(0, 1fr)` columns here: WebKit then takes three times as long per lesson. */
+.page > *, .page section > * { min-width: 0; }
 .page section + section { margin-top: 14px; }
 .crumb { color: var(--text-muted); margin-bottom: -12px; }
 .lead { font-size: 1.1rem; color: var(--text-muted); }
@@ -169,9 +171,9 @@ select { font: inherit; color: inherit; background: var(--panel); border: 1px so
 .stages { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); }
 .stages a { padding: 7px 14px 8px; text-decoration: none; color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .stages a[aria-current] { color: var(--text); font-weight: 600; border-bottom-color: var(--cue-input); }
-.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 32px; align-items: start; }
+.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, 1fr); gap: 28px; align-items: start; }
 .sticky { position: sticky; top: 16px; }
-.steps-panel { display: grid; gap: 18px; min-width: 0; }
+.steps-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
 .steps li { border-top: 1px solid var(--border); padding-bottom: 4px; }
 .steps li[aria-current] { padding-bottom: 14px; }
 .steps li p { padding-left: 32px; }
@@ -181,12 +183,12 @@ select { font: inherit; color: inherit; background: var(--panel); border: 1px so
 li:not([aria-current]) > .step .formula { opacity: 0.6; }
 .intuition { max-width: 76ch; margin: 0 0 18px; padding-left: 14px; border-left: 3px solid var(--cue-input); line-height: 1.6; }
 .reading { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: start; }
-.reading .card { gap: 10px; border-left-width: 3px; min-width: 0; } .reading h2 { margin: 0; font-size: 1.05rem; } .reading h3 { margin: 0 0 4px; font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
+.reading .card { grid-template-columns: minmax(0, 1fr); gap: 10px; border-left-width: 3px; min-width: 0; } .reading h2 { margin: 0; font-size: 1.05rem; } .reading h3 { margin: 0 0 4px; font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
 .reading ul { list-style: disc; } .reading ol { list-style: decimal; } .reading ul, .reading ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; } .reading p { margin: 0; line-height: 1.55; }
-.strategy:last-child, .theorem { grid-column: 1 / -1; } .reading .theorem { border-left-color: var(--cue-area); } .theorem .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px 24px; align-items: start; }
+.strategy:last-child, .theorem { grid-column: 1 / -1; } .reading .theorem { border-left-color: var(--cue-area); } .theorem .parts > * { min-width: 0; } .theorem .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px 24px; align-items: start; }
 .reading .strategy { border-left-color: var(--cue-slope); } .strategy .insight { padding-top: 10px; border-top: 1px solid var(--border); } .reading .bridge { border-left-color: var(--cue-output); }
-.pitfalls { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
-.pitfall { display: grid; gap: 8px; align-content: start; }
+.pitfalls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; }
+.pitfall { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
 .pitfall > div { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; }
 .pitfall .wrong > span { color: var(--cue-alert); font-weight: 600; } .pitfall .right > span { color: var(--cue-slope); font-weight: 600; }
 .prompt { font-size: 1.1rem; }
@@ -277,10 +279,15 @@ details.ref-book section { margin-bottom: 12px; }
 @container main (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } .split .sticky { position: static; } }
 @container main (max-width: 760px) { .practice { grid-template-columns: minmax(0, 1fr); } .problem-list { position: static; } }
 .keep { white-space: nowrap; }
+/* The smallest window with both side panels open leaves a lesson about 320 px. */
+@container main (max-width: 480px) { .transport { flex-wrap: wrap; } .scrubber { order: 1; flex-basis: 100%; } .keep { white-space: normal; } .problem .row .spacer { display: none; } }
 .prompt { line-height: 1.9; }
 
 .card { display: grid; gap: 4px; align-content: start; padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+/* Four cards stand in one row or two by two, never three and one. */
+.cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container main (max-width: 900px) { .cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .action { text-decoration: none; }
 .action strong { font-size: 1.05rem; }
 .action span { color: var(--text-muted); }

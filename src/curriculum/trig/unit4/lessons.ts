@@ -26,7 +26,7 @@ export const lessons: Record<string, LessonText> = {
       [t`@x:left{\frac{\sin^2 x}{1 - \cos x}} = @y:right{1 + \cos x} \; ?`, 'No gap anywhere. That is a good reason to look for a proof, but not a proof.', { k: 1, x: 2 }, ['left', 'right']],
       [t`\frac{\sin^2 x}{1 - \cos x} = \frac{1 - \cos^2 x}{1 - \cos x}`, 'Start with the more complicated side. Replace $\\sin^2 x$.'],
       [t`= \frac{@c{(1 - \cos x)}(1 + \cos x)}{@c{1 - \cos x}} = 1 + \cos x`, 'Factor and cancel. The other side is reached, wherever $\\cos x \\ne 1$.'],
-      [t`\text{Strategies: sine and cosine} \mid \text{common denominator} \mid \text{factor} \mid \text{conjugate}`, 'Try them in this order when you are stuck.'],
+      [t`\text{sine and cosine} \mid \text{one fraction} \mid \text{factor} \mid \text{conjugate}`, 'Four strategies. Try them in this order when you are stuck.'],
     ],
     pitfalls: [
       [t`\text{“Multiply both sides by } \cos x \text{ … so } 0 = 0\text{”}`, t`\text{left side} = \dots = \text{right side}`, 'Working on both sides assumes what you want to prove.', 'Multiplying $1 = 2$ by 0 also gives $0 = 0$.'],

@@ -45,7 +45,7 @@ export function WelcomeView() {
       <div className="page wide welcome">
         <h1>Welcome to Math Companion</h1>
         <p className="lead">Learn Algebra, Trigonometry and Calculus 1 by moving things: pictures first, then worked examples, practice and tests.</p>
-        <ol className="cards">
+        <ol className="cards four">
           {PILLARS.map(([title, body]) => <li key={title} className="card"><h2>{title}</h2><p className="muted">{body}</p></li>)}
         </ol>
         <div className="row">
@@ -62,7 +62,7 @@ export function WelcomeView() {
       <section>
         <h2>Where would you like to start?</h2>
         <p className="muted">All {UNITS.length} units and {LESSON_COUNT} lessons stay open, so you can switch at any time.</p>
-        <div className="cards" role="radiogroup" aria-label="Where to start">
+        <div className="cards four" role="radiogroup" aria-label="Where to start">
           {STARTS.map((s) => (
             <label key={s.id} className="card subject-choice">
               <input type="radio" name="subject" className="sr-only" checked={subject === s.id} onChange={() => setSubject(s.id)} />

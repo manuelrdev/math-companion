@@ -21,7 +21,7 @@ export function Home() {
     <div className="page wide home">
       <h1>{last ? 'Welcome back' : 'Ready to start'}</h1>
       {completed.size > 0 && <p className="lead">{completed.size} of {LESSON_COUNT} lessons completed</p>}
-      <div className="cards">
+      <div className="cards four">
         <a className="card action main-action" href={href.lesson(next.id)}>
           <small>{last ? 'Continue' : 'First lesson'}</small>
           <strong>{next.title}</strong>

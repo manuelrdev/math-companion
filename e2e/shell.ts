@@ -12,10 +12,10 @@ export async function shell(page: Page, { theme = 'dark', drawer = false, sideba
     const exams: Row[] = [];
     const skills = new Map<string, Row>();
     const commands: Record<string, (a: Row) => unknown> = {
-      'plugin:app|version': () => '0.3.0',
+      'plugin:app|version': () => '0.3.1',
       'plugin:updater|check': () => Promise.reject(new Error('not signed')),
       github_check_release: () => ({
-        currentVersion: '0.3.0', latestVersion: '9.0.0', available: true, notes: 'Example release notes:\n- A new lesson\n- Smoother graphs', publishedAt: '2027-01-20T12:00:00Z',
+        currentVersion: '0.3.1', latestVersion: '9.0.0', available: true, notes: 'Example release notes:\n- A new lesson\n- Smoother graphs', publishedAt: '2027-01-20T12:00:00Z',
         releaseUrl: 'https://github.com/manuelrdev/math-companion/releases', canAutoInstall: false,
       }),
       settings_get: () => ({ theme, booksDir: '/books', sidebarOpen: sidebar, drawerOpen: drawer, welcomeSeen, autoCheckUpdates: false }),

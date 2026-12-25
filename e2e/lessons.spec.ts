@@ -69,3 +69,22 @@ for (const unit of units) for (const panels of [true, false]) {
     expect(errors).toEqual([]);
   });
 }
+
+// Narrower than any laptop screen, but the app allows it: both panels open in the smallest window.
+for (const unit of units) test(`${unit.id}: every tab fits the smallest window`, async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 860, height: 700 });
+  await shell(page, { sidebar: true, drawer: true });
+  await page.goto('/');
+  const wide: string[] = [];
+  for (const lesson of unit.lessons) for (const stage of [1, 2, 3, 4]) {
+    await page.evaluate((hash) => { location.hash = hash; }, `#/lesson/${lesson.id}/${stage}`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(lesson.title);
+    await expect(page.locator('.stages [aria-current]')).toHaveAttribute('href', stage === 1 ? `#/lesson/${lesson.id}` : `#/lesson/${lesson.id}/${stage}`);
+    if (stage === 3) await page.getByRole('button', { name: 'Reveal all' }).click();
+    await page.waitForTimeout(60);
+    const over = await page.locator('main').evaluate((m) => m.scrollWidth - m.clientWidth);
+    if (over > 0) wide.push(`${lesson.id} tab ${stage}: ${over} px`);
+  }
+  expect(wide).toEqual([]);
+});

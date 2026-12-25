@@ -85,3 +85,18 @@ test('the Pre-Calculus Path fits a small window, and its test is locked and save
   await page.getByRole('link', { name: 'Pre-Calculus Path' }).first().click();
   await expect(page.getByText('Best score 0%')).toBeAttached();
 });
+
+test('four cards never leave one alone on a row', async ({ page }) => {
+  await shell(page, { sidebar: true });
+  for (const hash of ['#/', '#/welcome']) {
+    await page.goto(`/${hash}`);
+    for (const width of [860, 1000, 1150, 1320, 1440, 1900]) {
+      await page.setViewportSize({ width, height: 860 });
+      const rows = await page.locator('.cards').first().evaluate((el) => {
+        const tops = [...el.children].map((c) => Math.round(c.getBoundingClientRect().top));
+        return [...new Set(tops)].map((t) => tops.filter((x) => x === t).length);
+      });
+      expect([[4], [2, 2]], `${hash} at ${width} px: ${rows.join(' + ')}`).toContainEqual(rows);
+    }
+  }
+});

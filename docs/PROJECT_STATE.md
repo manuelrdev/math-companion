@@ -68,7 +68,14 @@ Phase 2 results: tsc 0 errors, eslint 0, vitest 295/295, Playwright 19/19 (4 rea
 - `src/components/`: `PreCalcPathView`, `Attribution`, `precalc-path.test.tsx`; `ExamView` now also runs the readiness test
 - `src/math/`: hyperbolic functions; `src-tauri/src/db.rs`: checks `preferredSubject`
 
+## Version 0.3.1
+
+Layout fixes only: lessons fit the smallest window with both side panels open, and four cards never stand three and one. Checks: vitest 403/403, Playwright 82/82 (4 with real books), cargo test 19/19, tsc, eslint and clippy clean.
+
 ## Findings to remember
+
+- `minmax(0, 1fr)` columns on `.page` made every lesson three times slower in WebKit. Use `min-width: 0` on the children. When the lesson tests take much longer than before, compare with the old styles.
+- Pictures for the README are taken at 1440 px, but the app opens at 1320 px and can shrink to 860 px. Look at those sizes too.
 
 - In component tests, a lazy screen that suspends needs an awaited `act` and a preloaded unit, or it never appears.
 

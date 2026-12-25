@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 (2026-12-25)
+
+**Fixed**
+
+- In a small window with both side panels open, lessons no longer run off the right edge.
+- The four cards on Home and on the welcome screen stand in one row or two by two, so none is left alone.
+
 ## 0.3.0 (2026-12-25)
 
 **New**
